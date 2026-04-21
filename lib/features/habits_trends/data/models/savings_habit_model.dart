@@ -6,7 +6,9 @@ part 'savings_habit_model.g.dart';
 
 /// Data model for savings habits (with JSON serialization)
 @freezed
-class SavingsHabitModel with _$SavingsHabitModel {
+abstract class SavingsHabitModel with _$SavingsHabitModel {
+  const SavingsHabitModel._();
+
   const factory SavingsHabitModel({
     required String id,
     required String userId,
@@ -25,8 +27,9 @@ class SavingsHabitModel with _$SavingsHabitModel {
 
   factory SavingsHabitModel.fromJson(Map<String, dynamic> json) =>
       _$SavingsHabitModelFromJson(json);
+}
 
-  /// Convert to domain entity
+extension SavingsHabitModelX on SavingsHabitModel {
   SavingsHabit toDomainEntity() {
     return SavingsHabit(
       id: id,

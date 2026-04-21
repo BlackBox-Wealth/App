@@ -4,7 +4,7 @@ part 'savings_habit.freezed.dart';
 
 /// Savings habit tracking
 @freezed
-class SavingsHabit with _$SavingsHabit {
+abstract class SavingsHabit with _$SavingsHabit {
   const factory SavingsHabit({
     required String id,
     required String userId,

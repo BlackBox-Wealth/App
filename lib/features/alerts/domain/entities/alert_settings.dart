@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'alert_settings.freezed.dart';
 
 @freezed
-class AlertSettings with _$AlertSettings {
+abstract class AlertSettings with _$AlertSettings {
   const factory AlertSettings({
     required String userId,
     required bool enableNotifications,

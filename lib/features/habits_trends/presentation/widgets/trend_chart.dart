@@ -28,7 +28,7 @@ class TrendLineChart extends StatelessWidget {
         height: height,
         decoration: BoxDecoration(
           border: Border.all(color: Colors.grey.shade300),
-          borderRadius: BorderRadius.circular(UIConstants.borderRadiusMedium),
+          borderRadius: UIConstants.borderRadiusMedium,
         ),
         child: Center(
           child: Text(
@@ -47,10 +47,10 @@ class TrendLineChart extends StatelessWidget {
 
     return Container(
       height: height,
-      padding: const EdgeInsets.all(UIConstants.spacingMedium),
+      padding: const EdgeInsets.all(UIConstants.spacing16),
       decoration: BoxDecoration(
         border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(UIConstants.borderRadiusMedium),
+        borderRadius: UIConstants.borderRadiusMedium,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +61,7 @@ class TrendLineChart extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
           ),
-          const SizedBox(height: UIConstants.spacingSmall),
+          const SizedBox(height: UIConstants.spacing8),
           Expanded(
             child: CustomPaint(
               painter: _TrendChartPainter(

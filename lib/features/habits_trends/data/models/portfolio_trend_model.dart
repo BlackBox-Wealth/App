@@ -6,7 +6,9 @@ part 'portfolio_trend_model.g.dart';
 
 /// Data model for portfolio trends (with JSON serialization)
 @freezed
-class PortfolioTrendModel with _$PortfolioTrendModel {
+abstract class PortfolioTrendModel with _$PortfolioTrendModel {
+  const PortfolioTrendModel._();
+
   const factory PortfolioTrendModel({
     required String id,
     required String userId,
@@ -23,8 +25,9 @@ class PortfolioTrendModel with _$PortfolioTrendModel {
 
   factory PortfolioTrendModel.fromJson(Map<String, dynamic> json) =>
       _$PortfolioTrendModelFromJson(json);
+}
 
-  /// Convert to domain entity
+extension PortfolioTrendModelX on PortfolioTrendModel {
   PortfolioTrend toDomainEntity() {
     return PortfolioTrend(
       id: id,

@@ -6,7 +6,7 @@ part 'financial_insight_model.g.dart';
 
 /// Data model for financial insights (with JSON serialization)
 @freezed
-class FinancialInsightModel with _$FinancialInsightModel {
+abstract class FinancialInsightModel with _$FinancialInsightModel {
   const factory FinancialInsightModel({
     required String id,
     required String userId,
@@ -21,10 +21,10 @@ class FinancialInsightModel with _$FinancialInsightModel {
     required String? actionUrl,
   }) = _FinancialInsightModel;
 
+  const FinancialInsightModel._();
+
   factory FinancialInsightModel.fromJson(Map<String, dynamic> json) =>
       _$FinancialInsightModelFromJson(json);
-
-  const FinancialInsightModel._();
 
   /// Convert to domain entity
   FinancialInsight toDomainEntity() {

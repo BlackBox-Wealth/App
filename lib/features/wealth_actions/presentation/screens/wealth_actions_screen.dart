@@ -31,7 +31,7 @@ class WealthActionsScreen extends ConsumerWidget {
             .refresh();
       },
       child: ListView(
-        padding: const EdgeInsets.all(UIConstants.spacingMedium),
+        padding: const EdgeInsets.all(UIConstants.spacing16),
         children: [
           // Header
           Text(
@@ -40,14 +40,14 @@ class WealthActionsScreen extends ConsumerWidget {
                   fontWeight: FontWeight.bold,
                 ),
           ),
-          const SizedBox(height: UIConstants.spacingSmall),
+          const SizedBox(height: UIConstants.spacing8),
           Text(
             'Personalized recommendations to grow your wealth',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Colors.grey,
                 ),
           ),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
 
           // Top Priority Actions Section
           topPriorityActions.when(
@@ -69,13 +69,13 @@ class WealthActionsScreen extends ConsumerWidget {
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: UIConstants.spacingSmall,
+                          horizontal: UIConstants.spacing8,
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF44336).withOpacity(0.2),
                           borderRadius: BorderRadius.circular(
-                            UIConstants.borderRadiusSmall,
+                            UIConstants.radiusSmall,
                           ),
                         ),
                         child: Text(
@@ -89,7 +89,7 @@ class WealthActionsScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: UIConstants.spacingMedium),
+                  const SizedBox(height: UIConstants.spacing16),
                   ...actions.map(
                     (action) => WealthActionCard(
                       action: action,
@@ -99,13 +99,13 @@ class WealthActionsScreen extends ConsumerWidget {
                       },
                     ),
                   ),
-                  const SizedBox(height: UIConstants.spacingLarge),
+                  const SizedBox(height: UIConstants.spacing24),
                 ],
               );
             },
             loading: () => Padding(
               padding: const EdgeInsets.symmetric(
-                vertical: UIConstants.spacingMedium,
+                vertical: UIConstants.spacing16,
               ),
               child: AppLoadingWidget(
                 message: 'Loading priority actions...',
@@ -126,14 +126,14 @@ class WealthActionsScreen extends ConsumerWidget {
                   fontWeight: FontWeight.bold,
                 ),
           ),
-          const SizedBox(height: UIConstants.spacingMedium),
+          const SizedBox(height: UIConstants.spacing16),
           recommendedActions.when(
             data: (actions) {
               if (actions.isEmpty) {
                 return Center(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      vertical: UIConstants.spacingLarge,
+                      vertical: UIConstants.spacing24,
                     ),
                     child: Column(
                       children: [
@@ -142,7 +142,7 @@ class WealthActionsScreen extends ConsumerWidget {
                           size: 64,
                           color: Colors.grey.withOpacity(0.5),
                         ),
-                        const SizedBox(height: UIConstants.spacingMedium),
+                        const SizedBox(height: UIConstants.spacing16),
                         Text(
                           'No actions at this time',
                           style:
@@ -150,7 +150,7 @@ class WealthActionsScreen extends ConsumerWidget {
                                     color: Colors.grey,
                                   ),
                         ),
-                        const SizedBox(height: UIConstants.spacingSmall),
+                        const SizedBox(height: UIConstants.spacing8),
                         Text(
                           'Your finances are in good shape!',
                           style:
@@ -198,12 +198,12 @@ class WealthActionsScreen extends ConsumerWidget {
                     size: 48,
                     color: Colors.red.withOpacity(0.5),
                   ),
-                  const SizedBox(height: UIConstants.spacingMedium),
+                  const SizedBox(height: UIConstants.spacing16),
                   Text(
                     'Failed to load recommendations',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
-                  const SizedBox(height: UIConstants.spacingSmall),
+                  const SizedBox(height: UIConstants.spacing8),
                   ElevatedButton(
                     onPressed: () {
                       ref.refresh(recommendedActionsProvider(mockUserId));
@@ -214,7 +214,7 @@ class WealthActionsScreen extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
         ],
       ),
     );

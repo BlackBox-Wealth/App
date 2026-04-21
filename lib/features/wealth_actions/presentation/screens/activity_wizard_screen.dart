@@ -165,7 +165,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
           ),
           // Step counter
           Padding(
-            padding: const EdgeInsets.all(UIConstants.spacingMedium),
+            padding: const EdgeInsets.all(UIConstants.spacing16),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -209,7 +209,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
 
   Widget _buildStepContent(ActivityStep step) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(UIConstants.spacingMedium),
+      padding: const EdgeInsets.all(UIConstants.spacing16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -220,7 +220,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
                   fontWeight: FontWeight.bold,
                 ),
           ),
-          const SizedBox(height: UIConstants.spacingSmall),
+          const SizedBox(height: UIConstants.spacing8),
           // Step description
           Text(
             step.description,
@@ -228,7 +228,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
                   color: Colors.grey,
                 ),
           ),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
           // Step form
           if (step.type == 'input_form')
             ActivityFormField(
@@ -246,14 +246,14 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
             _buildConfirmationStep(step)
           else
             _buildSummaryStep(step),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
           // Help text
           if (step.helpText != null)
             Container(
-              padding: const EdgeInsets.all(UIConstants.spacingMedium),
+              padding: const EdgeInsets.all(UIConstants.spacing16),
               decoration: BoxDecoration(
                 color: Colors.blue.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(UIConstants.borderRadius),
+                borderRadius: BorderRadius.circular(UIConstants.radiusMedium),
                 border: Border.all(
                   color: Colors.blue.withOpacity(0.3),
                 ),
@@ -261,7 +261,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
               child: Row(
                 children: [
                   const Icon(Icons.info, color: Colors.blue, size: 20),
-                  const SizedBox(width: UIConstants.spacingSmall),
+                  const SizedBox(width: UIConstants.spacing8),
                   Expanded(
                     child: Text(
                       step.helpText!,
@@ -281,10 +281,10 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          padding: const EdgeInsets.all(UIConstants.spacingMedium),
+          padding: const EdgeInsets.all(UIConstants.spacing16),
           decoration: BoxDecoration(
             color: Colors.green.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(UIConstants.borderRadius),
+            borderRadius: BorderRadius.circular(UIConstants.radiusMedium),
             border: Border.all(color: Colors.green),
           ),
           child: Column(
@@ -293,7 +293,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
               Row(
                 children: [
                   const Icon(Icons.check_circle, color: Colors.green, size: 28),
-                  const SizedBox(width: UIConstants.spacingMedium),
+                  const SizedBox(width: UIConstants.spacing16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -305,7 +305,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
                                     fontWeight: FontWeight.bold,
                                   ),
                         ),
-                        const SizedBox(height: UIConstants.spacingSmall),
+                        const SizedBox(height: UIConstants.spacing8),
                         Text(
                           'Please verify all information before confirming',
                           style: Theme.of(context).textTheme.bodySmall,
@@ -315,12 +315,12 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: UIConstants.spacingMedium),
+              const SizedBox(height: UIConstants.spacing16),
               // Show form data summary
               for (final entry in formData.entries)
                 Padding(
                   padding:
-                      const EdgeInsets.only(bottom: UIConstants.spacingSmall),
+                      const EdgeInsets.only(bottom: UIConstants.spacing8),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -338,13 +338,13 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
                   ),
                 ),
               if (step.fields['show_tax_benefit'] ?? false) ...[
-                const SizedBox(height: UIConstants.spacingMedium),
+                const SizedBox(height: UIConstants.spacing16),
                 Container(
-                  padding: const EdgeInsets.all(UIConstants.spacingMedium),
+                  padding: const EdgeInsets.all(UIConstants.spacing16),
                   decoration: BoxDecoration(
                     color: Colors.amber.withOpacity(0.1),
                     borderRadius:
-                        BorderRadius.circular(UIConstants.borderRadius),
+                        BorderRadius.circular(UIConstants.radiusMedium),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -355,7 +355,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
                               fontWeight: FontWeight.bold,
                             ),
                       ),
-                      const SizedBox(height: UIConstants.spacingSmall),
+                      const SizedBox(height: UIConstants.spacing8),
                       Text(
                         '₹${(step.fields['estimated_tax_saved'] ?? 0).toStringAsFixed(0)}',
                         style:
@@ -377,10 +377,10 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
 
   Widget _buildSummaryStep(ActivityStep step) {
     return Container(
-      padding: const EdgeInsets.all(UIConstants.spacingMedium),
+      padding: const EdgeInsets.all(UIConstants.spacing16),
       decoration: BoxDecoration(
         color: Colors.blue.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(UIConstants.borderRadius),
+        borderRadius: BorderRadius.circular(UIConstants.radiusMedium),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -388,7 +388,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
           Row(
             children: [
               const Icon(Icons.celebration, color: Colors.blue, size: 32),
-              const SizedBox(width: UIConstants.spacingMedium),
+              const SizedBox(width: UIConstants.spacing16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -418,7 +418,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
     final isLastStep = currentIndex == totalSteps - 1;
 
     return Container(
-      padding: const EdgeInsets.all(UIConstants.spacingMedium),
+      padding: const EdgeInsets.all(UIConstants.spacing16),
       decoration: BoxDecoration(
         border: Border(
           top: BorderSide(color: Colors.grey.withOpacity(0.2)),
@@ -435,7 +435,7 @@ class _ActivityWizardScreenState extends ConsumerState<ActivityWizardScreen> {
             )
           else
             const SizedBox.shrink(),
-          if (!isFirstStep) const SizedBox(width: UIConstants.spacingMedium),
+          if (!isFirstStep) const SizedBox(width: UIConstants.spacing16),
           Expanded(
             child: ElevatedButton(
               onPressed: _nextStep,

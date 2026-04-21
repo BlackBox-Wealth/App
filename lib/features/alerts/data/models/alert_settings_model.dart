@@ -5,7 +5,7 @@ part 'alert_settings_model.freezed.dart';
 part 'alert_settings_model.g.dart';
 
 @freezed
-class AlertSettingsModel with _$AlertSettingsModel {
+abstract class AlertSettingsModel with _$AlertSettingsModel {
   const factory AlertSettingsModel({
     required String userId,
     required bool enableNotifications,

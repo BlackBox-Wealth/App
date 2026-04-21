@@ -4,7 +4,7 @@ part 'financial_insight.freezed.dart';
 
 /// Financial insights and recommendations
 @freezed
-class FinancialInsight with _$FinancialInsight {
+abstract class FinancialInsight with _$FinancialInsight {
   const factory FinancialInsight({
     required String id,
     required String userId,

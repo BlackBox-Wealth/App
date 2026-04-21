@@ -6,7 +6,9 @@ part 'trend_data_point_model.g.dart';
 
 /// Data model for trend data points (with JSON serialization)
 @freezed
-class TrendDataPointModel with _$TrendDataPointModel {
+abstract class TrendDataPointModel with _$TrendDataPointModel {
+  const TrendDataPointModel._();
+
   const factory TrendDataPointModel({
     required DateTime date,
     required double value,
@@ -15,8 +17,9 @@ class TrendDataPointModel with _$TrendDataPointModel {
 
   factory TrendDataPointModel.fromJson(Map<String, dynamic> json) =>
       _$TrendDataPointModelFromJson(json);
+}
 
-  /// Convert to domain entity
+extension TrendDataPointModelX on TrendDataPointModel {
   TrendDataPoint toDomainEntity() {
     return TrendDataPoint(
       date: date,

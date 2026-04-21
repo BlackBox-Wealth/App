@@ -5,7 +5,7 @@ part 'alert_threshold_model.freezed.dart';
 part 'alert_threshold_model.g.dart';
 
 @freezed
-class AlertThresholdModel with _$AlertThresholdModel {
+abstract class AlertThresholdModel with _$AlertThresholdModel {
   const factory AlertThresholdModel({
     required String id,
     required String userId,

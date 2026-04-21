@@ -1,6 +1,4 @@
 import '../../domain/entities/alert.dart';
-import '../../domain/entities/alert_threshold.dart';
-import '../../domain/entities/alert_settings.dart';
 import '../../domain/repositories/alert_repository.dart';
 import '../../domain/repositories/alert_threshold_repository.dart';
 import '../../domain/repositories/alert_settings_repository.dart';
@@ -40,8 +38,8 @@ class AlertDetectionService {
     }
 
     // Get per-transaction threshold
-    final perTransactionLimit =
-        await thresholdRepository.getPerTransactionLimitThreshold(userId);
+    final perTransactionLimit = await thresholdRepository
+        .getPerTransactionLimitThreshold(userId);
 
     if (perTransactionLimit == null) {
       return;
@@ -100,8 +98,8 @@ class AlertDetectionService {
 
     if (dailySpending > dailyLimit.threshold) {
       final overspentAmount = dailySpending - dailyLimit.threshold;
-      final percentageOver =
-          ((overspentAmount / dailyLimit.threshold) * 100).toStringAsFixed(1);
+      final percentageOver = ((overspentAmount / dailyLimit.threshold) * 100)
+          .toStringAsFixed(1);
 
       final alert = Alert(
         id: 'alert_${DateTime.now().millisecondsSinceEpoch}',
@@ -136,8 +134,10 @@ class AlertDetectionService {
       return;
     }
 
-    final weeklyLimit =
-        await thresholdRepository.getThresholdsByType(userId, 'weekly');
+    final weeklyLimit = await thresholdRepository.getThresholdsByType(
+      userId,
+      'weekly',
+    );
 
     if (weeklyLimit.isEmpty) {
       return;
@@ -188,8 +188,10 @@ class AlertDetectionService {
       return;
     }
 
-    final categoryLimits =
-        await thresholdRepository.getCategoryThresholds(userId, category);
+    final categoryLimits = await thresholdRepository.getCategoryThresholds(
+      userId,
+      category,
+    );
 
     final timeFrameLimit = categoryLimits.firstWhere(
       (t) => t.type == timeFrame,
@@ -197,10 +199,11 @@ class AlertDetectionService {
     );
 
     if (categorySpending > timeFrameLimit.threshold) {
-      final percentageOver = (((categorySpending - timeFrameLimit.threshold) /
-                  timeFrameLimit.threshold) *
-              100)
-          .toStringAsFixed(1);
+      final percentageOver =
+          (((categorySpending - timeFrameLimit.threshold) /
+                      timeFrameLimit.threshold) *
+                  100)
+              .toStringAsFixed(1);
 
       final alert = Alert(
         id: 'alert_${DateTime.now().millisecondsSinceEpoch}',

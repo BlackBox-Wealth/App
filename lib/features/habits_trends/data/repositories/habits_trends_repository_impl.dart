@@ -2,6 +2,9 @@ import 'package:dartz/dartz.dart';
 import 'package:secure_wealth_guardian/core/errors/failures.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/data/datasources/habits_trends_local_datasource.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/data/datasources/habits_trends_remote_datasource.dart';
+import 'package:secure_wealth_guardian/features/habits_trends/data/models/portfolio_trend_model.dart';
+import 'package:secure_wealth_guardian/features/habits_trends/data/models/savings_habit_model.dart';
+import 'package:secure_wealth_guardian/features/habits_trends/data/models/trend_data_point_model.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/domain/entities/financial_insight.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/domain/entities/portfolio_trend.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/domain/entities/savings_habit.dart';
@@ -42,7 +45,7 @@ class HabitsTrendsRepositoryImpl implements HabitsTrendsRepository {
         final cached = await localDataSource.getCachedSpendingHabits();
         return Right(cached.map((h) => h.toDomainEntity()).toList());
       } catch (_) {
-        return Left(ServerFailure());
+        return Left(ServerFailure(message: 'Cache unavailable'));
       }
     }
   }
@@ -62,7 +65,7 @@ class HabitsTrendsRepositoryImpl implements HabitsTrendsRepository {
         final cached = await localDataSource.getCachedSavingsHabits();
         return Right(cached.map((h) => h.toDomainEntity()).toList());
       } catch (_) {
-        return Left(ServerFailure());
+        return Left(ServerFailure(message: 'Cache unavailable'));
       }
     }
   }
@@ -88,7 +91,7 @@ class HabitsTrendsRepositoryImpl implements HabitsTrendsRepository {
         final cached = await localDataSource.getCachedPortfolioTrends();
         return Right(cached.map((t) => t.toDomainEntity()).toList());
       } catch (_) {
-        return Left(ServerFailure());
+        return Left(ServerFailure(message: 'Cache unavailable'));
       }
     }
   }
@@ -110,7 +113,7 @@ class HabitsTrendsRepositoryImpl implements HabitsTrendsRepository {
         final cached = await localDataSource.getCachedInsights();
         return Right(cached.map((i) => i.toDomainEntity()).toList());
       } catch (_) {
-        return Left(ServerFailure());
+        return Left(ServerFailure(message: 'Cache unavailable'));
       }
     }
   }
@@ -130,7 +133,7 @@ class HabitsTrendsRepositoryImpl implements HabitsTrendsRepository {
 
       return Right(data.map((d) => d.toDomainEntity()).toList());
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -149,7 +152,7 @@ class HabitsTrendsRepositoryImpl implements HabitsTrendsRepository {
 
       return Right(data.map((d) => d.toDomainEntity()).toList());
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -166,7 +169,7 @@ class HabitsTrendsRepositoryImpl implements HabitsTrendsRepository {
 
       return Right(data.map((d) => d.toDomainEntity()).toList());
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -189,7 +192,7 @@ class HabitsTrendsRepositoryImpl implements HabitsTrendsRepository {
 
       return Right(comparison);
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -201,7 +204,7 @@ class HabitsTrendsRepositoryImpl implements HabitsTrendsRepository {
       await remoteDataSource.markInsightAsRead(insightId: insightId);
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 }

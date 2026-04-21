@@ -6,7 +6,7 @@ part 'wealth_action_model.g.dart';
 
 /// Data model for wealth action with JSON serialization
 @freezed
-class WealthActionModel with _$WealthActionModel {
+abstract class WealthActionModel with _$WealthActionModel {
   const factory WealthActionModel({
     required String id,
     required String userId,

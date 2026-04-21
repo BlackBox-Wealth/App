@@ -113,10 +113,11 @@ class _AppTourScreenState extends ConsumerState<AppTourScreen> {
           Expanded(
             child: PageView.builder(
               controller: _pageController,
+              itemCount: steps.length,
               onPageChanged: (index) {
                 setState(() => _currentStep = index);
               },
-              children: steps.map((step) => _buildStepView(step)).toList(),
+              itemBuilder: (context, index) => _buildStepView(steps[index]),
             ),
           ),
 

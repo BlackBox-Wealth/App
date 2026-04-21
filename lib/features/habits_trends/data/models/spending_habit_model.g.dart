@@ -16,10 +16,8 @@ _SpendingHabitModel _$SpendingHabitModelFromJson(Map<String, dynamic> json) =>
       transactionCount: (json['transactionCount'] as num).toInt(),
       periodStart: DateTime.parse(json['periodStart'] as String),
       periodEnd: DateTime.parse(json['periodEnd'] as String),
-      merchantBreakdown:
-          (json['merchantBreakdown'] as Map<String, dynamic>).map(
-        (k, e) => MapEntry(k, (e as num).toDouble()),
-      ),
+      merchantBreakdown: (json['merchantBreakdown'] as Map<String, dynamic>)
+          .map((k, e) => MapEntry(k, (e as num).toDouble())),
       changePercent: (json['changePercent'] as num).toDouble(),
       trend: json['trend'] as String,
     );

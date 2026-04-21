@@ -5,23 +5,26 @@ part 'alert_model.freezed.dart';
 part 'alert_model.g.dart';
 
 @freezed
-class AlertModel with _$AlertModel {
+abstract class AlertModel with _$AlertModel {
   const factory AlertModel({
     required String id,
-    required String userId,
-    required String type,
-    required String severity,
-    required String status,
-    required String title,
-    required String description,
+    @JsonKey(name: 'user_id') String? userId,
+    @JsonKey(name: 'alert_type') required String alertType,
+    @JsonKey(name: 'risk_score') double? riskScore,
+    String? reason,
+    String? description,
+    @JsonKey(name: 'payment_id') String? paymentId,
     required double amount,
+    @JsonKey(name: 'is_read', defaultValue: false) required bool isRead,
+    @JsonKey(name: 'created_at') required DateTime createdAt,
+    @JsonKey(name: 'read_at') DateTime? readAt,
+    String? title,
+    String? severity,
+    String? status,
     String? category,
-    String? merchantName,
-    String? accountId,
-    String? transactionId,
-    required DateTime createdAt,
-    DateTime? viewedAt,
-    DateTime? dismissedAt,
+    @JsonKey(name: 'merchant_name') String? merchantName,
+    @JsonKey(name: 'account_id') String? accountId,
+    @JsonKey(name: 'transaction_id') String? transactionId,
     Map<String, dynamic>? metadata,
   }) = _AlertModel;
 
@@ -29,58 +32,94 @@ class AlertModel with _$AlertModel {
 
   factory AlertModel.fromJson(Map<String, dynamic> json) =>
       _$AlertModelFromJson(json);
+}
 
-  AlertType _parseAlertType(String type) {
-    return AlertType.values.firstWhere((e) => e.name == type);
+extension AlertModelMapper on AlertModel {
+  /// Parse AlertType from string
+  static AlertType _parseAlertType(String type) {
+    switch (type) {
+      case 'overspending': return AlertType.overspending;
+      case 'large_transaction': return AlertType.largeTransaction;
+      case 'budget_exceeded': return AlertType.budgetExceeded;
+      case 'category_overspend': return AlertType.categoryOverspend;
+      case 'recurring_alert': return AlertType.recurringAlert;
+      case 'high_risk_payment': return AlertType.highRiskPayment;
+      case 'security': return AlertType.security;
+      case 'system': return AlertType.system;
+      default: return AlertType.system;
+    }
   }
 
-  AlertSeverity _parseAlertSeverity(String severity) {
-    return AlertSeverity.values.firstWhere((e) => e.name == severity);
+  /// Parse AlertSeverity from string
+  static AlertSeverity _parseAlertSeverity(String? severity) {
+    if (severity == null) return AlertSeverity.medium;
+    try {
+      return AlertSeverity.values.firstWhere((e) => e.name == severity);
+    } catch (_) {
+      return AlertSeverity.medium;
+    }
   }
 
-  AlertStatus _parseAlertStatus(String status) {
-    return AlertStatus.values.firstWhere((e) => e.name == status);
+  /// Parse AlertStatus from string
+  static AlertStatus _parseAlertStatus(String? status, bool isRead) {
+    if (isRead) return AlertStatus.read;
+    if (status == null) return AlertStatus.pending;
+    try {
+      return AlertStatus.values.firstWhere((e) => e.name == status);
+    } catch (_) {
+      return AlertStatus.pending;
+    }
   }
 
+  /// Convert model to domain entity
   Alert toDomainEntity() {
     return Alert(
       id: id,
       userId: userId,
-      type: _parseAlertType(type),
+      type: _parseAlertType(alertType),
       severity: _parseAlertSeverity(severity),
-      status: _parseAlertStatus(status),
-      title: title,
+      status: _parseAlertStatus(status, isRead),
+      title: title ?? reason ?? 'Alert',
       description: description,
+      reason: reason,
       amount: amount,
+      riskScore: riskScore,
       category: category,
       merchantName: merchantName,
       accountId: accountId,
       transactionId: transactionId,
+      paymentId: paymentId,
       createdAt: createdAt,
-      viewedAt: viewedAt,
-      dismissedAt: dismissedAt,
+      readAt: readAt,
+      isRead: isRead,
       metadata: metadata,
     );
   }
+}
 
-  static AlertModel fromDomainEntity(Alert alert) {
+extension AlertToDomainMapper on Alert {
+  /// Convert domain entity to model
+  AlertModel toModel() {
     return AlertModel(
-      id: alert.id,
-      userId: alert.userId,
-      type: alert.type.name,
-      severity: alert.severity.name,
-      status: alert.status.name,
-      title: alert.title,
-      description: alert.description,
-      amount: alert.amount,
-      category: alert.category,
-      merchantName: alert.merchantName,
-      accountId: alert.accountId,
-      transactionId: alert.transactionId,
-      createdAt: alert.createdAt,
-      viewedAt: alert.viewedAt,
-      dismissedAt: alert.dismissedAt,
-      metadata: alert.metadata,
+      id: id,
+      userId: userId,
+      alertType: type.name,
+      severity: severity.name,
+      status: status.name,
+      title: title,
+      description: description,
+      reason: reason,
+      amount: amount,
+      riskScore: riskScore,
+      category: category,
+      merchantName: merchantName,
+      accountId: accountId,
+      transactionId: transactionId,
+      paymentId: paymentId,
+      createdAt: createdAt,
+      readAt: readAt,
+      isRead: isRead,
+      metadata: metadata,
     );
   }
 }

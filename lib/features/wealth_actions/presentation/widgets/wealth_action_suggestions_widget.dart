@@ -53,7 +53,7 @@ class WealthActionSuggestionsWidget extends ConsumerWidget {
                         size: 20,
                       ),
                     ),
-                    const SizedBox(width: UIConstants.spacingSmall),
+                    const SizedBox(width: UIConstants.spacing8),
                     Text(
                       'Wealth Actions',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -78,7 +78,7 @@ class WealthActionSuggestionsWidget extends ConsumerWidget {
                   ),
               ],
             ),
-            const SizedBox(height: UIConstants.spacingMedium),
+            const SizedBox(height: UIConstants.spacing16),
 
             // Actions list
             ...actions.take(suggestionsLimit).map(
@@ -96,7 +96,7 @@ class WealthActionSuggestionsWidget extends ConsumerWidget {
       },
       loading: () => Padding(
         padding: const EdgeInsets.symmetric(
-          vertical: UIConstants.spacingMedium,
+          vertical: UIConstants.spacing16,
         ),
         child: SizedBox(
           height: 100,

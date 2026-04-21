@@ -28,9 +28,10 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
       AlertModel(
         id: 'alert_001',
         userId: userId,
-        type: 'largeTransaction',
+        alertType: 'large_transaction',
         severity: 'high',
         status: 'pending',
+        isRead: false,
         title: 'Large Transaction Detected',
         description:
             'You made a transaction of ₹45,000 at MG Road Electronics. This is higher than your typical spending.',
@@ -44,9 +45,10 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
       AlertModel(
         id: 'alert_002',
         userId: userId,
-        type: 'overspending',
+        alertType: 'overspending',
         severity: 'critical',
         status: 'pending',
+        isRead: false,
         title: 'Daily Spending Limit Exceeded',
         description:
             'You have exceeded your daily spending limit of ₹50,000. Current spend: ₹67,500',
@@ -56,9 +58,10 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
       AlertModel(
         id: 'alert_003',
         userId: userId,
-        type: 'categoryOverspend',
+        alertType: 'category_overspend',
         severity: 'medium',
         status: 'pending',
+        isRead: false,
         title: 'Food & Dining Overspending',
         description:
             'Your Food & Dining spending this week (₹8,750) is 45% higher than your average (₹6,000).',
@@ -69,22 +72,24 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
       AlertModel(
         id: 'alert_004',
         userId: userId,
-        type: 'budgetExceeded',
+        alertType: 'budget_exceeded',
         severity: 'high',
-        status: 'viewed',
+        status: 'read',
+        isRead: true,
         title: 'Monthly Budget Alert',
         description:
             'Your monthly spending budget has exceeded by 28%. You have spent ₹1,28,000 out of ₹1,00,000 budget.',
         amount: 1280000,
         createdAt: DateTime.now().subtract(const Duration(days: 1)),
-        viewedAt: DateTime.now().subtract(const Duration(hours: 12)),
+        readAt: DateTime.now().subtract(const Duration(hours: 12)),
       ),
       AlertModel(
         id: 'alert_005',
         userId: userId,
-        type: 'largeTransaction',
+        alertType: 'large_transaction',
         severity: 'high',
-        status: 'viewed',
+        status: 'read',
+        isRead: true,
         title: 'Large Transaction Detected',
         description:
             'You made a transaction of ₹35,000 at Premium Cinema. This is higher than your typical spending.',
@@ -94,14 +99,15 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
         accountId: 'account_001',
         transactionId: 'txn_002',
         createdAt: DateTime.now().subtract(const Duration(days: 2)),
-        viewedAt: DateTime.now().subtract(const Duration(days: 1)),
+        readAt: DateTime.now().subtract(const Duration(days: 1)),
       ),
       AlertModel(
         id: 'alert_006',
         userId: userId,
-        type: 'recurringAlert',
+        alertType: 'recurring_alert',
         severity: 'low',
-        status: 'viewed',
+        status: 'read',
+        isRead: true,
         title: 'Subscription Renewal Coming',
         description:
             'Your Netflix subscription will renew on 25th April 2026 for ₹499',
@@ -109,7 +115,7 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
         category: 'Subscriptions',
         merchantName: 'Netflix',
         createdAt: DateTime.now().subtract(const Duration(days: 3)),
-        viewedAt: DateTime.now().subtract(const Duration(days: 2)),
+        readAt: DateTime.now().subtract(const Duration(days: 2)),
       ),
     ];
 
@@ -117,9 +123,10 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
       AlertModel(
         id: 'alert_101',
         userId: userId,
-        type: 'largeTransaction',
+        alertType: 'large_transaction',
         severity: 'medium',
         status: 'dismissed',
+        isRead: true,
         title: 'Large Transaction Detected',
         description:
             'You made a transaction of ₹22,000 at Amazon. This is higher than your typical spending.',
@@ -129,21 +136,20 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
         accountId: 'account_001',
         transactionId: 'txn_003',
         createdAt: DateTime.now().subtract(const Duration(days: 10)),
-        dismissedAt: DateTime.now().subtract(const Duration(days: 9)),
       ),
       AlertModel(
         id: 'alert_102',
         userId: userId,
-        type: 'categoryOverspend',
+        alertType: 'category_overspend',
         severity: 'low',
         status: 'dismissed',
+        isRead: true,
         title: 'Travel Spending Alert',
         description:
             'Your Travel spending this week (₹15,000) has increased. Keep monitoring.',
         amount: 15000,
         category: 'Travel',
         createdAt: DateTime.now().subtract(const Duration(days: 20)),
-        dismissedAt: DateTime.now().subtract(const Duration(days: 18)),
       ),
     ];
   }
@@ -151,7 +157,7 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
   @override
   Future<void> createAlert(AlertModel alert) async {
     await Future.delayed(const Duration(milliseconds: 300));
-    final userId = alert.userId;
+    final userId = alert.userId ?? '';
     if (!_alertsStore.containsKey(userId)) {
       _alertsStore[userId] = [];
     }
@@ -171,7 +177,7 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
   Future<List<AlertModel>> getPendingAlerts(String userId) async {
     await Future.delayed(const Duration(milliseconds: 300));
     return (_alertsStore[userId] ?? [])
-        .where((alert) => alert.status == 'pending')
+        .where((alert) => !alert.isRead)
         .toList();
   }
 
@@ -182,8 +188,9 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
       for (int i = 0; i < alerts.length; i++) {
         if (alerts[i].id == alertId) {
           alerts[i] = alerts[i].copyWith(
-            status: 'viewed',
-            viewedAt: DateTime.now(),
+            status: 'read',
+            isRead: true,
+            readAt: DateTime.now(),
           );
           return;
         }
@@ -200,7 +207,7 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
         if (alerts[i].id == alertId) {
           final dismissedAlert = alerts[i].copyWith(
             status: 'dismissed',
-            dismissedAt: DateTime.now(),
+            isRead: true,
           );
           alerts.removeAt(i);
           _dismissedAlertsStore.putIfAbsent(userId, () => []);
@@ -227,7 +234,7 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
     await Future.delayed(const Duration(milliseconds: 300));
     final cutoffDate = DateTime.now().subtract(Duration(days: daysOld));
     _dismissedAlertsStore[userId]?.removeWhere((alert) {
-      final dismissedAt = alert.dismissedAt;
+      final dismissedAt = alert.readAt;
       return dismissedAt != null && dismissedAt.isBefore(cutoffDate);
     });
   }
@@ -235,21 +242,27 @@ class AlertLocalDataSourceImpl implements AlertLocalDataSource {
   @override
   Future<List<AlertModel>> getAlertsByType(String userId, String type) async {
     await Future.delayed(const Duration(milliseconds: 300));
-    return getAllAlerts(userId)
-        .then((alerts) => alerts.where((alert) => alert.type == type).toList());
+    return getAllAlerts(
+      userId,
+    ).then((alerts) => alerts.where((alert) => alert.alertType == type).toList());
   }
 
   @override
   Future<List<AlertModel>> getAlertsBySeverity(
-      String userId, String severity) async {
+    String userId,
+    String severity,
+  ) async {
     await Future.delayed(const Duration(milliseconds: 300));
-    return getAllAlerts(userId).then((alerts) =>
-        alerts.where((alert) => alert.severity == severity).toList());
+    return getAllAlerts(userId).then(
+      (alerts) => alerts.where((alert) => alert.severity == severity).toList(),
+    );
   }
 
   @override
-  Future<List<AlertModel>> getRecentAlerts(String userId,
-      {int limit = 20}) async {
+  Future<List<AlertModel>> getRecentAlerts(
+    String userId, {
+    int limit = 20,
+  }) async {
     await Future.delayed(const Duration(milliseconds: 300));
     final allAlerts = await getAllAlerts(userId);
     allAlerts.sort((a, b) => b.createdAt.compareTo(a.createdAt));

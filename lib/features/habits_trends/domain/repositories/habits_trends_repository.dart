@@ -1,10 +1,12 @@
+import 'package:dartz/dartz.dart';
 import 'package:secure_wealth_guardian/core/errors/failures.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/domain/entities/financial_insight.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/domain/entities/portfolio_trend.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/domain/entities/savings_habit.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/domain/entities/spending_habit.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/domain/entities/trend_data_point.dart';
-import 'package:secure_wealth_guardian/shared/repositories/repository_interfaces.dart';
+import 'package:secure_wealth_guardian/shared/repositories/repository_interfaces.dart'
+    hide Either;
 
 /// Abstract repository interface for habits and trends
 abstract class HabitsTrendsRepository {
@@ -62,7 +64,5 @@ abstract class HabitsTrendsRepository {
   });
 
   /// Mark insight as read
-  Future<Either<Failure, void>> markInsightAsRead({
-    required String insightId,
-  });
+  Future<Either<Failure, void>> markInsightAsRead({required String insightId});
 }

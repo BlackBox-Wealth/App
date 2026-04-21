@@ -57,131 +57,121 @@ final generateRecommendationsProvider = Provider<GenerateRecommendations>(
 
 // ============== STATE NOTIFIERS ==============
 
-/// StateNotifier for managing recommended actions
-class RecommendedActionsNotifier
-    extends StateNotifier<AsyncValue<List<WealthAction>>> {
-  final GetRecommendedActions getRecommendedActions;
+/// AsyncNotifier for managing recommended actions
+class RecommendedActionsNotifier extends AsyncNotifier<List<WealthAction>> {
   final String userId;
+  late final GetRecommendedActions _getRecommendedActions;
 
-  RecommendedActionsNotifier({
-    required this.getRecommendedActions,
-    required this.userId,
-  }) : super(const AsyncValue.loading()) {
-    loadActions();
-  }
+  RecommendedActionsNotifier(this.userId);
 
-  Future<void> loadActions() async {
-    state = const AsyncValue.loading();
-    final result = await getRecommendedActions(userId: userId);
-    state = result.fold(
-      (failure) => AsyncValue.error(failure, StackTrace.current),
-      (actions) => AsyncValue.data(actions),
+  @override
+  Future<List<WealthAction>> build() async {
+    _getRecommendedActions = ref.watch(getRecommendedActionsProvider);
+    final result = await _getRecommendedActions(userId: userId);
+    return result.fold(
+      (failure) => throw failure,
+      (actions) => actions,
     );
   }
 
-  Future<void> refresh() => loadActions();
+  Future<void> refresh() =>
+      ref.refresh(recommendedActionsProvider(userId).future);
 }
 
-/// StateNotifier for managing top priority actions
-class TopPriorityActionsNotifier
-    extends StateNotifier<AsyncValue<List<WealthAction>>> {
-  final GetTopPriorityActions getTopPriorityActions;
+/// AsyncNotifier for managing top priority actions
+class TopPriorityActionsNotifier extends AsyncNotifier<List<WealthAction>> {
   final String userId;
   final int limit;
+  late final GetTopPriorityActions _getTopPriorityActions;
 
   TopPriorityActionsNotifier({
-    required this.getTopPriorityActions,
     required this.userId,
     required this.limit,
-  }) : super(const AsyncValue.loading()) {
-    loadActions();
-  }
+  });
 
-  Future<void> loadActions() async {
-    state = const AsyncValue.loading();
-    final result = await getTopPriorityActions(
+  @override
+  Future<List<WealthAction>> build() async {
+    _getTopPriorityActions = ref.watch(getTopPriorityActionsProvider);
+    final result = await _getTopPriorityActions(
       userId: userId,
       limit: limit,
     );
-    state = result.fold(
-      (failure) => AsyncValue.error(failure, StackTrace.current),
-      (actions) => AsyncValue.data(actions),
+    return result.fold(
+      (failure) => throw failure,
+      (actions) => actions,
     );
   }
 
-  Future<void> refresh() => loadActions();
+  Future<void> refresh() =>
+      ref.refresh(topPriorityActionsProvider((userId, limit)).future);
 }
 
-/// StateNotifier for managing actions by category
-class ActionsByCategoryNotifier
-    extends StateNotifier<AsyncValue<List<WealthAction>>> {
-  final GetActionsByCategory getActionsByCategory;
+/// AsyncNotifier for managing actions by category
+class ActionsByCategoryNotifier extends AsyncNotifier<List<WealthAction>> {
   final String userId;
   final String category;
+  late final GetActionsByCategory _getActionsByCategory;
 
   ActionsByCategoryNotifier({
-    required this.getActionsByCategory,
     required this.userId,
     required this.category,
-  }) : super(const AsyncValue.loading()) {
-    loadActions();
-  }
+  });
 
-  Future<void> loadActions() async {
-    state = const AsyncValue.loading();
-    final result = await getActionsByCategory(
+  @override
+  Future<List<WealthAction>> build() async {
+    _getActionsByCategory = ref.watch(getActionsByCategoryProvider);
+    final result = await _getActionsByCategory(
       userId: userId,
       category: category,
     );
-    state = result.fold(
-      (failure) => AsyncValue.error(failure, StackTrace.current),
-      (actions) => AsyncValue.data(actions),
+    return result.fold(
+      (failure) => throw failure,
+      (actions) => actions,
     );
   }
 
-  Future<void> refresh() => loadActions();
+  Future<void> refresh() =>
+      ref.refresh(actionsByCategoryProvider((userId, category)).future);
 }
 
-/// StateNotifier for managing completed actions
-class CompletedActionsNotifier
-    extends StateNotifier<AsyncValue<List<WealthAction>>> {
-  final WealthActionsRepository repository;
+/// AsyncNotifier for managing completed actions
+class CompletedActionsNotifier extends AsyncNotifier<List<WealthAction>> {
   final String userId;
 
-  CompletedActionsNotifier({
-    required this.repository,
-    required this.userId,
-  }) : super(const AsyncValue.loading()) {
-    loadActions();
-  }
+  CompletedActionsNotifier(this.userId);
 
-  Future<void> loadActions() async {
-    state = const AsyncValue.loading();
+  @override
+  Future<List<WealthAction>> build() async {
+    final repository = ref.watch(wealthActionsRepositoryProvider);
     final result = await repository.getCompletedActions(userId: userId);
-    state = result.fold(
-      (failure) => AsyncValue.error(failure, StackTrace.current),
-      (actions) => AsyncValue.data(actions),
+    return result.fold(
+      (failure) => throw failure,
+      (actions) => actions,
     );
   }
 
-  Future<void> refresh() => loadActions();
+  Future<void> refresh() =>
+      ref.refresh(completedActionsProvider(userId).future);
 }
 
-/// StateNotifier for action operations (update status, dismiss)
-class ActionOperationNotifier extends StateNotifier<AsyncValue<void>> {
-  final UpdateActionStatus updateActionStatus;
-  final DismissAction dismissAction;
+/// AsyncNotifier for action operations (update status, dismiss)
+class ActionOperationNotifier extends AsyncNotifier<void> {
   final String userId;
+  late final UpdateActionStatus _updateActionStatus;
+  late final DismissAction _dismissAction;
 
-  ActionOperationNotifier({
-    required this.updateActionStatus,
-    required this.dismissAction,
-    required this.userId,
-  }) : super(const AsyncValue.data(null));
+  ActionOperationNotifier(this.userId);
+
+  @override
+  Future<void> build() async {
+    _updateActionStatus = ref.watch(updateActionStatusProvider);
+    _dismissAction = ref.watch(dismissActionProvider);
+    return;
+  }
 
   Future<void> updateStatus(String actionId, String newStatus) async {
     state = const AsyncValue.loading();
-    final result = await updateActionStatus(
+    final result = await _updateActionStatus(
       userId: userId,
       actionId: actionId,
       newStatus: newStatus,
@@ -194,7 +184,7 @@ class ActionOperationNotifier extends StateNotifier<AsyncValue<void>> {
 
   Future<void> dismiss(String actionId) async {
     state = const AsyncValue.loading();
-    final result = await dismissAction(userId: userId, actionId: actionId);
+    final result = await _dismissAction(userId: userId, actionId: actionId);
     state = result.fold(
       (failure) => AsyncValue.error(failure, StackTrace.current),
       (success) => const AsyncValue.data(null),
@@ -205,53 +195,39 @@ class ActionOperationNotifier extends StateNotifier<AsyncValue<void>> {
 // ============== PROVIDERS ==============
 
 /// Provider for recommended actions (family - parameterized by userId)
-final recommendedActionsProvider = StateNotifierProvider.family<
-    RecommendedActionsNotifier, AsyncValue<List<WealthAction>>, String>(
-  (ref, userId) => RecommendedActionsNotifier(
-    getRecommendedActions: ref.watch(getRecommendedActionsProvider),
-    userId: userId,
-  ),
+final recommendedActionsProvider = AsyncNotifierProvider.family<
+    RecommendedActionsNotifier, List<WealthAction>, String>(
+  (userId) => RecommendedActionsNotifier(userId),
 );
 
 /// Provider for top priority actions (family - parameterized by userId and limit)
-final topPriorityActionsProvider = StateNotifierProvider.family<
-    TopPriorityActionsNotifier,
-    AsyncValue<List<WealthAction>>,
-    (String userId, int limit)>(
-  (ref, params) => TopPriorityActionsNotifier(
-    getTopPriorityActions: ref.watch(getTopPriorityActionsProvider),
+final topPriorityActionsProvider = AsyncNotifierProvider.family<
+    TopPriorityActionsNotifier, List<WealthAction>, (String userId, int limit)>(
+  (params) => TopPriorityActionsNotifier(
     userId: params.$1,
     limit: params.$2,
   ),
 );
 
 /// Provider for actions by category (family - parameterized by userId and category)
-final actionsByCategoryProvider = StateNotifierProvider.family<
+final actionsByCategoryProvider = AsyncNotifierProvider.family<
     ActionsByCategoryNotifier,
-    AsyncValue<List<WealthAction>>,
+    List<WealthAction>,
     (String userId, String category)>(
-  (ref, params) => ActionsByCategoryNotifier(
-    getActionsByCategory: ref.watch(getActionsByCategoryProvider),
+  (params) => ActionsByCategoryNotifier(
     userId: params.$1,
     category: params.$2,
   ),
 );
 
 /// Provider for completed actions (family - parameterized by userId)
-final completedActionsProvider = StateNotifierProvider.family<
-    CompletedActionsNotifier, AsyncValue<List<WealthAction>>, String>(
-  (ref, userId) => CompletedActionsNotifier(
-    repository: ref.watch(wealthActionsRepositoryProvider),
-    userId: userId,
-  ),
+final completedActionsProvider = AsyncNotifierProvider.family<
+    CompletedActionsNotifier, List<WealthAction>, String>(
+  (userId) => CompletedActionsNotifier(userId),
 );
 
 /// Provider for action operations
-final actionOperationProvider = StateNotifierProvider.family<
-    ActionOperationNotifier, AsyncValue<void>, String>(
-  (ref, userId) => ActionOperationNotifier(
-    updateActionStatus: ref.watch(updateActionStatusProvider),
-    dismissAction: ref.watch(dismissActionProvider),
-    userId: userId,
-  ),
+final actionOperationProvider =
+    AsyncNotifierProvider.family<ActionOperationNotifier, void, String>(
+  (userId) => ActionOperationNotifier(userId),
 );

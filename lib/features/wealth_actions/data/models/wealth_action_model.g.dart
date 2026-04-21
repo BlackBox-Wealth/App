@@ -16,8 +16,8 @@ _WealthActionModel _$WealthActionModelFromJson(Map<String, dynamic> json) =>
       actionType: json['actionType'] as String,
       priority: (json['priority'] as num).toDouble(),
       status: json['status'] as String,
-      estimatedMonthlyImpact:
-          (json['estimatedMonthlyImpact'] as num).toDouble(),
+      estimatedMonthlyImpact: (json['estimatedMonthlyImpact'] as num)
+          .toDouble(),
       estimatedAnnualImpact: (json['estimatedAnnualImpact'] as num).toDouble(),
       timeline: json['timeline'] as String,
       targetMetric: json['targetMetric'] as String,

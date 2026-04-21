@@ -96,157 +96,87 @@ final resetOnboardingProvider = Provider((ref) {
 
 // ============== STATE NOTIFIERS ==============
 
-/// State notifier for first time user status
-class FirstTimeUserNotifier extends StateNotifier<AsyncValue<bool>> {
-  final CheckIfFirstTimeUserUseCase _checkIfFirstTimeUserUseCase;
-
-  FirstTimeUserNotifier({
-    required CheckIfFirstTimeUserUseCase checkIfFirstTimeUserUseCase,
-  })  : _checkIfFirstTimeUserUseCase = checkIfFirstTimeUserUseCase,
-        super(const AsyncValue.loading());
-
-  /// Load first time user status
-  Future<void> loadStatus() async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => _checkIfFirstTimeUserUseCase());
+/// Notifier for first time user status
+class FirstTimeUserNotifier extends AsyncNotifier<bool> {
+  @override
+  Future<bool> build() async {
+    final useCase = ref.watch(checkIfFirstTimeUserProvider);
+    return useCase();
   }
 }
 
-/// State notifier for onboarding steps
-class OnboardingStepsNotifier
-    extends StateNotifier<AsyncValue<List<OnboardingStep>>> {
-  final GetOnboardingStepsUseCase _getOnboardingStepsUseCase;
+/// Notifier for onboarding steps (family by flow type)
+class OnboardingStepsNotifier extends AsyncNotifier<List<OnboardingStep>> {
+  final String flowType;
+  OnboardingStepsNotifier(this.flowType);
 
-  OnboardingStepsNotifier({
-    required GetOnboardingStepsUseCase getOnboardingStepsUseCase,
-  })  : _getOnboardingStepsUseCase = getOnboardingStepsUseCase,
-        super(const AsyncValue.loading());
-
-  /// Load onboarding steps for a flow type
-  Future<void> loadSteps(String flowType) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => _getOnboardingStepsUseCase(flowType));
+  @override
+  Future<List<OnboardingStep>> build() async {
+    final useCase = ref.watch(getOnboardingStepsProvider);
+    return useCase(flowType);
   }
 }
 
-/// State notifier for feature tutorial steps
+/// Notifier for feature tutorial steps (family by feature name)
 class FeatureTutorialStepsNotifier
-    extends StateNotifier<AsyncValue<List<OnboardingStep>>> {
-  final GetFeatureTutorialStepsUseCase _getFeatureTutorialStepsUseCase;
+    extends AsyncNotifier<List<OnboardingStep>> {
+  final String featureName;
+  FeatureTutorialStepsNotifier(this.featureName);
 
-  FeatureTutorialStepsNotifier({
-    required GetFeatureTutorialStepsUseCase getFeatureTutorialStepsUseCase,
-  })  : _getFeatureTutorialStepsUseCase = getFeatureTutorialStepsUseCase,
-        super(const AsyncValue.loading());
-
-  /// Load tutorial steps for a feature
-  Future<void> loadSteps(String featureName) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-        () => _getFeatureTutorialStepsUseCase(featureName));
+  @override
+  Future<List<OnboardingStep>> build() async {
+    final useCase = ref.watch(getFeatureTutorialStepsProvider);
+    return useCase(featureName);
   }
 }
 
-/// State notifier for onboarding progress
-class OnboardingProgressNotifier extends StateNotifier<int> {
-  final MarkAppAsOpenedUseCase _markAppAsOpenedUseCase;
-  final MarkOnboardingAsCompletedUseCase _markOnboardingAsCompletedUseCase;
-  final MarkAppTourAsViewedUseCase _markAppTourAsViewedUseCase;
-  final MarkFeatureAsViewedUseCase _markFeatureAsViewedUseCase;
+/// Notifier for onboarding progress (step index)
+class OnboardingProgressNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
 
-  OnboardingProgressNotifier({
-    required MarkAppAsOpenedUseCase markAppAsOpenedUseCase,
-    required MarkOnboardingAsCompletedUseCase markOnboardingAsCompletedUseCase,
-    required MarkAppTourAsViewedUseCase markAppTourAsViewedUseCase,
-    required MarkFeatureAsViewedUseCase markFeatureAsViewedUseCase,
-  })  : _markAppAsOpenedUseCase = markAppAsOpenedUseCase,
-        _markOnboardingAsCompletedUseCase = markOnboardingAsCompletedUseCase,
-        _markAppTourAsViewedUseCase = markAppTourAsViewedUseCase,
-        _markFeatureAsViewedUseCase = markFeatureAsViewedUseCase,
-        super(0);
+  void nextStep() => state++;
 
-  /// Move to next step
-  void nextStep() {
-    state++;
-  }
-
-  /// Move to previous step
   void previousStep() {
-    if (state > 0) {
-      state--;
-    }
+    if (state > 0) state--;
   }
 
-  /// Mark app as opened (not first time)
-  Future<void> markAppAsOpened() async {
-    await _markAppAsOpenedUseCase();
-  }
+  Future<void> markAppAsOpened() async =>
+      ref.read(markAppAsOpenedProvider)();
 
-  /// Mark onboarding as completed
-  Future<void> completeOnboarding() async {
-    await _markOnboardingAsCompletedUseCase();
-  }
+  Future<void> completeOnboarding() async =>
+      ref.read(markOnboardingAsCompletedProvider)();
 
-  /// Mark app tour as viewed
-  Future<void> completeAppTour() async {
-    await _markAppTourAsViewedUseCase();
-  }
+  Future<void> completeAppTour() async =>
+      ref.read(markAppTourAsViewedProvider)();
 
-  /// Mark feature as viewed
-  Future<void> markFeatureAsViewed(String featureName) async {
-    await _markFeatureAsViewedUseCase(featureName);
-  }
+  Future<void> markFeatureAsViewed(String featureName) async =>
+      ref.read(markFeatureAsViewedProvider)(featureName);
 
-  /// Reset to initial state
-  void reset() {
-    state = 0;
-  }
+  void reset() => state = 0;
 }
 
-// ============== STATE NOTIFIER PROVIDERS ==============
+// ============== PROVIDERS ==============
 
 /// First time user status provider
 final firstTimeUserProvider =
-    StateNotifierProvider<FirstTimeUserNotifier, AsyncValue<bool>>((ref) {
-  final useCase = ref.watch(checkIfFirstTimeUserProvider);
-  return FirstTimeUserNotifier(checkIfFirstTimeUserUseCase: useCase);
-});
+    AsyncNotifierProvider<FirstTimeUserNotifier, bool>(
+        FirstTimeUserNotifier.new);
 
 /// Onboarding steps provider (family for different flow types)
-final onboardingStepsProvider = StateNotifierProvider.family<
-    OnboardingStepsNotifier, AsyncValue<List<OnboardingStep>>, String>(
-  (ref, flowType) {
-    final useCase = ref.watch(getOnboardingStepsProvider);
-    return OnboardingStepsNotifier(getOnboardingStepsUseCase: useCase);
-  },
-);
+final onboardingStepsProvider = AsyncNotifierProvider.family<
+    OnboardingStepsNotifier, List<OnboardingStep>, String>(
+    (arg) => OnboardingStepsNotifier(arg));
 
 /// Feature tutorial steps provider (family for different features)
-final featureTutorialStepsProvider = StateNotifierProvider.family<
-    FeatureTutorialStepsNotifier, AsyncValue<List<OnboardingStep>>, String>(
-  (ref, featureName) {
-    final useCase = ref.watch(getFeatureTutorialStepsProvider);
-    return FeatureTutorialStepsNotifier(
-        getFeatureTutorialStepsUseCase: useCase);
-  },
-);
+final featureTutorialStepsProvider = AsyncNotifierProvider.family<
+    FeatureTutorialStepsNotifier, List<OnboardingStep>, String>(
+    (arg) => FeatureTutorialStepsNotifier(arg));
 
 /// Onboarding progress provider
 final onboardingProgressProvider =
-    StateNotifierProvider<OnboardingProgressNotifier, int>((ref) {
-  final markAppAsOpened = ref.watch(markAppAsOpenedProvider);
-  final markOnboardingAsCompleted =
-      ref.watch(markOnboardingAsCompletedProvider);
-  final markAppTourAsViewed = ref.watch(markAppTourAsViewedProvider);
-  final markFeatureAsViewed = ref.watch(markFeatureAsViewedProvider);
-
-  return OnboardingProgressNotifier(
-    markAppAsOpenedUseCase: markAppAsOpened,
-    markOnboardingAsCompletedUseCase: markOnboardingAsCompleted,
-    markAppTourAsViewedUseCase: markAppTourAsViewed,
-    markFeatureAsViewedUseCase: markFeatureAsViewed,
-  );
-});
+    NotifierProvider<OnboardingProgressNotifier, int>(
+        OnboardingProgressNotifier.new);
 
 // ============== CONVENIENCE PROVIDERS ==============
 

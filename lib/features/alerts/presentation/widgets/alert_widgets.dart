@@ -56,7 +56,7 @@ class AlertNotificationBanner extends ConsumerWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      alert.description,
+                      alert.displayDescription,
                       style: const TextStyle(
                         fontSize: 13,
                         color: Colors.white70,
@@ -144,7 +144,7 @@ class AlertsBadge extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pendingCount = ref.watch(pendingAlertCountProvider(userId));
+    final pendingCount = ref.watch(pendingAlertCountProvider);
 
     return pendingCount.when(
       data: (count) => count > 0
@@ -193,7 +193,7 @@ class RecentAlertsWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final recentAlerts = ref.watch(recentAlertsProvider(userId));
+    final recentAlerts = ref.watch(recentAlertsProvider);
 
     return recentAlerts.when(
       data: (alerts) => alerts.isEmpty
@@ -277,7 +277,7 @@ class _AlertListItem extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  alert.description,
+                  alert.displayDescription,
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey[600],

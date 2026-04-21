@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:secure_wealth_guardian/core/errors/failure.dart';
+import 'package:secure_wealth_guardian/core/errors/failures.dart';
 import 'package:secure_wealth_guardian/features/wealth_actions/data/datasources/wealth_activities_local_datasource.dart';
 import 'package:secure_wealth_guardian/features/wealth_actions/data/datasources/wealth_activities_remote_datasource.dart';
 import 'package:secure_wealth_guardian/features/wealth_actions/data/models/wealth_activity_model.dart';
@@ -29,14 +29,15 @@ class WealthActivitiesRepositoryImpl implements WealthActivitiesRepository {
         final cached = await localDataSource.getCachedActivities(userId);
         return Right(cached.map((m) => m.toDomainEntity()).toList());
       } catch (_) {
-        return Left(CacheFailure());
+        return Left(CacheFailure(message: e.toString()));
       }
     }
   }
 
   @override
   Future<Either<Failure, WealthActivity>> getActivityById(
-      String activityId) async {
+    String activityId,
+  ) async {
     try {
       final activity = await remoteDataSource.getActivityById(activityId);
       await localDataSource.cacheActivity(activity);
@@ -48,9 +49,9 @@ class WealthActivitiesRepositoryImpl implements WealthActivitiesRepository {
         if (cached != null) {
           return Right(cached.toDomainEntity());
         }
-        return Left(CacheFailure());
+        return Left(CacheFailure(message: e.toString()));
       } catch (_) {
-        return Left(CacheFailure());
+        return Left(CacheFailure(message: e.toString()));
       }
     }
   }
@@ -61,12 +62,14 @@ class WealthActivitiesRepositoryImpl implements WealthActivitiesRepository {
     String type,
   ) async {
     try {
-      final activities =
-          await remoteDataSource.getActivitiesByType(userId, type);
+      final activities = await remoteDataSource.getActivitiesByType(
+        userId,
+        type,
+      );
       await localDataSource.cacheActivities(activities);
       return Right(activities.map((m) => m.toDomainEntity()).toList());
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -79,7 +82,7 @@ class WealthActivitiesRepositoryImpl implements WealthActivitiesRepository {
       await localDataSource.cacheActivities(activities);
       return Right(activities.map((m) => m.toDomainEntity()).toList());
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -88,12 +91,12 @@ class WealthActivitiesRepositoryImpl implements WealthActivitiesRepository {
     WealthActivity activity,
   ) async {
     try {
-      final model = WealthActivityModel.fromEntity(activity);
+      final model = WealthActivityModelX.fromEntity(activity);
       final created = await remoteDataSource.createActivity(model);
       await localDataSource.cacheActivity(created);
       return Right(created.toDomainEntity());
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -112,7 +115,7 @@ class WealthActivitiesRepositoryImpl implements WealthActivitiesRepository {
       await localDataSource.cacheActivity(updated);
       return Right(updated.toDomainEntity());
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -125,7 +128,7 @@ class WealthActivitiesRepositoryImpl implements WealthActivitiesRepository {
       await localDataSource.cacheActivity(completed);
       return Right(completed.toDomainEntity());
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -138,7 +141,7 @@ class WealthActivitiesRepositoryImpl implements WealthActivitiesRepository {
       await localDataSource.cacheActivity(abandoned);
       return Right(abandoned.toDomainEntity());
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -149,23 +152,20 @@ class WealthActivitiesRepositoryImpl implements WealthActivitiesRepository {
     try {
       // For now, derive progress from activity
       final activityResult = await getActivityById(activityId);
-      return activityResult.fold(
-        (failure) => Left(failure),
-        (activity) {
-          final progress = ActivityProgress(
-            activityId: activity.id,
-            userId: activity.userId,
-            currentStep: activity.currentStepIndex,
-            completedSteps: activity.data,
-            startedAt: activity.startedAt ?? activity.createdAt,
-            lastUpdatedAt: DateTime.now(),
-            abandoned: activity.status == 'abandoned',
-          );
-          return Right(progress);
-        },
-      );
+      return activityResult.fold((failure) => Left(failure), (activity) {
+        final progress = ActivityProgress(
+          activityId: activity.id,
+          userId: activity.userId,
+          currentStep: activity.currentStepIndex,
+          completedSteps: activity.data,
+          startedAt: activity.startedAt ?? activity.createdAt,
+          lastUpdatedAt: DateTime.now(),
+          abandoned: activity.status == 'abandoned',
+        );
+        return Right(progress);
+      });
     } catch (e) {
-      return Left(CacheFailure());
+      return Left(CacheFailure(message: e.toString()));
     }
   }
 
@@ -174,12 +174,13 @@ class WealthActivitiesRepositoryImpl implements WealthActivitiesRepository {
     String userId,
   ) async {
     try {
-      final activities =
-          await remoteDataSource.getRecommendedActivities(userId);
+      final activities = await remoteDataSource.getRecommendedActivities(
+        userId,
+      );
       await localDataSource.cacheActivities(activities);
       return Right(activities.map((m) => m.toDomainEntity()).toList());
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 }

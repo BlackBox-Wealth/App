@@ -30,10 +30,9 @@ class _SavingsTrendsScreenState extends ConsumerState<SavingsTrendsScreen> {
 
     final trendData = selectedHabitId != null
         ? ref.watch(trendDataProvider(
-            (
+            TrendDataArg(
               userId: SavingsTrendsScreen.mockUserId,
               trendType: 'savings',
-              category: null,
               habitId: selectedHabitId,
               months: selectedMonths,
             ),

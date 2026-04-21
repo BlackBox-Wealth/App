@@ -7,7 +7,7 @@ part 'domain_models.g.dart';
 // ==================== User & Authentication ====================
 
 @freezed
-class User with _$User {
+abstract class User with _$User {
   const factory User({
     required String id,
     required String phoneNumber,
@@ -29,7 +29,7 @@ class User with _$User {
 enum UserMode { retail, corporate, nri, soleProprietor }
 
 @freezed
-class KycStatus with _$KycStatus {
+abstract class KycStatus with _$KycStatus {
   const factory KycStatus({
     required String status, // pending, inprogress, completed, rejected
     required DateTime lastUpdated,
@@ -41,7 +41,7 @@ class KycStatus with _$KycStatus {
 }
 
 @freezed
-class UserProfile with _$UserProfile {
+abstract class UserProfile with _$UserProfile {
   const factory UserProfile({
     required String userId,
     required String phoneNumber,
@@ -70,7 +70,7 @@ class UserProfile with _$UserProfile {
 // ==================== Accounts ====================
 
 @freezed
-class BankAccount with _$BankAccount {
+abstract class BankAccount with _$BankAccount {
   const factory BankAccount({
     required String id,
     required String accountNumber,
@@ -92,7 +92,7 @@ class BankAccount with _$BankAccount {
 }
 
 @freezed
-class LinkedInstitution with _$LinkedInstitution {
+abstract class LinkedInstitution with _$LinkedInstitution {
   const factory LinkedInstitution({
     required String id,
     required String bankName,
@@ -108,7 +108,7 @@ class LinkedInstitution with _$LinkedInstitution {
 }
 
 @freezed
-class NetWorthSummary with _$NetWorthSummary {
+abstract class NetWorthSummary with _$NetWorthSummary {
   const factory NetWorthSummary({
     required double totalAssets,
     required double totalLiabilities,
@@ -124,7 +124,7 @@ class NetWorthSummary with _$NetWorthSummary {
 }
 
 @freezed
-class NetWorthTrend with _$NetWorthTrend {
+abstract class NetWorthTrend with _$NetWorthTrend {
   const factory NetWorthTrend({required DateTime date, required double value}) =
       _NetWorthTrend;
 
@@ -135,7 +135,7 @@ class NetWorthTrend with _$NetWorthTrend {
 // ==================== Transactions ====================
 
 @freezed
-class Transaction with _$Transaction {
+abstract class Transaction with _$Transaction {
   const factory Transaction({
     required String id,
     required String accountId,
@@ -159,7 +159,7 @@ class Transaction with _$Transaction {
 }
 
 @freezed
-class TransactionReceipt with _$TransactionReceipt {
+abstract class TransactionReceipt with _$TransactionReceipt {
   const factory TransactionReceipt({
     required String id,
     required String transactionId,
@@ -177,7 +177,7 @@ class TransactionReceipt with _$TransactionReceipt {
 }
 
 @freezed
-class Beneficiary with _$Beneficiary {
+abstract class Beneficiary with _$Beneficiary {
   const factory Beneficiary({
     required String id,
     required String name,
@@ -198,7 +198,7 @@ class Beneficiary with _$Beneficiary {
 // ==================== Cards ====================
 
 @freezed
-class Card with _$Card {
+abstract class Card with _$Card {
   const factory Card({
     required String id,
     required String cardNumber,
@@ -224,7 +224,7 @@ class Card with _$Card {
 // ==================== Deposits ====================
 
 @freezed
-class Deposit with _$Deposit {
+abstract class Deposit with _$Deposit {
   const factory Deposit({
     required String id,
     required String depositType, // fd, rd
@@ -247,7 +247,7 @@ class Deposit with _$Deposit {
 // ==================== Investments & Portfolio ====================
 
 @freezed
-class Portfolio with _$Portfolio {
+abstract class Portfolio with _$Portfolio {
   const factory Portfolio({
     required String id,
     required String userId,
@@ -266,7 +266,7 @@ class Portfolio with _$Portfolio {
 }
 
 @freezed
-class Holding with _$Holding {
+abstract class Holding with _$Holding {
   const factory Holding({
     required String id,
     required String type, // stock, mutual_fund, bond, gold, etf
@@ -287,7 +287,7 @@ class Holding with _$Holding {
 }
 
 @freezed
-class SipPlan with _$SipPlan {
+abstract class SipPlan with _$SipPlan {
   const factory SipPlan({
     required String id,
     required String fundName,
@@ -308,7 +308,7 @@ class SipPlan with _$SipPlan {
 // ==================== Goals ====================
 
 @freezed
-class Goal with _$Goal {
+abstract class Goal with _$Goal {
   const factory Goal({
     required String id,
     required String title,
@@ -329,7 +329,7 @@ class Goal with _$Goal {
 // ==================== Assets & Liabilities ====================
 
 @freezed
-class Asset with _$Asset {
+abstract class Asset with _$Asset {
   const factory Asset({
     required String id,
     required String type, // property, vehicle, gold, cash, securities
@@ -345,7 +345,7 @@ class Asset with _$Asset {
 }
 
 @freezed
-class AssetValuation with _$AssetValuation {
+abstract class AssetValuation with _$AssetValuation {
   const factory AssetValuation({
     required double value,
     required DateTime date,
@@ -356,7 +356,7 @@ class AssetValuation with _$AssetValuation {
 }
 
 @freezed
-class Liability with _$Liability {
+abstract class Liability with _$Liability {
   const factory Liability({
     required String id,
     required String
@@ -379,7 +379,7 @@ class Liability with _$Liability {
 // ==================== Market & Stocks ====================
 
 @freezed
-class MarketSnapshot with _$MarketSnapshot {
+abstract class MarketSnapshot with _$MarketSnapshot {
   const factory MarketSnapshot({
     required String sensexValue,
     required double sensexChange,
@@ -399,7 +399,7 @@ class MarketSnapshot with _$MarketSnapshot {
 }
 
 @freezed
-class IndexData with _$IndexData {
+abstract class IndexData with _$IndexData {
   const factory IndexData({
     required String name,
     required double value,
@@ -412,7 +412,7 @@ class IndexData with _$IndexData {
 }
 
 @freezed
-class StockAnalysis with _$StockAnalysis {
+abstract class StockAnalysis with _$StockAnalysis {
   const factory StockAnalysis({
     required String symbol,
     required String companyName,
@@ -437,7 +437,7 @@ class StockAnalysis with _$StockAnalysis {
 }
 
 @freezed
-class StockPricePoint with _$StockPricePoint {
+abstract class StockPricePoint with _$StockPricePoint {
   const factory StockPricePoint({
     required DateTime date,
     required double price,
@@ -452,7 +452,7 @@ class StockPricePoint with _$StockPricePoint {
 }
 
 @freezed
-class MarketTrend with _$MarketTrend {
+abstract class MarketTrend with _$MarketTrend {
   const factory MarketTrend({
     required String title,
     required String description,
@@ -471,7 +471,7 @@ class MarketTrend with _$MarketTrend {
 // ==================== AI Insights & Recommendations ====================
 
 @freezed
-class Insight with _$Insight {
+abstract class Insight with _$Insight {
   const factory Insight({
     required String id,
     required String title,
@@ -489,7 +489,7 @@ class Insight with _$Insight {
 }
 
 @freezed
-class Recommendation with _$Recommendation {
+abstract class Recommendation with _$Recommendation {
   const factory Recommendation({
     required String id,
     required String title,
@@ -511,7 +511,7 @@ class Recommendation with _$Recommendation {
 }
 
 @freezed
-class SpendingAnalysis with _$SpendingAnalysis {
+abstract class SpendingAnalysis with _$SpendingAnalysis {
   const factory SpendingAnalysis({
     required double currentMonthTotal,
     required double previousMonthTotal,
@@ -527,7 +527,7 @@ class SpendingAnalysis with _$SpendingAnalysis {
 }
 
 @freezed
-class RecurringTransaction with _$RecurringTransaction {
+abstract class RecurringTransaction with _$RecurringTransaction {
   const factory RecurringTransaction({
     required String name,
     required double monthlyAmount,
@@ -540,7 +540,7 @@ class RecurringTransaction with _$RecurringTransaction {
 }
 
 @freezed
-class AnomalyFlag with _$AnomalyFlag {
+abstract class AnomalyFlag with _$AnomalyFlag {
   const factory AnomalyFlag({
     required String description,
     required String
@@ -555,7 +555,7 @@ class AnomalyFlag with _$AnomalyFlag {
 // ==================== Risk & Security ====================
 
 @freezed
-class RiskAssessment with _$RiskAssessment {
+abstract class RiskAssessment with _$RiskAssessment {
   const factory RiskAssessment({
     required String id,
     required String
@@ -573,7 +573,7 @@ class RiskAssessment with _$RiskAssessment {
 }
 
 @freezed
-class TrustedDevice with _$TrustedDevice {
+abstract class TrustedDevice with _$TrustedDevice {
   const factory TrustedDevice({
     required String id,
     required String deviceId,
@@ -590,7 +590,7 @@ class TrustedDevice with _$TrustedDevice {
 }
 
 @freezed
-class SecurityEvent with _$SecurityEvent {
+abstract class SecurityEvent with _$SecurityEvent {
   const factory SecurityEvent({
     required String id,
     required String
@@ -608,7 +608,7 @@ class SecurityEvent with _$SecurityEvent {
 }
 
 @freezed
-class OtpAttempt with _$OtpAttempt {
+abstract class OtpAttempt with _$OtpAttempt {
   const factory OtpAttempt({
     required String id,
     required String purpose, // login, transaction, verification
@@ -623,7 +623,7 @@ class OtpAttempt with _$OtpAttempt {
 }
 
 @freezed
-class FraudAlert with _$FraudAlert {
+abstract class FraudAlert with _$FraudAlert {
   const factory FraudAlert({
     required String id,
     required String type, // behavioral, velocity, amount, device, sim
@@ -642,7 +642,7 @@ class FraudAlert with _$FraudAlert {
 // ==================== Notifications ====================
 
 @freezed
-class Notification with _$Notification {
+abstract class Notification with _$Notification {
   const factory Notification({
     required String id,
     required String type, // transaction, security, market, goal, sip, deposit
@@ -661,7 +661,7 @@ class Notification with _$Notification {
 // ==================== Tax ====================
 
 @freezed
-class TaxSummary with _$TaxSummary {
+abstract class TaxSummary with _$TaxSummary {
   const factory TaxSummary({
     required double totalIncome,
     required double taxableIncome,
@@ -676,7 +676,7 @@ class TaxSummary with _$TaxSummary {
 }
 
 @freezed
-class TaxSavingOpportunity with _$TaxSavingOpportunity {
+abstract class TaxSavingOpportunity with _$TaxSavingOpportunity {
   const factory TaxSavingOpportunity({
     required String name,
     required double potentialSavings,
@@ -691,7 +691,7 @@ class TaxSavingOpportunity with _$TaxSavingOpportunity {
 // ==================== Chat & Support ====================
 
 @freezed
-class ChatMessage with _$ChatMessage {
+abstract class ChatMessage with _$ChatMessage {
   const factory ChatMessage({
     required String id,
     required String sessionId,
@@ -707,7 +707,7 @@ class ChatMessage with _$ChatMessage {
 }
 
 @freezed
-class SupportTicket with _$SupportTicket {
+abstract class SupportTicket with _$SupportTicket {
   const factory SupportTicket({
     required String id,
     required String title,
@@ -729,7 +729,7 @@ class SupportTicket with _$SupportTicket {
 // ==================== Corporate Features ====================
 
 @freezed
-class CorporateProfile with _$CorporateProfile {
+abstract class CorporateProfile with _$CorporateProfile {
   const factory CorporateProfile({
     required String id,
     required String companyName,
@@ -746,7 +746,7 @@ class CorporateProfile with _$CorporateProfile {
 }
 
 @freezed
-class CorporateCashFlowSummary with _$CorporateCashFlowSummary {
+abstract class CorporateCashFlowSummary with _$CorporateCashFlowSummary {
   const factory CorporateCashFlowSummary({
     required double monthlyInflow,
     required double monthlyOutflow,
@@ -760,7 +760,7 @@ class CorporateCashFlowSummary with _$CorporateCashFlowSummary {
 }
 
 @freezed
-class TeamMember with _$TeamMember {
+abstract class TeamMember with _$TeamMember {
   const factory TeamMember({
     required String id,
     required String name,

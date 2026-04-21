@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:secure_wealth_guardian/core/network/http_client.dart';
 import 'package:secure_wealth_guardian/features/alerts/data/datasources/alert_local_datasource.dart';
+import 'package:secure_wealth_guardian/features/alerts/data/datasources/alert_remote_datasource.dart';
 import 'package:secure_wealth_guardian/features/alerts/data/datasources/alert_settings_local_datasource.dart';
 import 'package:secure_wealth_guardian/features/alerts/data/datasources/alert_threshold_local_datasource.dart';
 import 'package:secure_wealth_guardian/features/alerts/data/repositories/alert_repository_impl.dart';
@@ -15,10 +17,21 @@ import 'package:secure_wealth_guardian/features/alerts/domain/usecases/alert_use
 import 'package:secure_wealth_guardian/features/alerts/domain/usecases/settings_usecases.dart';
 import 'package:secure_wealth_guardian/features/alerts/domain/usecases/threshold_usecases.dart';
 
+// ============= NETWORK PROVIDERS =============
+
+final httpClientProvider = Provider<HttpClient>((ref) {
+  return HttpClient();
+});
+
 // ============= DATASOURCE PROVIDERS =============
 
 final alertLocalDataSourceProvider = Provider<AlertLocalDataSource>((ref) {
   return AlertLocalDataSourceImpl();
+});
+
+final alertRemoteDataSourceProvider = Provider<AlertRemoteDataSource>((ref) {
+  final client = ref.watch(httpClientProvider);
+  return AlertRemoteDataSourceImpl(client);
 });
 
 final alertThresholdLocalDataSourceProvider =
@@ -34,8 +47,12 @@ final alertSettingsLocalDataSourceProvider =
 // ============= REPOSITORY PROVIDERS =============
 
 final alertRepositoryProvider = Provider<AlertRepository>((ref) {
-  final dataSource = ref.watch(alertLocalDataSourceProvider);
-  return AlertRepositoryImpl(localDataSource: dataSource);
+  final localDataSource = ref.watch(alertLocalDataSourceProvider);
+  final remoteDataSource = ref.watch(alertRemoteDataSourceProvider);
+  return AlertRepositoryImpl(
+    localDataSource: localDataSource,
+    remoteDataSource: remoteDataSource,
+  );
 });
 
 final alertThresholdRepositoryProvider =
@@ -51,6 +68,21 @@ final alertSettingsRepositoryProvider =
 });
 
 // ============= USE CASE PROVIDERS =============
+
+final getSecurityAlertsProvider = Provider<GetSecurityAlerts>((ref) {
+  final repository = ref.watch(alertRepositoryProvider);
+  return GetSecurityAlerts(repository);
+});
+
+final markAlertAsReadProvider = Provider<MarkAlertAsRead>((ref) {
+  final repository = ref.watch(alertRepositoryProvider);
+  return MarkAlertAsRead(repository);
+});
+
+final getUnreadAlertCountProvider = Provider<GetUnreadAlertCount>((ref) {
+  final repository = ref.watch(alertRepositoryProvider);
+  return GetUnreadAlertCount(repository);
+});
 
 final createAlertProvider = Provider<CreateAlert>((ref) {
   final repository = ref.watch(alertRepositoryProvider);
@@ -144,28 +176,47 @@ final setLargeTransactionAlertsEnabledProvider =
 
 // ============= STATE NOTIFIERS =============
 
-class AlertsNotifier extends AsyncNotifier<List<Alert>> {
-  final String userId;
-  AlertsNotifier(this.userId);
-
+class SecurityAlertsNotifier extends AsyncNotifier<List<Alert>> {
   @override
   Future<List<Alert>> build() async {
-    final getAllAlerts = ref.watch(getAllAlertsProvider);
-    return getAllAlerts(userId);
+    final getSecurityAlerts = ref.watch(getSecurityAlertsProvider);
+    return getSecurityAlerts();
+  }
+
+  Future<void> markAsRead(String alertId) async {
+    await ref.read(markAlertAsReadProvider)(alertId);
+    ref.invalidateSelf();
+    ref.invalidate(unreadAlertCountProvider);
   }
 }
 
-final alertsProvider = AsyncNotifierProvider.family<AlertsNotifier,
-    List<Alert>, String>((arg) => AlertsNotifier(arg));
+final securityAlertsProvider =
+    AsyncNotifierProvider<SecurityAlertsNotifier, List<Alert>>(
+  SecurityAlertsNotifier.new,
+);
+
+final unreadAlertCountProvider = FutureProvider<int>((ref) async {
+  final getUnreadCount = ref.watch(getUnreadAlertCountProvider);
+  return getUnreadCount();
+});
+
+class AlertsNotifier extends AsyncNotifier<List<Alert>> {
+  @override
+  Future<List<Alert>> build() async {
+    final getAllAlerts = ref.watch(getAllAlertsProvider);
+    return getAllAlerts();
+  }
+}
+
+final alertsProvider = AsyncNotifierProvider<AlertsNotifier, List<Alert>>(
+  AlertsNotifier.new,
+);
 
 class PendingAlertsNotifier extends AsyncNotifier<List<Alert>> {
-  final String userId;
-  PendingAlertsNotifier(this.userId);
-
   @override
   Future<List<Alert>> build() async {
     final getPendingAlerts = ref.watch(getPendingAlertsProvider);
-    return getPendingAlerts(userId);
+    return getPendingAlerts();
   }
 
   Future<void> dismissAlert(String alertId) async {
@@ -174,14 +225,16 @@ class PendingAlertsNotifier extends AsyncNotifier<List<Alert>> {
   }
 
   Future<void> markAsViewed(String alertId) async {
-    await ref.read(markAlertAsViewedProvider)(alertId);
+    await ref.read(markAlertAsReadProvider)(alertId);
     ref.invalidateSelf();
+    ref.invalidate(unreadAlertCountProvider);
   }
 }
 
-final pendingAlertsProvider = AsyncNotifierProvider.family<
-    PendingAlertsNotifier, List<Alert>, String>(
-    (arg) => PendingAlertsNotifier(arg));
+final pendingAlertsProvider =
+    AsyncNotifierProvider<PendingAlertsNotifier, List<Alert>>(
+  PendingAlertsNotifier.new,
+);
 
 class AlertThresholdsNotifier extends AsyncNotifier<List<AlertThreshold>> {
   final String userId;
@@ -245,16 +298,14 @@ final alertSettingsProvider = AsyncNotifierProvider.family<
 
 // ============= CONVENIENCE PROVIDERS =============
 
-final pendingAlertCountProvider =
-    FutureProvider.family<int, String>((ref, userId) async {
+final pendingAlertCountProvider = FutureProvider<int>((ref) async {
   final getPendingCount = ref.watch(getPendingAlertCountProvider);
-  return getPendingCount(userId);
+  return getPendingCount();
 });
 
-final recentAlertsProvider =
-    FutureProvider.family<List<Alert>, String>((ref, userId) async {
+final recentAlertsProvider = FutureProvider<List<Alert>>((ref) async {
   final getRecent = ref.watch(getRecentAlertsProvider);
-  return getRecent(userId, limit: 10);
+  return getRecent(limit: 10);
 });
 
 final dailyLimitThresholdProvider =
@@ -272,9 +323,7 @@ final perTransactionLimitThresholdProvider =
 
 // Alert by type family provider
 final alertsByTypeProvider =
-    FutureProvider.family<List<Alert>, (String userId, String type)>(
-        (ref, params) async {
-  final (userId, type) = params;
+    FutureProvider.family<List<Alert>, String>((ref, type) async {
   final getByType = ref.watch(getAlertsByTypeProvider);
-  return getByType(userId, type);
+  return getByType(type);
 });

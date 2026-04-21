@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:secure_wealth_guardian/core/errors/failures.dart';
 import 'package:secure_wealth_guardian/features/wealth_actions/data/datasources/wealth_actions_local_datasource.dart';
 import 'package:secure_wealth_guardian/features/wealth_actions/data/datasources/wealth_actions_remote_datasource.dart';
+import 'package:secure_wealth_guardian/features/wealth_actions/data/models/wealth_action_model.dart';
 import 'package:secure_wealth_guardian/features/wealth_actions/domain/entities/wealth_action.dart';
 import 'package:secure_wealth_guardian/features/wealth_actions/domain/repositories/wealth_actions_repository.dart';
 
@@ -43,7 +44,7 @@ class WealthActionsRepositoryImpl implements WealthActionsRepository {
         }
       } catch (_) {}
 
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -59,7 +60,7 @@ class WealthActionsRepositoryImpl implements WealthActionsRepository {
           actions.map((model) => model.toDomainEntity()).toList();
       return Right(domainActions);
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -75,7 +76,7 @@ class WealthActionsRepositoryImpl implements WealthActionsRepository {
           actions.map((model) => model.toDomainEntity()).toList();
       return Right(domainActions);
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -89,7 +90,7 @@ class WealthActionsRepositoryImpl implements WealthActionsRepository {
       await remoteDataSource.updateActionStatus(userId, actionId, newStatus);
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -106,7 +107,7 @@ class WealthActionsRepositoryImpl implements WealthActionsRepository {
 
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -120,7 +121,7 @@ class WealthActionsRepositoryImpl implements WealthActionsRepository {
           actions.map((model) => model.toDomainEntity()).toList();
       return Right(domainActions);
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 
@@ -138,7 +139,7 @@ class WealthActionsRepositoryImpl implements WealthActionsRepository {
           actions.map((model) => model.toDomainEntity()).toList();
       return Right(domainActions);
     } catch (e) {
-      return Left(ServerFailure());
+      return Left(ServerFailure(message: e.toString()));
     }
   }
 }

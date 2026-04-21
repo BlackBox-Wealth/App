@@ -7,44 +7,48 @@ part of 'alert_model.dart';
 // **************************************************************************
 
 _AlertModel _$AlertModelFromJson(Map<String, dynamic> json) => _AlertModel(
-      id: json['id'] as String,
-      userId: json['userId'] as String,
-      type: json['type'] as String,
-      severity: json['severity'] as String,
-      status: json['status'] as String,
-      title: json['title'] as String,
-      description: json['description'] as String,
-      amount: (json['amount'] as num).toDouble(),
-      category: json['category'] as String?,
-      merchantName: json['merchantName'] as String?,
-      accountId: json['accountId'] as String?,
-      transactionId: json['transactionId'] as String?,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      viewedAt: json['viewedAt'] == null
-          ? null
-          : DateTime.parse(json['viewedAt'] as String),
-      dismissedAt: json['dismissedAt'] == null
-          ? null
-          : DateTime.parse(json['dismissedAt'] as String),
-      metadata: json['metadata'] as Map<String, dynamic>?,
-    );
+  id: json['id'] as String,
+  userId: json['user_id'] as String?,
+  alertType: json['alert_type'] as String,
+  riskScore: (json['risk_score'] as num?)?.toDouble(),
+  reason: json['reason'] as String?,
+  description: json['description'] as String?,
+  paymentId: json['payment_id'] as String?,
+  amount: (json['amount'] as num).toDouble(),
+  isRead: json['is_read'] as bool? ?? false,
+  createdAt: DateTime.parse(json['created_at'] as String),
+  readAt: json['read_at'] == null
+      ? null
+      : DateTime.parse(json['read_at'] as String),
+  title: json['title'] as String?,
+  severity: json['severity'] as String?,
+  status: json['status'] as String?,
+  category: json['category'] as String?,
+  merchantName: json['merchant_name'] as String?,
+  accountId: json['account_id'] as String?,
+  transactionId: json['transaction_id'] as String?,
+  metadata: json['metadata'] as Map<String, dynamic>?,
+);
 
 Map<String, dynamic> _$AlertModelToJson(_AlertModel instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'userId': instance.userId,
-      'type': instance.type,
+      'user_id': instance.userId,
+      'alert_type': instance.alertType,
+      'risk_score': instance.riskScore,
+      'reason': instance.reason,
+      'description': instance.description,
+      'payment_id': instance.paymentId,
+      'amount': instance.amount,
+      'is_read': instance.isRead,
+      'created_at': instance.createdAt.toIso8601String(),
+      'read_at': instance.readAt?.toIso8601String(),
+      'title': instance.title,
       'severity': instance.severity,
       'status': instance.status,
-      'title': instance.title,
-      'description': instance.description,
-      'amount': instance.amount,
       'category': instance.category,
-      'merchantName': instance.merchantName,
-      'accountId': instance.accountId,
-      'transactionId': instance.transactionId,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'viewedAt': instance.viewedAt?.toIso8601String(),
-      'dismissedAt': instance.dismissedAt?.toIso8601String(),
+      'merchant_name': instance.merchantName,
+      'account_id': instance.accountId,
+      'transaction_id': instance.transactionId,
       'metadata': instance.metadata,
     };

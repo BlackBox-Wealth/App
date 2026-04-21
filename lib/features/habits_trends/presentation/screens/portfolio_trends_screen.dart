@@ -27,11 +27,9 @@ class _PortfolioTrendsScreenState extends ConsumerState<PortfolioTrendsScreen> {
     ));
 
     final portfolioValueTrend = ref.watch(trendDataProvider(
-      (
+      TrendDataArg(
         userId: PortfolioTrendsScreen.mockUserId,
         trendType: 'portfolio',
-        category: null,
-        habitId: null,
         months: selectedMonths,
       ),
     ));

@@ -42,11 +42,7 @@ class _FeatureTutorialScreenState extends ConsumerState<FeatureTutorialScreen> {
   }
 
   void _loadTutorialSteps() {
-    Future.microtask(() {
-      ref
-          .read(featureTutorialStepsProvider(widget.featureName).notifier)
-          .loadSteps(widget.featureName);
-    });
+    // Tutorial steps are loaded automatically through the provider
   }
 
   void _nextStep(int totalSteps) {
@@ -138,10 +134,11 @@ class _FeatureTutorialScreenState extends ConsumerState<FeatureTutorialScreen> {
         Expanded(
           child: PageView.builder(
             controller: _pageController,
+            itemCount: steps.length,
             onPageChanged: (index) {
               setState(() => _currentStep = index);
             },
-            children: steps.map((step) => _buildStepView(step)).toList(),
+            itemBuilder: (context, index) => _buildStepView(steps[index]),
           ),
         ),
 

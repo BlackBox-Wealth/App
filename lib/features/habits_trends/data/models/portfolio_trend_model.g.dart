@@ -26,17 +26,17 @@ _PortfolioTrendModel _$PortfolioTrendModelFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$PortfolioTrendModelToJson(
-        _PortfolioTrendModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'userId': instance.userId,
-      'date': instance.date.toIso8601String(),
-      'portfolioValue': instance.portfolioValue,
-      'investedAmount': instance.investedAmount,
-      'gains': instance.gains,
-      'returnsPercent': instance.returnsPercent,
-      'assetAllocation': instance.assetAllocation,
-      'categoryReturns': instance.categoryReturns,
-      'xirr': instance.xirr,
-      'volatility': instance.volatility,
-    };
+  _PortfolioTrendModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'userId': instance.userId,
+  'date': instance.date.toIso8601String(),
+  'portfolioValue': instance.portfolioValue,
+  'investedAmount': instance.investedAmount,
+  'gains': instance.gains,
+  'returnsPercent': instance.returnsPercent,
+  'assetAllocation': instance.assetAllocation,
+  'categoryReturns': instance.categoryReturns,
+  'xirr': instance.xirr,
+  'volatility': instance.volatility,
+};

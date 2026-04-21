@@ -30,11 +30,10 @@ class _SpendingTrendsScreenState extends ConsumerState<SpendingTrendsScreen> {
 
     final trendData = selectedCategory != null
         ? ref.watch(trendDataProvider(
-            (
+            TrendDataArg(
               userId: SpendingTrendsScreen.mockUserId,
               trendType: 'spending',
               category: selectedCategory,
-              habitId: null,
               months: selectedMonths,
             ),
           ))

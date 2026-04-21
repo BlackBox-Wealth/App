@@ -63,7 +63,7 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
       decoration: InputDecoration(
         labelText: fieldLabel,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(UIConstants.borderRadius),
+          borderRadius: BorderRadius.circular(UIConstants.radiusMedium),
         ),
         prefixIcon: const Icon(Icons.info_outline),
       ),
@@ -97,12 +97,12 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
                 fontWeight: FontWeight.w600,
               ),
         ),
-        const SizedBox(height: UIConstants.spacingSmall),
+        const SizedBox(height: UIConstants.spacing8),
         Container(
-          padding: const EdgeInsets.all(UIConstants.spacingMedium),
+          padding: const EdgeInsets.all(UIConstants.spacing16),
           decoration: BoxDecoration(
             color: Colors.blue.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(UIConstants.borderRadius),
+            borderRadius: BorderRadius.circular(UIConstants.radiusMedium),
             border: Border.all(color: Colors.blue, width: 1.5),
           ),
           child: Column(
@@ -114,7 +114,7 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
                       color: Colors.blue,
                     ),
               ),
-              const SizedBox(height: UIConstants.spacingMedium),
+              const SizedBox(height: UIConstants.spacing16),
               Slider(
                 value: currentValue,
                 min: minimum.toDouble(),
@@ -128,7 +128,7 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
                   widget.onValueChanged(fieldName, value);
                 },
               ),
-              const SizedBox(height: UIConstants.spacingSmall),
+              const SizedBox(height: UIConstants.spacing8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -146,7 +146,7 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
           ),
         ),
         if (widget.step.helpText != null) ...[
-          const SizedBox(height: UIConstants.spacingSmall),
+          const SizedBox(height: UIConstants.spacing8),
           Text(
             widget.step.helpText!,
             style: Theme.of(context)
@@ -174,15 +174,15 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
                 fontWeight: FontWeight.w600,
               ),
         ),
-        const SizedBox(height: UIConstants.spacingSmall),
+        const SizedBox(height: UIConstants.spacing8),
         Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: UIConstants.spacingMedium,
-            vertical: UIConstants.spacingSmall,
+            horizontal: UIConstants.spacing16,
+            vertical: UIConstants.spacing8,
           ),
           decoration: BoxDecoration(
             border: Border.all(color: Colors.grey),
-            borderRadius: BorderRadius.circular(UIConstants.borderRadius),
+            borderRadius: BorderRadius.circular(UIConstants.radiusMedium),
           ),
           child: InkWell(
             onTap: () async {
@@ -199,7 +199,7 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
             child: Row(
               children: [
                 const Icon(Icons.calendar_today, color: Colors.blue),
-                const SizedBox(width: UIConstants.spacingSmall),
+                const SizedBox(width: UIConstants.spacing8),
                 Text(
                   '${currentDate.day}/${currentDate.month}/${currentDate.year}',
                   style: Theme.of(context).textTheme.bodyLarge,
@@ -221,7 +221,7 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
       children: [
         for (final category in categories as List)
           Padding(
-            padding: const EdgeInsets.only(bottom: UIConstants.spacingMedium),
+            padding: const EdgeInsets.only(bottom: UIConstants.spacing16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -242,7 +242,7 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
                     ),
                   ],
                 ),
-                const SizedBox(height: UIConstants.spacingSmall),
+                const SizedBox(height: UIConstants.spacing8),
                 TextField(
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
@@ -250,7 +250,7 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
                     prefixText: '₹ ',
                     border: OutlineInputBorder(
                       borderRadius:
-                          BorderRadius.circular(UIConstants.borderRadius),
+                          BorderRadius.circular(UIConstants.radiusMedium),
                     ),
                   ),
                   onChanged: (value) {
@@ -288,10 +288,10 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
                 fontWeight: FontWeight.bold,
               ),
         ),
-        const SizedBox(height: UIConstants.spacingMedium),
+        const SizedBox(height: UIConstants.spacing16),
         for (final option in options as List)
           Padding(
-            padding: const EdgeInsets.only(bottom: UIConstants.spacingMedium),
+            padding: const EdgeInsets.only(bottom: UIConstants.spacing16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -301,7 +301,7 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
                         fontWeight: FontWeight.w600,
                       ),
                 ),
-                const SizedBox(height: UIConstants.spacingSmall),
+                const SizedBox(height: UIConstants.spacing8),
                 Row(
                   children: [
                     Expanded(
@@ -316,7 +316,7 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
                         },
                       ),
                     ),
-                    const SizedBox(width: UIConstants.spacingSmall),
+                    const SizedBox(width: UIConstants.spacing8),
                     Text(
                       '₹${(allocations[option] ?? 0).toStringAsFixed(0)}',
                       style: Theme.of(context).textTheme.bodyMedium,
@@ -326,12 +326,12 @@ class _ActivityFormFieldState extends State<ActivityFormField> {
               ],
             ),
           ),
-        const SizedBox(height: UIConstants.spacingMedium),
+        const SizedBox(height: UIConstants.spacing16),
         Container(
-          padding: const EdgeInsets.all(UIConstants.spacingMedium),
+          padding: const EdgeInsets.all(UIConstants.spacing16),
           decoration: BoxDecoration(
             color: Colors.green.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(UIConstants.borderRadius),
+            borderRadius: BorderRadius.circular(UIConstants.radiusMedium),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -404,7 +404,7 @@ class _ActivitySelectionFieldState extends State<ActivitySelectionField> {
         children: [
           for (final option in options as List)
             Padding(
-              padding: const EdgeInsets.only(bottom: UIConstants.spacingSmall),
+              padding: const EdgeInsets.only(bottom: UIConstants.spacing8),
               child: _buildCheckboxTile(option, fieldName),
             ),
         ],
@@ -415,7 +415,7 @@ class _ActivitySelectionFieldState extends State<ActivitySelectionField> {
       children: [
         for (final option in options as List)
           Padding(
-            padding: const EdgeInsets.only(bottom: UIConstants.spacingSmall),
+            padding: const EdgeInsets.only(bottom: UIConstants.spacing8),
             child: _buildRadioTile(option, fieldName),
           ),
       ],
@@ -441,7 +441,7 @@ class _ActivitySelectionFieldState extends State<ActivitySelectionField> {
         widget.onValueChanged(fieldName, selectedValues);
       },
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(UIConstants.borderRadius),
+        borderRadius: BorderRadius.circular(UIConstants.radiusMedium),
       ),
       tileColor: isSelected ? Colors.blue.withOpacity(0.1) : null,
     );
@@ -460,7 +460,7 @@ class _ActivitySelectionFieldState extends State<ActivitySelectionField> {
         widget.onValueChanged(fieldName, selected);
       },
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(UIConstants.borderRadius),
+        borderRadius: BorderRadius.circular(UIConstants.radiusMedium),
       ),
       tileColor: isSelected ? Colors.blue.withOpacity(0.1) : null,
     );

@@ -21,16 +21,16 @@ _OnboardingStepModel _$OnboardingStepModelFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$OnboardingStepModelToJson(
-        _OnboardingStepModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'description': instance.description,
-      'icon': instance.icon,
-      'colorHex': instance.colorHex,
-      'imageAsset': instance.imageAsset,
-      'ctaText': instance.ctaText,
-      'isLastStep': instance.isLastStep,
-      'autoAdvanceDuration': instance.autoAdvanceDuration,
-      'metadata': instance.metadata,
-    };
+  _OnboardingStepModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'description': instance.description,
+  'icon': instance.icon,
+  'colorHex': instance.colorHex,
+  'imageAsset': instance.imageAsset,
+  'ctaText': instance.ctaText,
+  'isLastStep': instance.isLastStep,
+  'autoAdvanceDuration': instance.autoAdvanceDuration,
+  'metadata': instance.metadata,
+};

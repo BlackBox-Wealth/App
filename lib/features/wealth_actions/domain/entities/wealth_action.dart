@@ -4,7 +4,7 @@ part 'wealth_action.freezed.dart';
 
 /// Represents a wealth building action recommendation
 @freezed
-class WealthAction with _$WealthAction {
+abstract class WealthAction with _$WealthAction {
   const factory WealthAction({
     required String id,
     required String userId,

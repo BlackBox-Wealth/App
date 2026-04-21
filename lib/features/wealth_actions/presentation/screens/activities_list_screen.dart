@@ -34,12 +34,12 @@ class ActivitiesListScreen extends ConsumerWidget {
                 size: 48,
                 color: Colors.red.withOpacity(0.5),
               ),
-              const SizedBox(height: UIConstants.spacingMedium),
+              const SizedBox(height: UIConstants.spacing16),
               Text(
                 'Failed to load activities',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
-              const SizedBox(height: UIConstants.spacingSmall),
+              const SizedBox(height: UIConstants.spacing8),
               ElevatedButton(
                 onPressed: () {
                   ref.refresh(allActivitiesProvider(mockUserId));
@@ -60,12 +60,12 @@ class ActivitiesListScreen extends ConsumerWidget {
                     size: 48,
                     color: Colors.grey.withOpacity(0.5),
                   ),
-                  const SizedBox(height: UIConstants.spacingMedium),
+                  const SizedBox(height: UIConstants.spacing16),
                   Text(
                     'No activities at this time',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  const SizedBox(height: UIConstants.spacingSmall),
+                  const SizedBox(height: UIConstants.spacing8),
                   Text(
                     'Check back soon for personalized activities',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -88,31 +88,31 @@ class ActivitiesListScreen extends ConsumerWidget {
               ref.refresh(allActivitiesProvider(mockUserId));
             },
             child: ListView(
-              padding: const EdgeInsets.all(UIConstants.spacingMedium),
+              padding: const EdgeInsets.all(UIConstants.spacing16),
               children: [
                 // In Progress section
                 if (inProgress.isNotEmpty) ...[
                   _buildSectionHeader(
                       context, 'In Progress', inProgress.length),
-                  const SizedBox(height: UIConstants.spacingSmall),
+                  const SizedBox(height: UIConstants.spacing8),
                   for (final activity in inProgress)
                     _buildActivityCard(context, activity),
-                  const SizedBox(height: UIConstants.spacingLarge),
+                  const SizedBox(height: UIConstants.spacing24),
                 ],
 
                 // Not Started section
                 if (notStarted.isNotEmpty) ...[
                   _buildSectionHeader(context, 'Start Now', notStarted.length),
-                  const SizedBox(height: UIConstants.spacingSmall),
+                  const SizedBox(height: UIConstants.spacing8),
                   for (final activity in notStarted)
                     _buildActivityCard(context, activity),
-                  const SizedBox(height: UIConstants.spacingLarge),
+                  const SizedBox(height: UIConstants.spacing24),
                 ],
 
                 // Completed section
                 if (completed.isNotEmpty) ...[
                   _buildSectionHeader(context, 'Completed', completed.length),
-                  const SizedBox(height: UIConstants.spacingSmall),
+                  const SizedBox(height: UIConstants.spacing8),
                   for (final activity in completed)
                     _buildCompletedActivityCard(context, activity),
                 ],
@@ -133,10 +133,10 @@ class ActivitiesListScreen extends ConsumerWidget {
                 fontWeight: FontWeight.bold,
               ),
         ),
-        const SizedBox(width: UIConstants.spacingSmall),
+        const SizedBox(width: UIConstants.spacing8),
         Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: UIConstants.spacingSmall,
+            horizontal: UIConstants.spacing8,
             vertical: 2,
           ),
           decoration: BoxDecoration(
@@ -165,9 +165,9 @@ class ActivitiesListScreen extends ConsumerWidget {
         );
       },
       child: Card(
-        margin: const EdgeInsets.only(bottom: UIConstants.spacingMedium),
+        margin: const EdgeInsets.only(bottom: UIConstants.spacing16),
         child: Padding(
-          padding: const EdgeInsets.all(UIConstants.spacingMedium),
+          padding: const EdgeInsets.all(UIConstants.spacing16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -183,14 +183,14 @@ class ActivitiesListScreen extends ConsumerWidget {
                       color:
                           _getCategoryColor(activity.category).withOpacity(0.2),
                       borderRadius:
-                          BorderRadius.circular(UIConstants.borderRadius),
+                          BorderRadius.circular(UIConstants.radiusMedium),
                     ),
                     child: Icon(
                       _getCategoryIcon(activity.category),
                       color: _getCategoryColor(activity.category),
                     ),
                   ),
-                  const SizedBox(width: UIConstants.spacingMedium),
+                  const SizedBox(width: UIConstants.spacing16),
                   // Title and status
                   Expanded(
                     child: Column(
@@ -203,11 +203,11 @@ class ActivitiesListScreen extends ConsumerWidget {
                                     fontWeight: FontWeight.bold,
                                   ),
                         ),
-                        const SizedBox(height: UIConstants.spacingSmall),
+                        const SizedBox(height: UIConstants.spacing8),
                         Row(
                           children: [
                             _buildStatusBadge(context, activity.status),
-                            const SizedBox(width: UIConstants.spacingSmall),
+                            const SizedBox(width: UIConstants.spacing8),
                             Text(
                               '${activity.estimatedMinutes} min',
                               style: Theme.of(context)
@@ -235,7 +235,7 @@ class ActivitiesListScreen extends ConsumerWidget {
                                     color: Colors.blue,
                                   ),
                         ),
-                        const SizedBox(height: UIConstants.spacingSmall),
+                        const SizedBox(height: UIConstants.spacing8),
                         SizedBox(
                           width: 40,
                           height: 4,
@@ -248,7 +248,7 @@ class ActivitiesListScreen extends ConsumerWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: UIConstants.spacingMedium),
+              const SizedBox(height: UIConstants.spacing16),
               // Description
               Text(
                 activity.description,
@@ -268,10 +268,10 @@ class ActivitiesListScreen extends ConsumerWidget {
   Widget _buildCompletedActivityCard(
       BuildContext context, WealthActivity activity) {
     return Card(
-      margin: const EdgeInsets.only(bottom: UIConstants.spacingMedium),
+      margin: const EdgeInsets.only(bottom: UIConstants.spacing16),
       color: Colors.green.withOpacity(0.05),
       child: Padding(
-        padding: const EdgeInsets.all(UIConstants.spacingMedium),
+        padding: const EdgeInsets.all(UIConstants.spacing16),
         child: Row(
           children: [
             Icon(
@@ -279,7 +279,7 @@ class ActivitiesListScreen extends ConsumerWidget {
               color: Colors.green,
               size: 32,
             ),
-            const SizedBox(width: UIConstants.spacingMedium),
+            const SizedBox(width: UIConstants.spacing16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -291,7 +291,7 @@ class ActivitiesListScreen extends ConsumerWidget {
                           color: Colors.green,
                         ),
                   ),
-                  const SizedBox(height: UIConstants.spacingSmall),
+                  const SizedBox(height: UIConstants.spacing8),
                   if (activity.completedAt != null)
                     Text(
                       'Completed on ${activity.completedAt!.day}/${activity.completedAt!.month}/${activity.completedAt!.year}',
@@ -346,7 +346,7 @@ class ActivitiesListScreen extends ConsumerWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: UIConstants.spacingSmall,
+        horizontal: UIConstants.spacing8,
         vertical: 2,
       ),
       decoration: BoxDecoration(

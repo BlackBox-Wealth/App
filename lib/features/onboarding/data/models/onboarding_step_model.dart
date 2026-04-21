@@ -5,7 +5,7 @@ part 'onboarding_step_model.freezed.dart';
 part 'onboarding_step_model.g.dart';
 
 @freezed
-class OnboardingStepModel with _$OnboardingStepModel {
+abstract class OnboardingStepModel with _$OnboardingStepModel {
   const factory OnboardingStepModel({
     required String id,
     required String title,

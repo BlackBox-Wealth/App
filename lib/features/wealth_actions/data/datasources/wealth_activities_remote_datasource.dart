@@ -75,7 +75,6 @@ class WealthActivitiesRemoteDataSourceImpl
     return activity.copyWith(
       currentStepIndex: stepIndex + 1,
       data: updatedData,
-      lastUpdatedAt: DateTime.now(),
     );
   }
 
@@ -104,7 +103,7 @@ class WealthActivitiesRemoteDataSourceImpl
   ) async {
     await Future.delayed(const Duration(milliseconds: 400));
     // Return top recommended activities
-    return _getMockActivities(userId).where((a) => a.required).toList();
+    return _getMockActivities(userId).where((a) => a.isRequired).toList();
   }
 
   // ============== MOCK DATA ==============
@@ -128,7 +127,7 @@ class WealthActivitiesRemoteDataSourceImpl
         startedAt: null,
         completedAt: null,
         relatedActionId: 'action_006', // Related to SIP action
-        required: true,
+        isRequired: true,
         estimatedMinutes: 12,
       ),
 
@@ -154,7 +153,7 @@ class WealthActivitiesRemoteDataSourceImpl
         startedAt: DateTime.now().subtract(const Duration(days: 1)),
         completedAt: null,
         relatedActionId: 'action_002', // Related to spending action
-        required: false,
+        isRequired: false,
         estimatedMinutes: 10,
       ),
 
@@ -175,7 +174,7 @@ class WealthActivitiesRemoteDataSourceImpl
         startedAt: null,
         completedAt: null,
         relatedActionId: 'action_005', // Related to tax action
-        required: true,
+        isRequired: true,
         estimatedMinutes: 8,
       ),
 
@@ -196,7 +195,7 @@ class WealthActivitiesRemoteDataSourceImpl
         startedAt: null,
         completedAt: null,
         relatedActionId: null,
-        required: false,
+        isRequired: false,
         estimatedMinutes: 7,
       ),
 
@@ -223,7 +222,7 @@ class WealthActivitiesRemoteDataSourceImpl
         startedAt: DateTime.now().subtract(const Duration(days: 20)),
         completedAt: DateTime.now().subtract(const Duration(days: 10)),
         relatedActionId: null,
-        required: false,
+        isRequired: false,
         estimatedMinutes: 5,
       ),
     ];
@@ -247,7 +246,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'field_label': 'Monthly Investment',
           'field_type': 'currency',
         },
-        required: true,
+        isRequired: true,
         helpText: 'Start with ₹500 minimum. Increase as your income grows.',
         icon: 'money',
       ),
@@ -271,7 +270,7 @@ class WealthActivitiesRemoteDataSourceImpl
           ],
           'field_name': 'frequency',
         },
-        required: true,
+        isRequired: true,
         helpText: 'Monthly is recommended for consistent wealth building.',
         icon: 'calendar',
       ),
@@ -303,7 +302,7 @@ class WealthActivitiesRemoteDataSourceImpl
           ],
           'field_name': 'fund_type',
         },
-        required: true,
+        isRequired: true,
         helpText: 'Choose based on your investment horizon and risk appetite.',
         icon: 'chart',
       ),
@@ -318,7 +317,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'field_type': 'date',
           'default_offset_days': 7,
         },
-        required: true,
+        isRequired: true,
         helpText: 'You can start immediately or set a future date.',
         icon: 'calendar_check',
       ),
@@ -331,7 +330,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'show_summary': true,
           'terms_checkbox': true,
         },
-        required: true,
+        isRequired: true,
         helpText: 'Double-check your settings before confirming.',
         icon: 'check_circle',
       ),
@@ -351,7 +350,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'field_label': 'New Monthly Investment',
           'field_type': 'currency',
         },
-        required: true,
+        isRequired: true,
         helpText: 'Current: ₹10,000. Increase to accelerate growth.',
         icon: 'trending_up',
       ),
@@ -363,7 +362,7 @@ class WealthActivitiesRemoteDataSourceImpl
         fields: {
           'show_comparison': true,
         },
-        required: true,
+        isRequired: true,
         helpText: null,
         icon: 'check',
       ),
@@ -413,7 +412,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'field_name': 'optimization_areas',
           'multi_select': true,
         },
-        required: true,
+        isRequired: true,
         helpText: 'Select categories where you can reduce spending.',
         icon: 'shopping_cart',
       ),
@@ -439,7 +438,7 @@ class WealthActivitiesRemoteDataSourceImpl
           ],
           'field_type': 'currency_list',
         },
-        required: true,
+        isRequired: true,
         helpText: 'Adjust budgets based on your priorities.',
         icon: 'budget',
       ),
@@ -454,7 +453,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'field_type': 'currency',
           'suggested': 7000,
         },
-        required: true,
+        isRequired: true,
         helpText: 'Based on your changes, you can save ~₹7,000/month.',
         icon: 'savings',
       ),
@@ -467,7 +466,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'enable_alerts': true,
           'show_summary': true,
         },
-        required: true,
+        isRequired: true,
         helpText: 'Get alerts when you exceed budget in any category.',
         icon: 'bell_check',
       ),
@@ -527,7 +526,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'field_name': 'selected_options',
           'multi_select': true,
         },
-        required: true,
+        isRequired: true,
         helpText: 'You can invest up to ₹1.5L in multiple 80C options.',
         icon: 'percent',
       ),
@@ -541,7 +540,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'options': ['ppf', 'elss', 'nps'],
           'field_type': 'allocation_slider',
         },
-        required: true,
+        isRequired: true,
         helpText: 'Allocate your ₹1.5L budget across selected options.',
         icon: 'split_money',
       ),
@@ -575,7 +574,7 @@ class WealthActivitiesRemoteDataSourceImpl
           ],
           'field_name': 'investment_period',
         },
-        required: true,
+        isRequired: true,
         helpText: 'Longer periods benefit from compound growth.',
         icon: 'hourglass',
       ),
@@ -588,7 +587,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'show_tax_benefit': true,
           'estimated_tax_saved': 44850,
         },
-        required: true,
+        isRequired: true,
         helpText: 'Your plan could save ~₹44,850 in taxes this year.',
         icon: 'check_circle',
       ),
@@ -638,7 +637,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'field_name': 'selected_habits',
           'multi_select': true,
         },
-        required: true,
+        isRequired: true,
         helpText: 'Start with 2-3 habits and add more as you progress.',
         icon: 'habits',
       ),
@@ -660,7 +659,7 @@ class WealthActivitiesRemoteDataSourceImpl
           ],
           'field_name': 'reminder_frequency',
         },
-        required: true,
+        isRequired: true,
         helpText: 'Get reminders to help you stick to habits.',
         icon: 'notifications',
       ),
@@ -680,7 +679,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'field_name': 'goals',
           'multi_select': true,
         },
-        required: false,
+        isRequired: false,
         helpText: 'Link habits to relevant goals (optional).',
         icon: 'link',
       ),
@@ -695,7 +694,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'field_type': 'date',
           'default_offset_days': 30,
         },
-        required: true,
+        isRequired: true,
         helpText: 'We\'ll review your progress and celebrate wins.',
         icon: 'calendar_today',
       ),
@@ -708,7 +707,7 @@ class WealthActivitiesRemoteDataSourceImpl
           'enable_notifications': true,
           'show_summary': true,
         },
-        required: true,
+        isRequired: true,
         helpText: 'Great choice! You\'re on the path to financial success.',
         icon: 'rocket',
       ),

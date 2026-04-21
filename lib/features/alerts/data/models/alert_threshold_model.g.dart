@@ -25,18 +25,18 @@ _AlertThresholdModel _$AlertThresholdModelFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$AlertThresholdModelToJson(
-        _AlertThresholdModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'userId': instance.userId,
-      'name': instance.name,
-      'type': instance.type,
-      'threshold': instance.threshold,
-      'currency': instance.currency,
-      'category': instance.category,
-      'accountId': instance.accountId,
-      'isActive': instance.isActive,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'updatedAt': instance.updatedAt?.toIso8601String(),
-      'metadata': instance.metadata,
-    };
+  _AlertThresholdModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'userId': instance.userId,
+  'name': instance.name,
+  'type': instance.type,
+  'threshold': instance.threshold,
+  'currency': instance.currency,
+  'category': instance.category,
+  'accountId': instance.accountId,
+  'isActive': instance.isActive,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'updatedAt': instance.updatedAt?.toIso8601String(),
+  'metadata': instance.metadata,
+};

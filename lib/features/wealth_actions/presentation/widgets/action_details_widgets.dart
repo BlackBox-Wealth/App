@@ -7,14 +7,13 @@ import 'package:secure_wealth_guardian/features/wealth_actions/domain/entities/w
 class ActionImpactSummary extends StatelessWidget {
   final WealthAction action;
 
-  const ActionImpactSummary({
-    Key? key,
-    required this.action,
-  }) : super(key: key);
+  const ActionImpactSummary({Key? key, required this.action}) : super(key: key);
 
   String _formatCurrency(double value) {
-    return NumberFormat.currency(locale: 'en_IN', symbol: '₹')
-        .format(value.abs());
+    return NumberFormat.currency(
+      locale: 'en_IN',
+      symbol: '₹',
+    ).format(value.abs());
   }
 
   Color _getImpactColor() {
@@ -30,10 +29,10 @@ class ActionImpactSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(UIConstants.spacingMedium),
+      padding: const EdgeInsets.all(UIConstants.spacing16),
       decoration: BoxDecoration(
         color: _getImpactColor().withOpacity(0.1),
-        borderRadius: BorderRadius.circular(UIConstants.borderRadiusMedium),
+        borderRadius: BorderRadius.circular(UIConstants.radiusMedium),
         border: Border.all(color: _getImpactColor().withOpacity(0.3)),
       ),
       child: Column(
@@ -41,11 +40,11 @@ class ActionImpactSummary extends StatelessWidget {
         children: [
           Text(
             'Financial Impact',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: UIConstants.spacingSmall),
+          SizedBox(height: UIConstants.spacing8),
           Row(
             children: [
               Expanded(
@@ -55,7 +54,7 @@ class ActionImpactSummary extends StatelessWidget {
                   _formatCurrency(action.estimatedMonthlyImpact),
                 ),
               ),
-              const SizedBox(width: UIConstants.spacingSmall),
+              const SizedBox(width: UIConstants.spacing8),
               Expanded(
                 child: _buildMetric(
                   context,
@@ -66,7 +65,7 @@ class ActionImpactSummary extends StatelessWidget {
             ],
           ),
           if (action.currentValue != null && action.targetValue != null) ...[
-            const SizedBox(height: UIConstants.spacingMedium),
+            const SizedBox(height: UIConstants.spacing16),
             Row(
               children: [
                 Expanded(
@@ -76,7 +75,7 @@ class ActionImpactSummary extends StatelessWidget {
                     '${action.currentValue}%',
                   ),
                 ),
-                const SizedBox(width: UIConstants.spacingSmall),
+                const SizedBox(width: UIConstants.spacing8),
                 Expanded(
                   child: _buildMetric(
                     context,
@@ -98,17 +97,17 @@ class ActionImpactSummary extends StatelessWidget {
       children: [
         Text(
           label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Colors.grey,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.labelSmall?.copyWith(color: Colors.grey),
         ),
         const SizedBox(height: 4),
         Text(
           value,
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: _getImpactColor(),
-              ),
+            fontWeight: FontWeight.bold,
+            color: _getImpactColor(),
+          ),
         ),
       ],
     );
@@ -119,10 +118,8 @@ class ActionImpactSummary extends StatelessWidget {
 class ActionDetailsSection extends StatelessWidget {
   final WealthAction action;
 
-  const ActionDetailsSection({
-    Key? key,
-    required this.action,
-  }) : super(key: key);
+  const ActionDetailsSection({Key? key, required this.action})
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -131,11 +128,11 @@ class ActionDetailsSection extends StatelessWidget {
       children: [
         Text(
           'Details',
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
         ),
-        const SizedBox(height: UIConstants.spacingMedium),
+        const SizedBox(height: UIConstants.spacing16),
         _buildDetailRow(
           context,
           'Implementation Time',
@@ -171,22 +168,22 @@ class ActionDetailsSection extends StatelessWidget {
     Color? color,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: UIConstants.spacingSmall),
+      padding: const EdgeInsets.symmetric(vertical: UIConstants.spacing8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             label,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.grey,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
           ),
           Text(
             value,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: color,
-                ),
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
           ),
         ],
       ),
@@ -198,10 +195,8 @@ class ActionDetailsSection extends StatelessWidget {
 class ActionProgressSection extends StatelessWidget {
   final WealthAction action;
 
-  const ActionProgressSection({
-    Key? key,
-    required this.action,
-  }) : super(key: key);
+  const ActionProgressSection({Key? key, required this.action})
+    : super(key: key);
 
   Color _getStatusColor() {
     switch (action.status) {
@@ -239,8 +234,10 @@ class ActionProgressSection extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final progress =
-        (action.currentValue! / (action.targetValue ?? 1)).clamp(0.0, 1.0);
+    final progress = (action.currentValue! / (action.targetValue ?? 1)).clamp(
+      0.0,
+      1.0,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -250,33 +247,34 @@ class ActionProgressSection extends StatelessWidget {
           children: [
             Text(
               'Progress',
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
             Container(
               padding: const EdgeInsets.symmetric(
-                horizontal: UIConstants.spacingSmall,
+                horizontal: UIConstants.spacing8,
                 vertical: 4,
               ),
               decoration: BoxDecoration(
                 color: _getStatusColor().withOpacity(0.2),
-                borderRadius:
-                    BorderRadius.circular(UIConstants.borderRadiusSmall),
+                borderRadius: BorderRadius.circular(
+                  UIConstants.radiusSmall,
+                ),
               ),
               child: Text(
                 _getStatusLabel(),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: _getStatusColor(),
-                    ),
+                  fontWeight: FontWeight.bold,
+                  color: _getStatusColor(),
+                ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: UIConstants.spacingMedium),
+        const SizedBox(height: UIConstants.spacing16),
         ClipRRect(
-          borderRadius: BorderRadius.circular(UIConstants.borderRadiusSmall),
+          borderRadius: BorderRadius.circular(UIConstants.radiusSmall),
           child: LinearProgressIndicator(
             value: progress,
             minHeight: 8,
@@ -284,12 +282,12 @@ class ActionProgressSection extends StatelessWidget {
             valueColor: AlwaysStoppedAnimation<Color>(_getStatusColor()),
           ),
         ),
-        const SizedBox(height: UIConstants.spacingSmall),
+        const SizedBox(height: UIConstants.spacing8),
         Text(
           '${(progress * 100).toStringAsFixed(0)}% Complete',
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: Colors.grey),
         ),
       ],
     );

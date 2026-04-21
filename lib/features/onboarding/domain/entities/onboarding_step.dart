@@ -4,7 +4,7 @@ part 'onboarding_step.freezed.dart';
 
 /// Represents a single step in the onboarding process
 @freezed
-class OnboardingStep with _$OnboardingStep {
+abstract class OnboardingStep with _$OnboardingStep {
   const factory OnboardingStep({
     /// Unique identifier for this step
     required String id,

@@ -6,7 +6,7 @@ part 'spending_habit_model.g.dart';
 
 /// Data model for spending habits (with JSON serialization)
 @freezed
-class SpendingHabitModel with _$SpendingHabitModel {
+abstract class SpendingHabitModel with _$SpendingHabitModel {
   const factory SpendingHabitModel({
     required String id,
     required String userId,

@@ -71,120 +71,110 @@ final getRecommendedActivitiesProvider = Provider<GetRecommendedActivities>(
 
 // ============== STATE NOTIFIERS ==============
 
-/// StateNotifier for all user activities
-class AllActivitiesNotifier
-    extends StateNotifier<AsyncValue<List<WealthActivity>>> {
-  final GetActivities getActivities;
+/// AsyncNotifier for all user activities
+class AllActivitiesNotifier extends AsyncNotifier<List<WealthActivity>> {
   final String userId;
+  late final GetActivities _getActivities;
 
-  AllActivitiesNotifier({
-    required this.getActivities,
-    required this.userId,
-  }) : super(const AsyncValue.loading()) {
-    loadActivities();
-  }
+  AllActivitiesNotifier(this.userId);
 
-  Future<void> loadActivities() async {
-    state = const AsyncValue.loading();
-    final result = await getActivities(userId: userId);
-    state = result.fold(
-      (failure) => AsyncValue.error(failure, StackTrace.current),
-      (activities) => AsyncValue.data(activities),
+  @override
+  Future<List<WealthActivity>> build() async {
+    _getActivities = ref.watch(getActivitiesProvider);
+    final result = await _getActivities(userId: userId);
+    return result.fold(
+      (failure) => throw failure,
+      (activities) => activities,
     );
   }
 
-  Future<void> refresh() => loadActivities();
+  Future<void> refresh() => ref.refresh(allActivitiesProvider(userId).future);
 }
 
-/// StateNotifier for activities by type
-class ActivitiesByTypeNotifier
-    extends StateNotifier<AsyncValue<List<WealthActivity>>> {
-  final GetActivitiesByType getActivitiesByType;
+/// AsyncNotifier for activities by type
+class ActivitiesByTypeNotifier extends AsyncNotifier<List<WealthActivity>> {
   final String userId;
   final String type;
+  late final GetActivitiesByType _getActivitiesByType;
 
   ActivitiesByTypeNotifier({
-    required this.getActivitiesByType,
     required this.userId,
     required this.type,
-  }) : super(const AsyncValue.loading()) {
-    loadActivities();
-  }
+  });
 
-  Future<void> loadActivities() async {
-    state = const AsyncValue.loading();
-    final result = await getActivitiesByType(userId: userId, type: type);
-    state = result.fold(
-      (failure) => AsyncValue.error(failure, StackTrace.current),
-      (activities) => AsyncValue.data(activities),
+  @override
+  Future<List<WealthActivity>> build() async {
+    _getActivitiesByType = ref.watch(getActivitiesByTypeProvider);
+    final result = await _getActivitiesByType(userId: userId, type: type);
+    return result.fold(
+      (failure) => throw failure,
+      (activities) => activities,
     );
   }
 
-  Future<void> refresh() => loadActivities();
+  Future<void> refresh() =>
+      ref.refresh(activitiesByTypeProvider((userId, type)).future);
 }
 
-/// StateNotifier for in-progress activities
-class InProgressActivitiesNotifier
-    extends StateNotifier<AsyncValue<List<WealthActivity>>> {
-  final GetInProgressActivities getInProgressActivities;
+/// AsyncNotifier for in-progress activities
+class InProgressActivitiesNotifier extends AsyncNotifier<List<WealthActivity>> {
   final String userId;
+  late final GetInProgressActivities _getInProgressActivities;
 
-  InProgressActivitiesNotifier({
-    required this.getInProgressActivities,
-    required this.userId,
-  }) : super(const AsyncValue.loading()) {
-    loadActivities();
-  }
+  InProgressActivitiesNotifier(this.userId);
 
-  Future<void> loadActivities() async {
-    state = const AsyncValue.loading();
-    final result = await getInProgressActivities(userId: userId);
-    state = result.fold(
-      (failure) => AsyncValue.error(failure, StackTrace.current),
-      (activities) => AsyncValue.data(activities),
+  @override
+  Future<List<WealthActivity>> build() async {
+    _getInProgressActivities = ref.watch(getInProgressActivitiesProvider);
+    final result = await _getInProgressActivities(userId: userId);
+    return result.fold(
+      (failure) => throw failure,
+      (activities) => activities,
     );
   }
 
-  Future<void> refresh() => loadActivities();
+  Future<void> refresh() =>
+      ref.refresh(inProgressActivitiesProvider(userId).future);
 }
 
-/// StateNotifier for recommended activities
+/// AsyncNotifier for recommended activities
 class RecommendedActivitiesNotifier
-    extends StateNotifier<AsyncValue<List<WealthActivity>>> {
-  final GetRecommendedActivities getRecommendedActivities;
+    extends AsyncNotifier<List<WealthActivity>> {
   final String userId;
+  late final GetRecommendedActivities _getRecommendedActivities;
 
-  RecommendedActivitiesNotifier({
-    required this.getRecommendedActivities,
-    required this.userId,
-  }) : super(const AsyncValue.loading()) {
-    loadActivities();
-  }
+  RecommendedActivitiesNotifier(this.userId);
 
-  Future<void> loadActivities() async {
-    state = const AsyncValue.loading();
-    final result = await getRecommendedActivities(userId: userId);
-    state = result.fold(
-      (failure) => AsyncValue.error(failure, StackTrace.current),
-      (activities) => AsyncValue.data(activities),
+  @override
+  Future<List<WealthActivity>> build() async {
+    _getRecommendedActivities = ref.watch(getRecommendedActivitiesProvider);
+    final result = await _getRecommendedActivities(userId: userId);
+    return result.fold(
+      (failure) => throw failure,
+      (activities) => activities,
     );
   }
 
-  Future<void> refresh() => loadActivities();
+  Future<void> refresh() =>
+      ref.refresh(recommendedActivitiesProvider(userId).future);
 }
 
-/// StateNotifier for activity operations (update, complete, abandon)
-class ActivityOperationNotifier
-    extends StateNotifier<AsyncValue<WealthActivity?>> {
-  final UpdateActivityStep updateActivityStep;
-  final CompleteActivity completeActivity;
-  final AbandonActivity abandonActivity;
+/// AsyncNotifier for activity operations (update, complete, abandon)
+class ActivityOperationNotifier extends AsyncNotifier<WealthActivity?> {
+  final String userId;
+  late final UpdateActivityStep _updateActivityStep;
+  late final CompleteActivity _completeActivity;
+  late final AbandonActivity _abandonActivity;
 
-  ActivityOperationNotifier({
-    required this.updateActivityStep,
-    required this.completeActivity,
-    required this.abandonActivity,
-  }) : super(const AsyncValue.data(null));
+  ActivityOperationNotifier(this.userId);
+
+  @override
+  Future<WealthActivity?> build() async {
+    _updateActivityStep = ref.watch(updateActivityStepProvider);
+    _completeActivity = ref.watch(completeActivityProvider);
+    _abandonActivity = ref.watch(abandonActivityProvider);
+    return null;
+  }
 
   Future<void> updateStep({
     required String activityId,
@@ -192,7 +182,7 @@ class ActivityOperationNotifier
     required Map<String, dynamic> stepData,
   }) async {
     state = const AsyncValue.loading();
-    final result = await updateActivityStep(
+    final result = await _updateActivityStep(
       activityId: activityId,
       stepIndex: stepIndex,
       stepData: stepData,
@@ -205,7 +195,7 @@ class ActivityOperationNotifier
 
   Future<void> complete({required String activityId}) async {
     state = const AsyncValue.loading();
-    final result = await completeActivity(activityId: activityId);
+    final result = await _completeActivity(activityId: activityId);
     state = result.fold(
       (failure) => AsyncValue.error(failure, StackTrace.current),
       (activity) => AsyncValue.data(activity),
@@ -214,7 +204,7 @@ class ActivityOperationNotifier
 
   Future<void> abandon({required String activityId}) async {
     state = const AsyncValue.loading();
-    final result = await abandonActivity(activityId: activityId);
+    final result = await _abandonActivity(activityId: activityId);
     state = result.fold(
       (failure) => AsyncValue.error(failure, StackTrace.current),
       (activity) => AsyncValue.data(activity),
@@ -229,60 +219,36 @@ class ActivityOperationNotifier
 // ============== FAMILY PROVIDERS ==============
 
 /// Provider for all activities (family by userId)
-final allActivitiesProvider = StateNotifierProvider.family<
-    AllActivitiesNotifier, AsyncValue<List<WealthActivity>>, String>(
-  (ref, userId) {
-    return AllActivitiesNotifier(
-      getActivities: ref.watch(getActivitiesProvider),
-      userId: userId,
-    );
-  },
+final allActivitiesProvider = AsyncNotifierProvider.family<
+    AllActivitiesNotifier, List<WealthActivity>, String>(
+  (userId) => AllActivitiesNotifier(userId),
 );
 
 /// Provider for activities by type (family by userId and type)
-final activitiesByTypeProvider = StateNotifierProvider.family<
+final activitiesByTypeProvider = AsyncNotifierProvider.family<
     ActivitiesByTypeNotifier,
-    AsyncValue<List<WealthActivity>>,
+    List<WealthActivity>,
     (String userId, String type)>(
-  (ref, params) {
-    return ActivitiesByTypeNotifier(
-      getActivitiesByType: ref.watch(getActivitiesByTypeProvider),
-      userId: params.$1,
-      type: params.$2,
-    );
-  },
+  (params) => ActivitiesByTypeNotifier(
+    userId: params.$1,
+    type: params.$2,
+  ),
 );
 
 /// Provider for in-progress activities (family by userId)
-final inProgressActivitiesProvider = StateNotifierProvider.family<
-    InProgressActivitiesNotifier, AsyncValue<List<WealthActivity>>, String>(
-  (ref, userId) {
-    return InProgressActivitiesNotifier(
-      getInProgressActivities: ref.watch(getInProgressActivitiesProvider),
-      userId: userId,
-    );
-  },
+final inProgressActivitiesProvider = AsyncNotifierProvider.family<
+    InProgressActivitiesNotifier, List<WealthActivity>, String>(
+  (userId) => InProgressActivitiesNotifier(userId),
 );
 
 /// Provider for recommended activities (family by userId)
-final recommendedActivitiesProvider = StateNotifierProvider.family<
-    RecommendedActivitiesNotifier, AsyncValue<List<WealthActivity>>, String>(
-  (ref, userId) {
-    return RecommendedActivitiesNotifier(
-      getRecommendedActivities: ref.watch(getRecommendedActivitiesProvider),
-      userId: userId,
-    );
-  },
+final recommendedActivitiesProvider = AsyncNotifierProvider.family<
+    RecommendedActivitiesNotifier, List<WealthActivity>, String>(
+  (userId) => RecommendedActivitiesNotifier(userId),
 );
 
 /// Provider for activity operations (family by userId)
-final activityOperationProvider = StateNotifierProvider.family<
-    ActivityOperationNotifier, AsyncValue<WealthActivity?>, String>(
-  (ref, userId) {
-    return ActivityOperationNotifier(
-      updateActivityStep: ref.watch(updateActivityStepProvider),
-      completeActivity: ref.watch(completeActivityProvider),
-      abandonActivity: ref.watch(abandonActivityProvider),
-    );
-  },
+final activityOperationProvider = AsyncNotifierProvider.family<
+    ActivityOperationNotifier, WealthActivity?, String>(
+  (userId) => ActivityOperationNotifier(userId),
 );

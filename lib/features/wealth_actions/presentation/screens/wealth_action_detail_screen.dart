@@ -33,7 +33,7 @@ class WealthActionDetailScreen extends StatelessWidget {
         elevation: 0,
       ),
       body: ListView(
-        padding: const EdgeInsets.all(UIConstants.spacingMedium),
+        padding: const EdgeInsets.all(UIConstants.spacing16),
         children: [
           // Action Card Summary
           WealthActionCard(
@@ -49,7 +49,7 @@ class WealthActionDetailScreen extends StatelessWidget {
               );
             },
           ),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
 
           // Impact Summary
           Text(
@@ -58,17 +58,17 @@ class WealthActionDetailScreen extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
           ),
-          const SizedBox(height: UIConstants.spacingMedium),
+          const SizedBox(height: UIConstants.spacing16),
           ActionImpactSummary(action: action),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
 
           // Action Details
           ActionDetailsSection(action: action),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
 
           // Progress Section (if applicable)
           ActionProgressSection(action: action),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
 
           // Implementation Steps
           Text(
@@ -77,17 +77,17 @@ class WealthActionDetailScreen extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
           ),
-          const SizedBox(height: UIConstants.spacingMedium),
+          const SizedBox(height: UIConstants.spacing16),
           _buildImplementationSteps(context),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
 
           // Related Info
           Container(
-            padding: const EdgeInsets.all(UIConstants.spacingMedium),
+            padding: const EdgeInsets.all(UIConstants.spacing16),
             decoration: BoxDecoration(
               color: _getCategoryColor().withOpacity(0.1),
               borderRadius:
-                  BorderRadius.circular(UIConstants.borderRadiusMedium),
+                  BorderRadius.circular(UIConstants.radiusMedium),
               border: Border.all(
                 color: _getCategoryColor().withOpacity(0.3),
               ),
@@ -101,7 +101,7 @@ class WealthActionDetailScreen extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                 ),
-                const SizedBox(height: UIConstants.spacingMedium),
+                const SizedBox(height: UIConstants.spacing16),
                 _buildInfoRow(
                   context,
                   'Category',
@@ -128,11 +128,11 @@ class WealthActionDetailScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
 
           // Action Buttons
           _buildActionButtons(context),
-          const SizedBox(height: UIConstants.spacingLarge),
+          const SizedBox(height: UIConstants.spacing24),
         ],
       ),
     );
@@ -192,7 +192,7 @@ class WealthActionDetailScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: UIConstants.spacingMedium),
+                  const SizedBox(width: UIConstants.spacing16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,8 +221,8 @@ class WealthActionDetailScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(
                     left: 20,
-                    top: UIConstants.spacingSmall,
-                    bottom: UIConstants.spacingSmall,
+                    top: UIConstants.spacing8,
+                    bottom: UIConstants.spacing8,
                   ),
                   child: Container(
                     width: 2,
@@ -244,7 +244,7 @@ class WealthActionDetailScreen extends StatelessWidget {
     Color? textColor,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: UIConstants.spacingSmall),
+      padding: const EdgeInsets.symmetric(vertical: UIConstants.spacing8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -285,12 +285,12 @@ class WealthActionDetailScreen extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: _getCategoryColor(),
               padding: const EdgeInsets.symmetric(
-                vertical: UIConstants.spacingMedium,
+                vertical: UIConstants.spacing16,
               ),
             ),
           ),
         ),
-        const SizedBox(height: UIConstants.spacingSmall),
+        const SizedBox(height: UIConstants.spacing8),
         SizedBox(
           width: double.infinity,
           child: OutlinedButton.icon(

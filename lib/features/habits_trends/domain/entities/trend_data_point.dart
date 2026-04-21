@@ -4,7 +4,7 @@ part 'trend_data_point.freezed.dart';
 
 /// Represents a single data point in a trend
 @freezed
-class TrendDataPoint with _$TrendDataPoint {
+abstract class TrendDataPoint with _$TrendDataPoint {
   const factory TrendDataPoint({
     required DateTime date,
     required double value,

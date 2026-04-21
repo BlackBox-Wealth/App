@@ -14,9 +14,9 @@ _TrendDataPointModel _$TrendDataPointModelFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$TrendDataPointModelToJson(
-        _TrendDataPointModel instance) =>
-    <String, dynamic>{
-      'date': instance.date.toIso8601String(),
-      'value': instance.value,
-      'previousValue': instance.previousValue,
-    };
+  _TrendDataPointModel instance,
+) => <String, dynamic>{
+  'date': instance.date.toIso8601String(),
+  'value': instance.value,
+  'previousValue': instance.previousValue,
+};

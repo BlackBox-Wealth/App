@@ -5,7 +5,9 @@ part 'wealth_activity_model.freezed.dart';
 part 'wealth_activity_model.g.dart';
 
 @freezed
-class WealthActivityModel with _$WealthActivityModel {
+abstract class WealthActivityModel with _$WealthActivityModel {
+  const WealthActivityModel._();
+
   const factory WealthActivityModel({
     required String id,
     required String userId,
@@ -21,14 +23,16 @@ class WealthActivityModel with _$WealthActivityModel {
     required DateTime? startedAt,
     required DateTime? completedAt,
     required String? relatedActionId,
-    required bool required,
+    @JsonKey(name: 'required') required bool isRequired,
     required int estimatedMinutes,
   }) = _WealthActivityModel;
 
   factory WealthActivityModel.fromJson(Map<String, dynamic> json) =>
       _$WealthActivityModelFromJson(json);
+}
 
-  factory WealthActivityModel.fromEntity(WealthActivity entity) {
+extension WealthActivityModelX on WealthActivityModel {
+  static WealthActivityModel fromEntity(WealthActivity entity) {
     return WealthActivityModel(
       id: entity.id,
       userId: entity.userId,
@@ -37,7 +41,7 @@ class WealthActivityModel with _$WealthActivityModel {
       description: entity.description,
       category: entity.category,
       steps: entity.steps
-          .map((step) => ActivityStepModel.fromEntity(step))
+          .map((step) => ActivityStepModelX.fromEntity(step))
           .toList(),
       status: entity.status,
       currentStepIndex: entity.currentStepIndex,
@@ -46,7 +50,7 @@ class WealthActivityModel with _$WealthActivityModel {
       startedAt: entity.startedAt,
       completedAt: entity.completedAt,
       relatedActionId: entity.relatedActionId,
-      required: entity.required,
+      isRequired: entity.required,
       estimatedMinutes: entity.estimatedMinutes,
     );
   }
@@ -67,36 +71,40 @@ class WealthActivityModel with _$WealthActivityModel {
       startedAt: startedAt,
       completedAt: completedAt,
       relatedActionId: relatedActionId,
-      required: required,
+      required: isRequired,
       estimatedMinutes: estimatedMinutes,
     );
   }
 }
 
 @freezed
-class ActivityStepModel with _$ActivityStepModel {
+abstract class ActivityStepModel with _$ActivityStepModel {
+  const ActivityStepModel._();
+
   const factory ActivityStepModel({
     required int index,
     required String title,
     required String description,
     required String type,
     required Map<String, dynamic> fields,
-    required bool required,
+    @JsonKey(name: 'required') required bool isRequired,
     required String? helpText,
     required String? icon,
   }) = _ActivityStepModel;
 
   factory ActivityStepModel.fromJson(Map<String, dynamic> json) =>
       _$ActivityStepModelFromJson(json);
+}
 
-  factory ActivityStepModel.fromEntity(ActivityStep entity) {
+extension ActivityStepModelX on ActivityStepModel {
+  static ActivityStepModel fromEntity(ActivityStep entity) {
     return ActivityStepModel(
       index: entity.index,
       title: entity.title,
       description: entity.description,
       type: entity.type,
       fields: entity.fields,
-      required: entity.required,
+      isRequired: entity.required,
       helpText: entity.helpText,
       icon: entity.icon,
     );
@@ -109,7 +117,7 @@ class ActivityStepModel with _$ActivityStepModel {
       description: description,
       type: type,
       fields: fields,
-      required: required,
+      required: isRequired,
       helpText: helpText,
       icon: icon,
     );
@@ -117,7 +125,9 @@ class ActivityStepModel with _$ActivityStepModel {
 }
 
 @freezed
-class ActivityProgressModel with _$ActivityProgressModel {
+abstract class ActivityProgressModel with _$ActivityProgressModel {
+  const ActivityProgressModel._();
+
   const factory ActivityProgressModel({
     required String activityId,
     required String userId,
@@ -130,8 +140,10 @@ class ActivityProgressModel with _$ActivityProgressModel {
 
   factory ActivityProgressModel.fromJson(Map<String, dynamic> json) =>
       _$ActivityProgressModelFromJson(json);
+}
 
-  factory ActivityProgressModel.fromEntity(ActivityProgress entity) {
+extension ActivityProgressModelX on ActivityProgressModel {
+  static ActivityProgressModel fromEntity(ActivityProgress entity) {
     return ActivityProgressModel(
       activityId: entity.activityId,
       userId: entity.userId,

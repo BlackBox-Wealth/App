@@ -8,6 +8,10 @@ enum AlertType {
   budgetExceeded,
   categoryOverspend,
   recurringAlert,
+  @JsonValue('high_risk_payment')
+  highRiskPayment,
+  security,
+  system,
 }
 
 enum AlertSeverity {
@@ -19,35 +23,44 @@ enum AlertSeverity {
 
 enum AlertStatus {
   pending,
-  viewed,
+  read,
   dismissed,
-  actioned,
+  archived,
 }
 
 @freezed
-class Alert with _$Alert {
+abstract class Alert with _$Alert {
   const factory Alert({
     required String id,
-    required String userId,
+    String? userId,
     required AlertType type,
-    required AlertSeverity severity,
+    @Default(AlertSeverity.medium) AlertSeverity severity,
     required AlertStatus status,
     required String title,
-    required String description,
+    String? description,
+    String? reason,
     required double amount,
+    double? riskScore,
     String? category,
     String? merchantName,
     String? accountId,
     String? transactionId,
+    String? paymentId,
     required DateTime createdAt,
-    DateTime? viewedAt,
+    DateTime? readAt,
     DateTime? dismissedAt,
     Map<String, dynamic>? metadata,
+    @Default(false) bool isRead,
   }) = _Alert;
 
   const Alert._();
 
   String get severityEmoji {
+    if (riskScore != null) {
+      if (riskScore! > 0.8) return '🚨';
+      if (riskScore! > 0.5) return '🔴';
+      return '⚠️';
+    }
     switch (severity) {
       case AlertSeverity.low:
         return '📍';
@@ -72,23 +85,16 @@ class Alert with _$Alert {
         return 'Category Overspend';
       case AlertType.recurringAlert:
         return 'Recurring Alert';
+      case AlertType.highRiskPayment:
+        return 'High Risk Payment';
+      case AlertType.security:
+        return 'Security Alert';
+      case AlertType.system:
+        return 'System Alert';
     }
   }
 
-  String get severityLabel {
-    switch (severity) {
-      case AlertSeverity.low:
-        return 'Low';
-      case AlertSeverity.medium:
-        return 'Medium';
-      case AlertSeverity.high:
-        return 'High';
-      case AlertSeverity.critical:
-        return 'Critical';
-    }
-  }
+  String get displayDescription => reason ?? description ?? 'No details provided';
 
-  bool get isPending => status == AlertStatus.pending;
-  bool get isViewed => status == AlertStatus.viewed;
-  bool get isDismissed => status == AlertStatus.dismissed;
+  bool get isPending => !isRead;
 }

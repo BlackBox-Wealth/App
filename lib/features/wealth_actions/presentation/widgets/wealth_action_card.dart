@@ -62,13 +62,13 @@ class WealthActionCard extends StatelessWidget {
     return Card(
       elevation: 2,
       margin: const EdgeInsets.symmetric(
-        vertical: UIConstants.spacingSmall,
+        vertical: UIConstants.spacing8,
         horizontal: 0,
       ),
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(UIConstants.spacingMedium),
+          padding: const EdgeInsets.all(UIConstants.spacing16),
           child: isCompact
               ? _buildCompactLayout(context)
               : _buildExpandedLayout(context),
@@ -86,13 +86,13 @@ class WealthActionCard extends StatelessWidget {
           height: 48,
           decoration: BoxDecoration(
             color: _getCategoryColor().withOpacity(0.2),
-            borderRadius: BorderRadius.circular(UIConstants.borderRadiusSmall),
+            borderRadius: BorderRadius.circular(UIConstants.radiusSmall),
           ),
           child: Center(
             child: _getActionIcon(),
           ),
         ),
-        const SizedBox(width: UIConstants.spacingMedium),
+        const SizedBox(width: UIConstants.spacing16),
         // Title and impact
         Expanded(
           child: Column(
@@ -154,7 +154,7 @@ class WealthActionCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: _getCategoryColor(),
                 borderRadius:
-                    BorderRadius.circular(UIConstants.borderRadiusMedium),
+                    BorderRadius.circular(UIConstants.radiusMedium),
               ),
               child: Center(
                 child: Icon(
@@ -164,7 +164,7 @@ class WealthActionCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: UIConstants.spacingMedium),
+            const SizedBox(width: UIConstants.spacing16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,7 +210,7 @@ class WealthActionCard extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: UIConstants.spacingMedium),
+        const SizedBox(height: UIConstants.spacing16),
         // Description
         Text(
           action.description,
@@ -218,7 +218,7 @@ class WealthActionCard extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
-        const SizedBox(height: UIConstants.spacingMedium),
+        const SizedBox(height: UIConstants.spacing16),
         // Impact row
         Row(
           children: [
@@ -228,14 +228,14 @@ class WealthActionCard extends StatelessWidget {
               _formatCurrency(action.estimatedMonthlyImpact),
               Colors.blue,
             ),
-            const SizedBox(width: UIConstants.spacingSmall),
+            const SizedBox(width: UIConstants.spacing8),
             _buildImpactChip(
               context,
               'Annual',
               _formatCurrency(action.estimatedAnnualImpact),
               Colors.green,
             ),
-            const SizedBox(width: UIConstants.spacingSmall),
+            const SizedBox(width: UIConstants.spacing8),
             Expanded(
               child: _buildImpactChip(
                 context,
@@ -246,7 +246,7 @@ class WealthActionCard extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: UIConstants.spacingMedium),
+        const SizedBox(height: UIConstants.spacing16),
         // Action buttons
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -257,7 +257,7 @@ class WealthActionCard extends StatelessWidget {
                 child: const Text('Dismiss'),
               ),
             if (onStartAction != null) ...[
-              const SizedBox(width: UIConstants.spacingSmall),
+              const SizedBox(width: UIConstants.spacing8),
               ElevatedButton(
                 onPressed: onStartAction,
                 style: ElevatedButton.styleFrom(
@@ -280,12 +280,12 @@ class WealthActionCard extends StatelessWidget {
   ) {
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: UIConstants.spacingSmall,
+        horizontal: UIConstants.spacing8,
         vertical: 6,
       ),
       decoration: BoxDecoration(
         color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(UIConstants.borderRadiusSmall),
+        borderRadius: BorderRadius.circular(UIConstants.radiusSmall),
         border: Border.all(color: color.withOpacity(0.3)),
       ),
       child: Column(

@@ -4,7 +4,7 @@ part 'portfolio_trend.freezed.dart';
 
 /// Portfolio performance trend data
 @freezed
-class PortfolioTrend with _$PortfolioTrend {
+abstract class PortfolioTrend with _$PortfolioTrend {
   const factory PortfolioTrend({
     required String id,
     required String userId,

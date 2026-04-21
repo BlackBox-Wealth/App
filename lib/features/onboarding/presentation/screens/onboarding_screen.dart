@@ -31,11 +31,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   void _loadOnboardingSteps() {
-    // Load onboarding steps when screen initializes
+    // Reload onboarding steps when screen initializes or retry is pressed
     Future.microtask(() {
-      ref
-          .read(onboardingStepsProvider('first_time').notifier)
-          .loadSteps('first_time');
+      ref.invalidate(onboardingStepsProvider('first_time'));
     });
   }
 
@@ -103,10 +101,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         Expanded(
           child: PageView.builder(
             controller: _pageController,
+            itemCount: steps.length,
             onPageChanged: (index) {
               setState(() => _currentStep = index);
             },
-            children: steps.map((step) => _buildStepView(step)).toList(),
+            itemBuilder: (context, index) => _buildStepView(steps[index]),
           ),
         ),
 

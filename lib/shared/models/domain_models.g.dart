@@ -7,34 +7,34 @@ part of 'domain_models.dart';
 // **************************************************************************
 
 _User _$UserFromJson(Map<String, dynamic> json) => _User(
-      id: json['id'] as String,
-      phoneNumber: json['phoneNumber'] as String,
-      email: json['email'] as String,
-      fullName: json['fullName'] as String,
-      username: json['username'] as String,
-      avatar: json['avatar'] as String,
-      kycStatus: KycStatus.fromJson(json['kycStatus'] as Map<String, dynamic>),
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      isKycVerified: json['isKycVerified'] as bool,
-      isBiometricEnabled: json['isBiometricEnabled'] as bool,
-      isSimBinding: json['isSimBinding'] as bool,
-      userMode: $enumDecode(_$UserModeEnumMap, json['userMode']),
-    );
+  id: json['id'] as String,
+  phoneNumber: json['phoneNumber'] as String,
+  email: json['email'] as String,
+  fullName: json['fullName'] as String,
+  username: json['username'] as String,
+  avatar: json['avatar'] as String,
+  kycStatus: KycStatus.fromJson(json['kycStatus'] as Map<String, dynamic>),
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  isKycVerified: json['isKycVerified'] as bool,
+  isBiometricEnabled: json['isBiometricEnabled'] as bool,
+  isSimBinding: json['isSimBinding'] as bool,
+  userMode: $enumDecode(_$UserModeEnumMap, json['userMode']),
+);
 
 Map<String, dynamic> _$UserToJson(_User instance) => <String, dynamic>{
-      'id': instance.id,
-      'phoneNumber': instance.phoneNumber,
-      'email': instance.email,
-      'fullName': instance.fullName,
-      'username': instance.username,
-      'avatar': instance.avatar,
-      'kycStatus': instance.kycStatus,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'isKycVerified': instance.isKycVerified,
-      'isBiometricEnabled': instance.isBiometricEnabled,
-      'isSimBinding': instance.isSimBinding,
-      'userMode': _$UserModeEnumMap[instance.userMode]!,
-    };
+  'id': instance.id,
+  'phoneNumber': instance.phoneNumber,
+  'email': instance.email,
+  'fullName': instance.fullName,
+  'username': instance.username,
+  'avatar': instance.avatar,
+  'kycStatus': instance.kycStatus,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'isKycVerified': instance.isKycVerified,
+  'isBiometricEnabled': instance.isBiometricEnabled,
+  'isSimBinding': instance.isSimBinding,
+  'userMode': _$UserModeEnumMap[instance.userMode]!,
+};
 
 const _$UserModeEnumMap = {
   UserMode.retail: 'retail',
@@ -44,10 +44,10 @@ const _$UserModeEnumMap = {
 };
 
 _KycStatus _$KycStatusFromJson(Map<String, dynamic> json) => _KycStatus(
-      status: json['status'] as String,
-      lastUpdated: DateTime.parse(json['lastUpdated'] as String),
-      verificationDocument: json['verificationDocument'] as String?,
-    );
+  status: json['status'] as String,
+  lastUpdated: DateTime.parse(json['lastUpdated'] as String),
+  verificationDocument: json['verificationDocument'] as String?,
+);
 
 Map<String, dynamic> _$KycStatusToJson(_KycStatus instance) =>
     <String, dynamic>{
@@ -57,25 +57,25 @@ Map<String, dynamic> _$KycStatusToJson(_KycStatus instance) =>
     };
 
 _UserProfile _$UserProfileFromJson(Map<String, dynamic> json) => _UserProfile(
-      userId: json['userId'] as String,
-      phoneNumber: json['phoneNumber'] as String,
-      email: json['email'] as String,
-      fullName: json['fullName'] as String,
-      panNumber: json['panNumber'] as String?,
-      aadharNumber: json['aadharNumber'] as String?,
-      address: json['address'] as String?,
-      city: json['city'] as String?,
-      state: json['state'] as String?,
-      pinCode: json['pinCode'] as String?,
-      dateOfBirth: json['dateOfBirth'] as String?,
-      gender: json['gender'] as String?,
-      occupation: json['occupation'] as String?,
-      annualIncome: json['annualIncome'] as String?,
-      riskProfile: json['riskProfile'] as String?,
-      consentProvided: json['consentProvided'] as bool,
-      aiUsageConsent: json['aiUsageConsent'] as bool,
-      lastUpdated: DateTime.parse(json['lastUpdated'] as String),
-    );
+  userId: json['userId'] as String,
+  phoneNumber: json['phoneNumber'] as String,
+  email: json['email'] as String,
+  fullName: json['fullName'] as String,
+  panNumber: json['panNumber'] as String?,
+  aadharNumber: json['aadharNumber'] as String?,
+  address: json['address'] as String?,
+  city: json['city'] as String?,
+  state: json['state'] as String?,
+  pinCode: json['pinCode'] as String?,
+  dateOfBirth: json['dateOfBirth'] as String?,
+  gender: json['gender'] as String?,
+  occupation: json['occupation'] as String?,
+  annualIncome: json['annualIncome'] as String?,
+  riskProfile: json['riskProfile'] as String?,
+  consentProvided: json['consentProvided'] as bool,
+  aiUsageConsent: json['aiUsageConsent'] as bool,
+  lastUpdated: DateTime.parse(json['lastUpdated'] as String),
+);
 
 Map<String, dynamic> _$UserProfileToJson(_UserProfile instance) =>
     <String, dynamic>{
@@ -100,20 +100,20 @@ Map<String, dynamic> _$UserProfileToJson(_UserProfile instance) =>
     };
 
 _BankAccount _$BankAccountFromJson(Map<String, dynamic> json) => _BankAccount(
-      id: json['id'] as String,
-      accountNumber: json['accountNumber'] as String,
-      accountType: json['accountType'] as String,
-      bankName: json['bankName'] as String,
-      bankIconUrl: json['bankIconUrl'] as String,
-      branch: json['branch'] as String,
-      availableBalance: (json['availableBalance'] as num).toDouble(),
-      ledgerBalance: (json['ledgerBalance'] as num).toDouble(),
-      lastUpdated: DateTime.parse(json['lastUpdated'] as String),
-      isLinked: json['isLinked'] as bool,
-      currency: json['currency'] as String,
-      linkedMobileNumber: json['linkedMobileNumber'] as String?,
-      accountHolderName: json['accountHolderName'] as String?,
-    );
+  id: json['id'] as String,
+  accountNumber: json['accountNumber'] as String,
+  accountType: json['accountType'] as String,
+  bankName: json['bankName'] as String,
+  bankIconUrl: json['bankIconUrl'] as String,
+  branch: json['branch'] as String,
+  availableBalance: (json['availableBalance'] as num).toDouble(),
+  ledgerBalance: (json['ledgerBalance'] as num).toDouble(),
+  lastUpdated: DateTime.parse(json['lastUpdated'] as String),
+  isLinked: json['isLinked'] as bool,
+  currency: json['currency'] as String,
+  linkedMobileNumber: json['linkedMobileNumber'] as String?,
+  accountHolderName: json['accountHolderName'] as String?,
+);
 
 Map<String, dynamic> _$BankAccountToJson(_BankAccount instance) =>
     <String, dynamic>{
@@ -162,10 +162,8 @@ _NetWorthSummary _$NetWorthSummaryFromJson(Map<String, dynamic> json) =>
       assetBreakdown: (json['assetBreakdown'] as Map<String, dynamic>).map(
         (k, e) => MapEntry(k, (e as num).toDouble()),
       ),
-      liabilityBreakdown:
-          (json['liabilityBreakdown'] as Map<String, dynamic>).map(
-        (k, e) => MapEntry(k, (e as num).toDouble()),
-      ),
+      liabilityBreakdown: (json['liabilityBreakdown'] as Map<String, dynamic>)
+          .map((k, e) => MapEntry(k, (e as num).toDouble())),
       calculatedAt: DateTime.parse(json['calculatedAt'] as String),
       trend: (json['trend'] as List<dynamic>)
           .map((e) => NetWorthTrend.fromJson(e as Map<String, dynamic>))
@@ -196,21 +194,21 @@ Map<String, dynamic> _$NetWorthTrendToJson(_NetWorthTrend instance) =>
     };
 
 _Transaction _$TransactionFromJson(Map<String, dynamic> json) => _Transaction(
-      id: json['id'] as String,
-      accountId: json['accountId'] as String,
-      type: json['type'] as String,
-      category: json['category'] as String,
-      amount: (json['amount'] as num).toDouble(),
-      currency: json['currency'] as String,
-      description: json['description'] as String,
-      status: json['status'] as String,
-      transactionDate: DateTime.parse(json['transactionDate'] as String),
-      beneficiary: json['beneficiary'] as String?,
-      referenceNumber: json['referenceNumber'] as String?,
-      isFlagged: json['isFlagged'] as bool,
-      flagReason: json['flagReason'] as String?,
-      riskScore: (json['riskScore'] as num?)?.toDouble(),
-    );
+  id: json['id'] as String,
+  accountId: json['accountId'] as String,
+  type: json['type'] as String,
+  category: json['category'] as String,
+  amount: (json['amount'] as num).toDouble(),
+  currency: json['currency'] as String,
+  description: json['description'] as String,
+  status: json['status'] as String,
+  transactionDate: DateTime.parse(json['transactionDate'] as String),
+  beneficiary: json['beneficiary'] as String?,
+  referenceNumber: json['referenceNumber'] as String?,
+  isFlagged: json['isFlagged'] as bool,
+  flagReason: json['flagReason'] as String?,
+  riskScore: (json['riskScore'] as num?)?.toDouble(),
+);
 
 Map<String, dynamic> _$TransactionToJson(_Transaction instance) =>
     <String, dynamic>{
@@ -257,19 +255,19 @@ Map<String, dynamic> _$TransactionReceiptToJson(_TransactionReceipt instance) =>
     };
 
 _Beneficiary _$BeneficiaryFromJson(Map<String, dynamic> json) => _Beneficiary(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      accountNumber: json['accountNumber'] as String,
-      ifscCode: json['ifscCode'] as String,
-      bankName: json['bankName'] as String,
-      accountType: json['accountType'] as String,
-      addedDate: DateTime.parse(json['addedDate'] as String),
-      coolingPeriodEndDate: json['coolingPeriodEndDate'] == null
-          ? null
-          : DateTime.parse(json['coolingPeriodEndDate'] as String),
-      isVerified: json['isVerified'] as bool,
-      isOwnAccount: json['isOwnAccount'] as bool,
-    );
+  id: json['id'] as String,
+  name: json['name'] as String,
+  accountNumber: json['accountNumber'] as String,
+  ifscCode: json['ifscCode'] as String,
+  bankName: json['bankName'] as String,
+  accountType: json['accountType'] as String,
+  addedDate: DateTime.parse(json['addedDate'] as String),
+  coolingPeriodEndDate: json['coolingPeriodEndDate'] == null
+      ? null
+      : DateTime.parse(json['coolingPeriodEndDate'] as String),
+  isVerified: json['isVerified'] as bool,
+  isOwnAccount: json['isOwnAccount'] as bool,
+);
 
 Map<String, dynamic> _$BeneficiaryToJson(_Beneficiary instance) =>
     <String, dynamic>{
@@ -286,89 +284,89 @@ Map<String, dynamic> _$BeneficiaryToJson(_Beneficiary instance) =>
     };
 
 _Card _$CardFromJson(Map<String, dynamic> json) => _Card(
-      id: json['id'] as String,
-      cardNumber: json['cardNumber'] as String,
-      cardType: json['cardType'] as String,
-      cardBrand: json['cardBrand'] as String,
-      holderName: json['holderName'] as String,
-      expiryMonth: json['expiryMonth'] as String,
-      expiryYear: json['expiryYear'] as String,
-      status: json['status'] as String,
-      internationalEnabled: json['internationalEnabled'] as bool,
-      atmEnabled: json['atmEnabled'] as bool,
-      posEnabled: json['posEnabled'] as bool,
-      ecommerceEnabled: json['ecommerceEnabled'] as bool,
-      monthlyLimit: (json['monthlyLimit'] as num).toDouble(),
-      usedLimit: (json['usedLimit'] as num).toDouble(),
-      issuedDate: DateTime.parse(json['issuedDate'] as String),
-      cvv: json['cvv'] as String?,
-    );
+  id: json['id'] as String,
+  cardNumber: json['cardNumber'] as String,
+  cardType: json['cardType'] as String,
+  cardBrand: json['cardBrand'] as String,
+  holderName: json['holderName'] as String,
+  expiryMonth: json['expiryMonth'] as String,
+  expiryYear: json['expiryYear'] as String,
+  status: json['status'] as String,
+  internationalEnabled: json['internationalEnabled'] as bool,
+  atmEnabled: json['atmEnabled'] as bool,
+  posEnabled: json['posEnabled'] as bool,
+  ecommerceEnabled: json['ecommerceEnabled'] as bool,
+  monthlyLimit: (json['monthlyLimit'] as num).toDouble(),
+  usedLimit: (json['usedLimit'] as num).toDouble(),
+  issuedDate: DateTime.parse(json['issuedDate'] as String),
+  cvv: json['cvv'] as String?,
+);
 
 Map<String, dynamic> _$CardToJson(_Card instance) => <String, dynamic>{
-      'id': instance.id,
-      'cardNumber': instance.cardNumber,
-      'cardType': instance.cardType,
-      'cardBrand': instance.cardBrand,
-      'holderName': instance.holderName,
-      'expiryMonth': instance.expiryMonth,
-      'expiryYear': instance.expiryYear,
-      'status': instance.status,
-      'internationalEnabled': instance.internationalEnabled,
-      'atmEnabled': instance.atmEnabled,
-      'posEnabled': instance.posEnabled,
-      'ecommerceEnabled': instance.ecommerceEnabled,
-      'monthlyLimit': instance.monthlyLimit,
-      'usedLimit': instance.usedLimit,
-      'issuedDate': instance.issuedDate.toIso8601String(),
-      'cvv': instance.cvv,
-    };
+  'id': instance.id,
+  'cardNumber': instance.cardNumber,
+  'cardType': instance.cardType,
+  'cardBrand': instance.cardBrand,
+  'holderName': instance.holderName,
+  'expiryMonth': instance.expiryMonth,
+  'expiryYear': instance.expiryYear,
+  'status': instance.status,
+  'internationalEnabled': instance.internationalEnabled,
+  'atmEnabled': instance.atmEnabled,
+  'posEnabled': instance.posEnabled,
+  'ecommerceEnabled': instance.ecommerceEnabled,
+  'monthlyLimit': instance.monthlyLimit,
+  'usedLimit': instance.usedLimit,
+  'issuedDate': instance.issuedDate.toIso8601String(),
+  'cvv': instance.cvv,
+};
 
 _Deposit _$DepositFromJson(Map<String, dynamic> json) => _Deposit(
-      id: json['id'] as String,
-      depositType: json['depositType'] as String,
-      principalAmount: (json['principalAmount'] as num).toDouble(),
-      currentAmount: (json['currentAmount'] as num).toDouble(),
-      interestRate: (json['interestRate'] as num).toDouble(),
-      tenureMonths: (json['tenureMonths'] as num).toInt(),
-      startDate: DateTime.parse(json['startDate'] as String),
-      maturityDate: DateTime.parse(json['maturityDate'] as String),
-      status: json['status'] as String,
-      autoDematOnMaturity: json['autoDematOnMaturity'] as bool,
-      sourceAccountId: json['sourceAccountId'] as String,
-      standingInstructionId: json['standingInstructionId'] as String?,
-    );
+  id: json['id'] as String,
+  depositType: json['depositType'] as String,
+  principalAmount: (json['principalAmount'] as num).toDouble(),
+  currentAmount: (json['currentAmount'] as num).toDouble(),
+  interestRate: (json['interestRate'] as num).toDouble(),
+  tenureMonths: (json['tenureMonths'] as num).toInt(),
+  startDate: DateTime.parse(json['startDate'] as String),
+  maturityDate: DateTime.parse(json['maturityDate'] as String),
+  status: json['status'] as String,
+  autoDematOnMaturity: json['autoDematOnMaturity'] as bool,
+  sourceAccountId: json['sourceAccountId'] as String,
+  standingInstructionId: json['standingInstructionId'] as String?,
+);
 
 Map<String, dynamic> _$DepositToJson(_Deposit instance) => <String, dynamic>{
-      'id': instance.id,
-      'depositType': instance.depositType,
-      'principalAmount': instance.principalAmount,
-      'currentAmount': instance.currentAmount,
-      'interestRate': instance.interestRate,
-      'tenureMonths': instance.tenureMonths,
-      'startDate': instance.startDate.toIso8601String(),
-      'maturityDate': instance.maturityDate.toIso8601String(),
-      'status': instance.status,
-      'autoDematOnMaturity': instance.autoDematOnMaturity,
-      'sourceAccountId': instance.sourceAccountId,
-      'standingInstructionId': instance.standingInstructionId,
-    };
+  'id': instance.id,
+  'depositType': instance.depositType,
+  'principalAmount': instance.principalAmount,
+  'currentAmount': instance.currentAmount,
+  'interestRate': instance.interestRate,
+  'tenureMonths': instance.tenureMonths,
+  'startDate': instance.startDate.toIso8601String(),
+  'maturityDate': instance.maturityDate.toIso8601String(),
+  'status': instance.status,
+  'autoDematOnMaturity': instance.autoDematOnMaturity,
+  'sourceAccountId': instance.sourceAccountId,
+  'standingInstructionId': instance.standingInstructionId,
+};
 
 _Portfolio _$PortfolioFromJson(Map<String, dynamic> json) => _Portfolio(
-      id: json['id'] as String,
-      userId: json['userId'] as String,
-      totalInvested: (json['totalInvested'] as num).toDouble(),
-      currentValue: (json['currentValue'] as num).toDouble(),
-      gainLoss: (json['gainLoss'] as num).toDouble(),
-      gainLossPercentage: (json['gainLossPercentage'] as num).toDouble(),
-      holdings: (json['holdings'] as List<dynamic>)
-          .map((e) => Holding.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      sipPlans: (json['sipPlans'] as List<dynamic>)
-          .map((e) => SipPlan.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      riskProfile: json['riskProfile'] as String,
-      lastRebalanceDate: DateTime.parse(json['lastRebalanceDate'] as String),
-    );
+  id: json['id'] as String,
+  userId: json['userId'] as String,
+  totalInvested: (json['totalInvested'] as num).toDouble(),
+  currentValue: (json['currentValue'] as num).toDouble(),
+  gainLoss: (json['gainLoss'] as num).toDouble(),
+  gainLossPercentage: (json['gainLossPercentage'] as num).toDouble(),
+  holdings: (json['holdings'] as List<dynamic>)
+      .map((e) => Holding.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  sipPlans: (json['sipPlans'] as List<dynamic>)
+      .map((e) => SipPlan.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  riskProfile: json['riskProfile'] as String,
+  lastRebalanceDate: DateTime.parse(json['lastRebalanceDate'] as String),
+);
 
 Map<String, dynamic> _$PortfolioToJson(_Portfolio instance) =>
     <String, dynamic>{
@@ -385,113 +383,113 @@ Map<String, dynamic> _$PortfolioToJson(_Portfolio instance) =>
     };
 
 _Holding _$HoldingFromJson(Map<String, dynamic> json) => _Holding(
-      id: json['id'] as String,
-      type: json['type'] as String,
-      symbol: json['symbol'] as String,
-      name: json['name'] as String,
-      quantity: (json['quantity'] as num).toDouble(),
-      currentPrice: (json['currentPrice'] as num).toDouble(),
-      investmentValue: (json['investmentValue'] as num).toDouble(),
-      currentValue: (json['currentValue'] as num).toDouble(),
-      gainLoss: (json['gainLoss'] as num).toDouble(),
-      gainLossPercentage: (json['gainLossPercentage'] as num).toDouble(),
-      sector: json['sector'] as String,
-      purchaseDate: DateTime.parse(json['purchaseDate'] as String),
-    );
+  id: json['id'] as String,
+  type: json['type'] as String,
+  symbol: json['symbol'] as String,
+  name: json['name'] as String,
+  quantity: (json['quantity'] as num).toDouble(),
+  currentPrice: (json['currentPrice'] as num).toDouble(),
+  investmentValue: (json['investmentValue'] as num).toDouble(),
+  currentValue: (json['currentValue'] as num).toDouble(),
+  gainLoss: (json['gainLoss'] as num).toDouble(),
+  gainLossPercentage: (json['gainLossPercentage'] as num).toDouble(),
+  sector: json['sector'] as String,
+  purchaseDate: DateTime.parse(json['purchaseDate'] as String),
+);
 
 Map<String, dynamic> _$HoldingToJson(_Holding instance) => <String, dynamic>{
-      'id': instance.id,
-      'type': instance.type,
-      'symbol': instance.symbol,
-      'name': instance.name,
-      'quantity': instance.quantity,
-      'currentPrice': instance.currentPrice,
-      'investmentValue': instance.investmentValue,
-      'currentValue': instance.currentValue,
-      'gainLoss': instance.gainLoss,
-      'gainLossPercentage': instance.gainLossPercentage,
-      'sector': instance.sector,
-      'purchaseDate': instance.purchaseDate.toIso8601String(),
-    };
+  'id': instance.id,
+  'type': instance.type,
+  'symbol': instance.symbol,
+  'name': instance.name,
+  'quantity': instance.quantity,
+  'currentPrice': instance.currentPrice,
+  'investmentValue': instance.investmentValue,
+  'currentValue': instance.currentValue,
+  'gainLoss': instance.gainLoss,
+  'gainLossPercentage': instance.gainLossPercentage,
+  'sector': instance.sector,
+  'purchaseDate': instance.purchaseDate.toIso8601String(),
+};
 
 _SipPlan _$SipPlanFromJson(Map<String, dynamic> json) => _SipPlan(
-      id: json['id'] as String,
-      fundName: json['fundName'] as String,
-      monthlyAmount: (json['monthlyAmount'] as num).toDouble(),
-      startDate: DateTime.parse(json['startDate'] as String),
-      endDate: json['endDate'] == null
-          ? null
-          : DateTime.parse(json['endDate'] as String),
-      monthsCompleted: (json['monthsCompleted'] as num).toInt(),
-      totalMonths: (json['totalMonths'] as num).toInt(),
-      status: json['status'] as String,
-      totalInvested: (json['totalInvested'] as num).toDouble(),
-      currentValue: (json['currentValue'] as num).toDouble(),
-    );
+  id: json['id'] as String,
+  fundName: json['fundName'] as String,
+  monthlyAmount: (json['monthlyAmount'] as num).toDouble(),
+  startDate: DateTime.parse(json['startDate'] as String),
+  endDate: json['endDate'] == null
+      ? null
+      : DateTime.parse(json['endDate'] as String),
+  monthsCompleted: (json['monthsCompleted'] as num).toInt(),
+  totalMonths: (json['totalMonths'] as num).toInt(),
+  status: json['status'] as String,
+  totalInvested: (json['totalInvested'] as num).toDouble(),
+  currentValue: (json['currentValue'] as num).toDouble(),
+);
 
 Map<String, dynamic> _$SipPlanToJson(_SipPlan instance) => <String, dynamic>{
-      'id': instance.id,
-      'fundName': instance.fundName,
-      'monthlyAmount': instance.monthlyAmount,
-      'startDate': instance.startDate.toIso8601String(),
-      'endDate': instance.endDate?.toIso8601String(),
-      'monthsCompleted': instance.monthsCompleted,
-      'totalMonths': instance.totalMonths,
-      'status': instance.status,
-      'totalInvested': instance.totalInvested,
-      'currentValue': instance.currentValue,
-    };
+  'id': instance.id,
+  'fundName': instance.fundName,
+  'monthlyAmount': instance.monthlyAmount,
+  'startDate': instance.startDate.toIso8601String(),
+  'endDate': instance.endDate?.toIso8601String(),
+  'monthsCompleted': instance.monthsCompleted,
+  'totalMonths': instance.totalMonths,
+  'status': instance.status,
+  'totalInvested': instance.totalInvested,
+  'currentValue': instance.currentValue,
+};
 
 _Goal _$GoalFromJson(Map<String, dynamic> json) => _Goal(
-      id: json['id'] as String,
-      title: json['title'] as String,
-      category: json['category'] as String,
-      targetAmount: (json['targetAmount'] as num).toDouble(),
-      savedAmount: (json['savedAmount'] as num).toDouble(),
-      targetDate: DateTime.parse(json['targetDate'] as String),
-      createdDate: DateTime.parse(json['createdDate'] as String),
-      status: json['status'] as String,
-      suggestedMonthlySavings:
-          (json['suggestedMonthlySavings'] as num?)?.toDouble(),
-      successProbability: (json['successProbability'] as num?)?.toDouble(),
-    );
+  id: json['id'] as String,
+  title: json['title'] as String,
+  category: json['category'] as String,
+  targetAmount: (json['targetAmount'] as num).toDouble(),
+  savedAmount: (json['savedAmount'] as num).toDouble(),
+  targetDate: DateTime.parse(json['targetDate'] as String),
+  createdDate: DateTime.parse(json['createdDate'] as String),
+  status: json['status'] as String,
+  suggestedMonthlySavings: (json['suggestedMonthlySavings'] as num?)
+      ?.toDouble(),
+  successProbability: (json['successProbability'] as num?)?.toDouble(),
+);
 
 Map<String, dynamic> _$GoalToJson(_Goal instance) => <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'category': instance.category,
-      'targetAmount': instance.targetAmount,
-      'savedAmount': instance.savedAmount,
-      'targetDate': instance.targetDate.toIso8601String(),
-      'createdDate': instance.createdDate.toIso8601String(),
-      'status': instance.status,
-      'suggestedMonthlySavings': instance.suggestedMonthlySavings,
-      'successProbability': instance.successProbability,
-    };
+  'id': instance.id,
+  'title': instance.title,
+  'category': instance.category,
+  'targetAmount': instance.targetAmount,
+  'savedAmount': instance.savedAmount,
+  'targetDate': instance.targetDate.toIso8601String(),
+  'createdDate': instance.createdDate.toIso8601String(),
+  'status': instance.status,
+  'suggestedMonthlySavings': instance.suggestedMonthlySavings,
+  'successProbability': instance.successProbability,
+};
 
 _Asset _$AssetFromJson(Map<String, dynamic> json) => _Asset(
-      id: json['id'] as String,
-      type: json['type'] as String,
-      name: json['name'] as String,
-      description: json['description'] as String,
-      currentValue: (json['currentValue'] as num).toDouble(),
-      valuationDate: DateTime.parse(json['valuationDate'] as String),
-      valuationHistory: (json['valuationHistory'] as List<dynamic>)
-          .map((e) => AssetValuation.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      documentUrl: json['documentUrl'] as String?,
-    );
+  id: json['id'] as String,
+  type: json['type'] as String,
+  name: json['name'] as String,
+  description: json['description'] as String,
+  currentValue: (json['currentValue'] as num).toDouble(),
+  valuationDate: DateTime.parse(json['valuationDate'] as String),
+  valuationHistory: (json['valuationHistory'] as List<dynamic>)
+      .map((e) => AssetValuation.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  documentUrl: json['documentUrl'] as String?,
+);
 
 Map<String, dynamic> _$AssetToJson(_Asset instance) => <String, dynamic>{
-      'id': instance.id,
-      'type': instance.type,
-      'name': instance.name,
-      'description': instance.description,
-      'currentValue': instance.currentValue,
-      'valuationDate': instance.valuationDate.toIso8601String(),
-      'valuationHistory': instance.valuationHistory,
-      'documentUrl': instance.documentUrl,
-    };
+  'id': instance.id,
+  'type': instance.type,
+  'name': instance.name,
+  'description': instance.description,
+  'currentValue': instance.currentValue,
+  'valuationDate': instance.valuationDate.toIso8601String(),
+  'valuationHistory': instance.valuationHistory,
+  'documentUrl': instance.documentUrl,
+};
 
 _AssetValuation _$AssetValuationFromJson(Map<String, dynamic> json) =>
     _AssetValuation(
@@ -506,18 +504,18 @@ Map<String, dynamic> _$AssetValuationToJson(_AssetValuation instance) =>
     };
 
 _Liability _$LiabilityFromJson(Map<String, dynamic> json) => _Liability(
-      id: json['id'] as String,
-      type: json['type'] as String,
-      lenderName: json['lenderName'] as String,
-      principalAmount: (json['principalAmount'] as num).toDouble(),
-      outstandingAmount: (json['outstandingAmount'] as num).toDouble(),
-      monthlyEmi: (json['monthlyEmi'] as num).toDouble(),
-      interestRate: (json['interestRate'] as num).toDouble(),
-      startDate: DateTime.parse(json['startDate'] as String),
-      maturityDate: DateTime.parse(json['maturityDate'] as String),
-      remainingMonths: (json['remainingMonths'] as num).toInt(),
-      status: json['status'] as String,
-    );
+  id: json['id'] as String,
+  type: json['type'] as String,
+  lenderName: json['lenderName'] as String,
+  principalAmount: (json['principalAmount'] as num).toDouble(),
+  outstandingAmount: (json['outstandingAmount'] as num).toDouble(),
+  monthlyEmi: (json['monthlyEmi'] as num).toDouble(),
+  interestRate: (json['interestRate'] as num).toDouble(),
+  startDate: DateTime.parse(json['startDate'] as String),
+  maturityDate: DateTime.parse(json['maturityDate'] as String),
+  remainingMonths: (json['remainingMonths'] as num).toInt(),
+  status: json['status'] as String,
+);
 
 Map<String, dynamic> _$LiabilityToJson(_Liability instance) =>
     <String, dynamic>{
@@ -544,8 +542,8 @@ _MarketSnapshot _$MarketSnapshotFromJson(Map<String, dynamic> json) =>
       niftyChangePercent: (json['niftyChangePercent'] as num).toDouble(),
       bankNiftyValue: json['bankNiftyValue'] as String,
       bankNiftyChange: (json['bankNiftyChange'] as num).toDouble(),
-      bankNiftyChangePercent:
-          (json['bankNiftyChangePercent'] as num).toDouble(),
+      bankNiftyChangePercent: (json['bankNiftyChangePercent'] as num)
+          .toDouble(),
       timestamp: DateTime.parse(json['timestamp'] as String),
       sectorIndices: (json['sectorIndices'] as List<dynamic>)
           .map((e) => IndexData.fromJson(e as Map<String, dynamic>))
@@ -568,11 +566,11 @@ Map<String, dynamic> _$MarketSnapshotToJson(_MarketSnapshot instance) =>
     };
 
 _IndexData _$IndexDataFromJson(Map<String, dynamic> json) => _IndexData(
-      name: json['name'] as String,
-      value: (json['value'] as num).toDouble(),
-      change: (json['change'] as num).toDouble(),
-      changePercent: (json['changePercent'] as num).toDouble(),
-    );
+  name: json['name'] as String,
+  value: (json['value'] as num).toDouble(),
+  change: (json['change'] as num).toDouble(),
+  changePercent: (json['changePercent'] as num).toDouble(),
+);
 
 Map<String, dynamic> _$IndexDataToJson(_IndexData instance) =>
     <String, dynamic>{
@@ -598,8 +596,9 @@ _StockAnalysis _$StockAnalysisFromJson(Map<String, dynamic> json) =>
       priceHistory: (json['priceHistory'] as List<dynamic>)
           .map((e) => StockPricePoint.fromJson(e as Map<String, dynamic>))
           .toList(),
-      topNews:
-          (json['topNews'] as List<dynamic>).map((e) => e as String).toList(),
+      topNews: (json['topNews'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
       recommendation: json['recommendation'] as String,
       explainableReason: json['explainableReason'] as String,
       isFitForProfile: json['isFitForProfile'] as bool,
@@ -646,15 +645,15 @@ Map<String, dynamic> _$StockPricePointToJson(_StockPricePoint instance) =>
     };
 
 _MarketTrend _$MarketTrendFromJson(Map<String, dynamic> json) => _MarketTrend(
-      title: json['title'] as String,
-      description: json['description'] as String,
-      category: json['category'] as String,
-      sentiment: json['sentiment'] as String,
-      recommendation: json['recommendation'] as String,
-      impactScore: (json['impactScore'] as num).toDouble(),
-      date: DateTime.parse(json['date'] as String),
-      source: json['source'] as String?,
-    );
+  title: json['title'] as String,
+  description: json['description'] as String,
+  category: json['category'] as String,
+  sentiment: json['sentiment'] as String,
+  recommendation: json['recommendation'] as String,
+  impactScore: (json['impactScore'] as num).toDouble(),
+  date: DateTime.parse(json['date'] as String),
+  source: json['source'] as String?,
+);
 
 Map<String, dynamic> _$MarketTrendToJson(_MarketTrend instance) =>
     <String, dynamic>{
@@ -669,28 +668,28 @@ Map<String, dynamic> _$MarketTrendToJson(_MarketTrend instance) =>
     };
 
 _Insight _$InsightFromJson(Map<String, dynamic> json) => _Insight(
-      id: json['id'] as String,
-      title: json['title'] as String,
-      description: json['description'] as String,
-      category: json['category'] as String,
-      confidence: (json['confidence'] as num).toDouble(),
-      actionable: json['actionable'] as String,
-      explanation: json['explanation'] as String?,
-      metadata: json['metadata'] as Map<String, dynamic>,
-      generatedAt: DateTime.parse(json['generatedAt'] as String),
-    );
+  id: json['id'] as String,
+  title: json['title'] as String,
+  description: json['description'] as String,
+  category: json['category'] as String,
+  confidence: (json['confidence'] as num).toDouble(),
+  actionable: json['actionable'] as String,
+  explanation: json['explanation'] as String?,
+  metadata: json['metadata'] as Map<String, dynamic>,
+  generatedAt: DateTime.parse(json['generatedAt'] as String),
+);
 
 Map<String, dynamic> _$InsightToJson(_Insight instance) => <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'description': instance.description,
-      'category': instance.category,
-      'confidence': instance.confidence,
-      'actionable': instance.actionable,
-      'explanation': instance.explanation,
-      'metadata': instance.metadata,
-      'generatedAt': instance.generatedAt.toIso8601String(),
-    };
+  'id': instance.id,
+  'title': instance.title,
+  'description': instance.description,
+  'category': instance.category,
+  'confidence': instance.confidence,
+  'actionable': instance.actionable,
+  'explanation': instance.explanation,
+  'metadata': instance.metadata,
+  'generatedAt': instance.generatedAt.toIso8601String(),
+};
 
 _Recommendation _$RecommendationFromJson(Map<String, dynamic> json) =>
     _Recommendation(
@@ -731,10 +730,8 @@ _SpendingAnalysis _$SpendingAnalysisFromJson(Map<String, dynamic> json) =>
       currentMonthTotal: (json['currentMonthTotal'] as num).toDouble(),
       previousMonthTotal: (json['previousMonthTotal'] as num).toDouble(),
       changePercent: (json['changePercent'] as num).toDouble(),
-      categoryBreakdown:
-          (json['categoryBreakdown'] as Map<String, dynamic>).map(
-        (k, e) => MapEntry(k, (e as num).toDouble()),
-      ),
+      categoryBreakdown: (json['categoryBreakdown'] as Map<String, dynamic>)
+          .map((k, e) => MapEntry(k, (e as num).toDouble())),
       topCategories: (json['topCategories'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
@@ -758,28 +755,28 @@ Map<String, dynamic> _$SpendingAnalysisToJson(_SpendingAnalysis instance) =>
     };
 
 _RecurringTransaction _$RecurringTransactionFromJson(
-        Map<String, dynamic> json) =>
-    _RecurringTransaction(
-      name: json['name'] as String,
-      monthlyAmount: (json['monthlyAmount'] as num).toDouble(),
-      category: json['category'] as String,
-      monthsDetected: (json['monthsDetected'] as num).toInt(),
-    );
+  Map<String, dynamic> json,
+) => _RecurringTransaction(
+  name: json['name'] as String,
+  monthlyAmount: (json['monthlyAmount'] as num).toDouble(),
+  category: json['category'] as String,
+  monthsDetected: (json['monthsDetected'] as num).toInt(),
+);
 
 Map<String, dynamic> _$RecurringTransactionToJson(
-        _RecurringTransaction instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'monthlyAmount': instance.monthlyAmount,
-      'category': instance.category,
-      'monthsDetected': instance.monthsDetected,
-    };
+  _RecurringTransaction instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'monthlyAmount': instance.monthlyAmount,
+  'category': instance.category,
+  'monthsDetected': instance.monthsDetected,
+};
 
 _AnomalyFlag _$AnomalyFlagFromJson(Map<String, dynamic> json) => _AnomalyFlag(
-      description: json['description'] as String,
-      type: json['type'] as String,
-      severity: (json['severity'] as num).toDouble(),
-    );
+  description: json['description'] as String,
+  type: json['type'] as String,
+  severity: (json['severity'] as num).toDouble(),
+);
 
 Map<String, dynamic> _$AnomalyFlagToJson(_AnomalyFlag instance) =>
     <String, dynamic>{
@@ -863,15 +860,15 @@ Map<String, dynamic> _$SecurityEventToJson(_SecurityEvent instance) =>
     };
 
 _OtpAttempt _$OtpAttemptFromJson(Map<String, dynamic> json) => _OtpAttempt(
-      id: json['id'] as String,
-      purpose: json['purpose'] as String,
-      attemptsRemaining: (json['attemptsRemaining'] as num).toInt(),
-      lastAttemptTime: DateTime.parse(json['lastAttemptTime'] as String),
-      isBlocked: json['isBlocked'] as bool,
-      unblockTime: json['unblockTime'] == null
-          ? null
-          : DateTime.parse(json['unblockTime'] as String),
-    );
+  id: json['id'] as String,
+  purpose: json['purpose'] as String,
+  attemptsRemaining: (json['attemptsRemaining'] as num).toInt(),
+  lastAttemptTime: DateTime.parse(json['lastAttemptTime'] as String),
+  isBlocked: json['isBlocked'] as bool,
+  unblockTime: json['unblockTime'] == null
+      ? null
+      : DateTime.parse(json['unblockTime'] as String),
+);
 
 Map<String, dynamic> _$OtpAttemptToJson(_OtpAttempt instance) =>
     <String, dynamic>{
@@ -884,15 +881,15 @@ Map<String, dynamic> _$OtpAttemptToJson(_OtpAttempt instance) =>
     };
 
 _FraudAlert _$FraudAlertFromJson(Map<String, dynamic> json) => _FraudAlert(
-      id: json['id'] as String,
-      type: json['type'] as String,
-      title: json['title'] as String,
-      description: json['description'] as String,
-      severity: json['severity'] as String,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      isAcknowledged: json['isAcknowledged'] as bool,
-      actionTaken: json['actionTaken'] as String?,
-    );
+  id: json['id'] as String,
+  type: json['type'] as String,
+  title: json['title'] as String,
+  description: json['description'] as String,
+  severity: json['severity'] as String,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  isAcknowledged: json['isAcknowledged'] as bool,
+  actionTaken: json['actionTaken'] as String?,
+);
 
 Map<String, dynamic> _$FraudAlertToJson(_FraudAlert instance) =>
     <String, dynamic>{
@@ -931,16 +928,17 @@ Map<String, dynamic> _$NotificationToJson(_Notification instance) =>
     };
 
 _TaxSummary _$TaxSummaryFromJson(Map<String, dynamic> json) => _TaxSummary(
-      totalIncome: (json['totalIncome'] as num).toDouble(),
-      taxableIncome: (json['taxableIncome'] as num).toDouble(),
-      estimatedTax: (json['estimatedTax'] as num).toDouble(),
-      opportunities: (json['opportunities'] as List<dynamic>)
-          .map((e) => TaxSavingOpportunity.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      documents:
-          (json['documents'] as List<dynamic>).map((e) => e as String).toList(),
-      calculatedAt: DateTime.parse(json['calculatedAt'] as String),
-    );
+  totalIncome: (json['totalIncome'] as num).toDouble(),
+  taxableIncome: (json['taxableIncome'] as num).toDouble(),
+  estimatedTax: (json['estimatedTax'] as num).toDouble(),
+  opportunities: (json['opportunities'] as List<dynamic>)
+      .map((e) => TaxSavingOpportunity.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  documents: (json['documents'] as List<dynamic>)
+      .map((e) => e as String)
+      .toList(),
+  calculatedAt: DateTime.parse(json['calculatedAt'] as String),
+);
 
 Map<String, dynamic> _$TaxSummaryToJson(_TaxSummary instance) =>
     <String, dynamic>{
@@ -953,32 +951,32 @@ Map<String, dynamic> _$TaxSummaryToJson(_TaxSummary instance) =>
     };
 
 _TaxSavingOpportunity _$TaxSavingOpportunityFromJson(
-        Map<String, dynamic> json) =>
-    _TaxSavingOpportunity(
-      name: json['name'] as String,
-      potentialSavings: (json['potentialSavings'] as num).toDouble(),
-      description: json['description'] as String,
-      section: json['section'] as String,
-    );
+  Map<String, dynamic> json,
+) => _TaxSavingOpportunity(
+  name: json['name'] as String,
+  potentialSavings: (json['potentialSavings'] as num).toDouble(),
+  description: json['description'] as String,
+  section: json['section'] as String,
+);
 
 Map<String, dynamic> _$TaxSavingOpportunityToJson(
-        _TaxSavingOpportunity instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'potentialSavings': instance.potentialSavings,
-      'description': instance.description,
-      'section': instance.section,
-    };
+  _TaxSavingOpportunity instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'potentialSavings': instance.potentialSavings,
+  'description': instance.description,
+  'section': instance.section,
+};
 
 _ChatMessage _$ChatMessageFromJson(Map<String, dynamic> json) => _ChatMessage(
-      id: json['id'] as String,
-      sessionId: json['sessionId'] as String,
-      text: json['text'] as String,
-      role: json['role'] as String,
-      timestamp: DateTime.parse(json['timestamp'] as String),
-      sourceReferences: json['sourceReferences'] as String?,
-      isSensitiveDataMasked: json['isSensitiveDataMasked'] as bool,
-    );
+  id: json['id'] as String,
+  sessionId: json['sessionId'] as String,
+  text: json['text'] as String,
+  role: json['role'] as String,
+  timestamp: DateTime.parse(json['timestamp'] as String),
+  sourceReferences: json['sourceReferences'] as String?,
+  isSensitiveDataMasked: json['isSensitiveDataMasked'] as bool,
+);
 
 Map<String, dynamic> _$ChatMessageToJson(_ChatMessage instance) =>
     <String, dynamic>{
@@ -1048,36 +1046,36 @@ Map<String, dynamic> _$CorporateProfileToJson(_CorporateProfile instance) =>
     };
 
 _CorporateCashFlowSummary _$CorporateCashFlowSummaryFromJson(
-        Map<String, dynamic> json) =>
-    _CorporateCashFlowSummary(
-      monthlyInflow: (json['monthlyInflow'] as num).toDouble(),
-      monthlyOutflow: (json['monthlyOutflow'] as num).toDouble(),
-      netCashFlow: (json['netCashFlow'] as num).toDouble(),
-      projectedCashflow: (json['projectedCashflow'] as num).toDouble(),
-      calculatedAt: DateTime.parse(json['calculatedAt'] as String),
-    );
+  Map<String, dynamic> json,
+) => _CorporateCashFlowSummary(
+  monthlyInflow: (json['monthlyInflow'] as num).toDouble(),
+  monthlyOutflow: (json['monthlyOutflow'] as num).toDouble(),
+  netCashFlow: (json['netCashFlow'] as num).toDouble(),
+  projectedCashflow: (json['projectedCashflow'] as num).toDouble(),
+  calculatedAt: DateTime.parse(json['calculatedAt'] as String),
+);
 
 Map<String, dynamic> _$CorporateCashFlowSummaryToJson(
-        _CorporateCashFlowSummary instance) =>
-    <String, dynamic>{
-      'monthlyInflow': instance.monthlyInflow,
-      'monthlyOutflow': instance.monthlyOutflow,
-      'netCashFlow': instance.netCashFlow,
-      'projectedCashflow': instance.projectedCashflow,
-      'calculatedAt': instance.calculatedAt.toIso8601String(),
-    };
+  _CorporateCashFlowSummary instance,
+) => <String, dynamic>{
+  'monthlyInflow': instance.monthlyInflow,
+  'monthlyOutflow': instance.monthlyOutflow,
+  'netCashFlow': instance.netCashFlow,
+  'projectedCashflow': instance.projectedCashflow,
+  'calculatedAt': instance.calculatedAt.toIso8601String(),
+};
 
 _TeamMember _$TeamMemberFromJson(Map<String, dynamic> json) => _TeamMember(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      email: json['email'] as String,
-      role: json['role'] as String,
-      permissions: (json['permissions'] as List<dynamic>)
-          .map((e) => e as String)
-          .toList(),
-      addedDate: DateTime.parse(json['addedDate'] as String),
-      isActive: json['isActive'] as bool,
-    );
+  id: json['id'] as String,
+  name: json['name'] as String,
+  email: json['email'] as String,
+  role: json['role'] as String,
+  permissions: (json['permissions'] as List<dynamic>)
+      .map((e) => e as String)
+      .toList(),
+  addedDate: DateTime.parse(json['addedDate'] as String),
+  isActive: json['isActive'] as bool,
+);
 
 Map<String, dynamic> _$TeamMemberToJson(_TeamMember instance) =>
     <String, dynamic>{

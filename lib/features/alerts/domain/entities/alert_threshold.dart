@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'alert_threshold.freezed.dart';
 
 @freezed
-class AlertThreshold with _$AlertThreshold {
+abstract class AlertThreshold with _$AlertThreshold {
   const factory AlertThreshold({
     required String id,
     required String userId,

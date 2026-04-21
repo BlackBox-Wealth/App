@@ -1,5 +1,6 @@
 import 'package:secure_wealth_guardian/core/storage/user_preferences_service.dart';
 import 'package:secure_wealth_guardian/features/onboarding/data/datasources/onboarding_local_datasource.dart';
+import 'package:secure_wealth_guardian/features/onboarding/data/models/onboarding_step_model.dart';
 import 'package:secure_wealth_guardian/features/onboarding/domain/entities/onboarding_step.dart';
 import 'package:secure_wealth_guardian/features/onboarding/domain/repositories/onboarding_repository.dart';
 
@@ -43,7 +44,8 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
 
   @override
   Future<List<OnboardingStep>> getFeatureTutorialSteps(
-      String featureName) async {
+    String featureName,
+  ) async {
     final models = await localDataSource.getFeatureTutorialSteps(featureName);
     return models.map((m) => m.toDomainEntity()).toList();
   }

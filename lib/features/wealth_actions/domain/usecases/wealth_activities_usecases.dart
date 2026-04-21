@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:secure_wealth_guardian/core/errors/failure.dart';
+import 'package:secure_wealth_guardian/core/errors/failures.dart';
 import 'package:secure_wealth_guardian/features/wealth_actions/domain/entities/wealth_activity.dart';
 import 'package:secure_wealth_guardian/features/wealth_actions/domain/repositories/wealth_activities_repository.dart';
 
@@ -95,9 +95,7 @@ class GetActivityProgress {
 
   GetActivityProgress(this.repository);
 
-  Future<Either<Failure, ActivityProgress>> call({
-    required String activityId,
-  }) {
+  Future<Either<Failure, ActivityProgress>> call({required String activityId}) {
     return repository.getActivityProgress(activityId);
   }
 }
@@ -108,9 +106,7 @@ class GetRecommendedActivities {
 
   GetRecommendedActivities(this.repository);
 
-  Future<Either<Failure, List<WealthActivity>>> call({
-    required String userId,
-  }) {
+  Future<Either<Failure, List<WealthActivity>>> call({required String userId}) {
     return repository.getRecommendedActivities(userId);
   }
 }

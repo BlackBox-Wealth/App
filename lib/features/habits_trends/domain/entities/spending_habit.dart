@@ -4,7 +4,7 @@ part 'spending_habit.freezed.dart';
 
 /// Spending habit aggregated data
 @freezed
-class SpendingHabit with _$SpendingHabit {
+abstract class SpendingHabit with _$SpendingHabit {
   const factory SpendingHabit({
     required String id,
     required String userId,

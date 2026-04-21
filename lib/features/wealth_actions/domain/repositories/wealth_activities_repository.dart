@@ -1,12 +1,10 @@
 import 'package:dartz/dartz.dart';
-import 'package:secure_wealth_guardian/core/errors/failure.dart';
+import 'package:secure_wealth_guardian/core/errors/failures.dart';
 import 'package:secure_wealth_guardian/features/wealth_actions/domain/entities/wealth_activity.dart';
 
 abstract class WealthActivitiesRepository {
   /// Get all activities for a user
-  Future<Either<Failure, List<WealthActivity>>> getActivities(
-    String userId,
-  );
+  Future<Either<Failure, List<WealthActivity>>> getActivities(String userId);
 
   /// Get a specific activity
   Future<Either<Failure, WealthActivity>> getActivityById(String activityId);

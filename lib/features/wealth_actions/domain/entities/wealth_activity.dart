@@ -4,7 +4,7 @@ part 'wealth_activity.freezed.dart';
 
 /// Represents an interactive wealth building activity/workflow
 @freezed
-class WealthActivity with _$WealthActivity {
+abstract class WealthActivity with _$WealthActivity {
   const factory WealthActivity({
     required String id,
     required String userId,
@@ -54,7 +54,7 @@ class WealthActivity with _$WealthActivity {
 
 /// Represents a single step in an activity
 @freezed
-class ActivityStep with _$ActivityStep {
+abstract class ActivityStep with _$ActivityStep {
   const factory ActivityStep({
     required int index, // 0-based step number
     required String title,
@@ -74,7 +74,7 @@ class ActivityStep with _$ActivityStep {
 
 /// Represents progress through an activity
 @freezed
-class ActivityProgress with _$ActivityProgress {
+abstract class ActivityProgress with _$ActivityProgress {
   const factory ActivityProgress({
     required String activityId,
     required String userId,

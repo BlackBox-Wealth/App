@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:secure_wealth_guardian/features/alerts/presentation/screens/alert_settings_screen.dart';
+import '../../domain/entities/alert.dart';
 import '../providers/alert_providers.dart';
 
 const String userId = 'user_123'; // TODO: Get from auth provider
@@ -37,9 +38,9 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen>
 
   @override
   Widget build(BuildContext context) {
-    final pendingAlerts = ref.watch(pendingAlertsProvider(userId));
-    final allAlerts = ref.watch(alertsProvider(userId));
-    final pendingCount = ref.watch(pendingAlertCountProvider(userId));
+    final pendingAlerts = ref.watch(pendingAlertsProvider);
+    final allAlerts = ref.watch(alertsProvider);
+    final pendingCount = ref.watch(pendingAlertCountProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -123,7 +124,7 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen>
           allAlerts.when(
             data: (alerts) {
               final dismissed =
-                  alerts.where((a) => a.status == a.status).toList();
+                  alerts.where((a) => a.status == AlertStatus.dismissed).toList();
               return dismissed.isEmpty
                   ? _buildEmptyState(
                       'No dismissed alerts',
@@ -268,7 +269,7 @@ class _AlertCard extends ConsumerWidget {
                       TextButton(
                         onPressed: () async {
                           await ref
-                              .read(pendingAlertsProvider(userId).notifier)
+                              .read(pendingAlertsProvider.notifier)
                               .markAsViewed(alert.id);
                         },
                         child: const Text('View'),
@@ -276,7 +277,7 @@ class _AlertCard extends ConsumerWidget {
                     TextButton(
                       onPressed: () async {
                         await ref
-                            .read(pendingAlertsProvider(userId).notifier)
+                            .read(pendingAlertsProvider.notifier)
                             .dismissAlert(alert.id);
                       },
                       child: const Text('Dismiss'),
