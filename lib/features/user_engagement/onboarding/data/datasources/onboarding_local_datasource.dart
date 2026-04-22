@@ -1,5 +1,5 @@
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/data/models/onboarding_step_model.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/domain/entities/onboarding_step.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/data/models/onboarding_step_model.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/domain/entities/onboarding_step.dart';
 
 /// Local datasource for onboarding data
 abstract class OnboardingLocalDataSource {

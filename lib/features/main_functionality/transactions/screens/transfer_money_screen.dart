@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:secure_wealth_guardian/app/di/providers.dart';
-import 'package:secure_wealth_guardian/app/theme/app_theme.dart';
-import 'package:secure_wealth_guardian/core/widgets/common_widgets.dart';
+import 'package:WealthVault/app/di/providers.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
+import 'package:WealthVault/core/widgets/common_widgets.dart';
 
 /// Money Transfer Screen with Risk Assessment
 class TransferMoneyScreen extends ConsumerStatefulWidget {
@@ -187,7 +187,7 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
                       value: b.id,
                       child: Row(
                         children: [
-                          Text(b.accountHolder),
+                          Text(b.name),
                           const SizedBox(width: 8),
                           Text(
                             '****${b.accountNumber.substring(b.accountNumber.length - 4)}',

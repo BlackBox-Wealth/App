@@ -42,15 +42,12 @@ class DrawerSection {
 /// - Icon + label for each item
 /// - Active route highlighting with indicator bar
 /// - Logout button
-/// - Badge support for notifications
+
 class AppNavigationDrawer extends StatelessWidget {
   /// Current route path - used to highlight active item
   final String currentRoute;
 
-  const AppNavigationDrawer({
-    super.key,
-    required this.currentRoute,
-  });
+  const AppNavigationDrawer({super.key, required this.currentRoute});
 
   /// All drawer sections with their items
   /// Organized by banking, wealth management, markets, etc.
@@ -120,13 +117,6 @@ class AppNavigationDrawer extends StatelessWidget {
       sectionIcon: CupertinoIcons.headphones,
       items: [
         DrawerItem(
-          label: 'Notifications',
-          icon: CupertinoIcons.bell,
-          route: '/notifications',
-          showBadge: true,
-          badgeCount: 3,
-        ),
-        DrawerItem(
           label: 'Help & Support',
           icon: CupertinoIcons.question_circle,
           route: '/support',
@@ -146,99 +136,158 @@ class AppNavigationDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      child: Material(
-        color: Colors.grey[50],
-        child: SafeArea(
-          child: Column(
-            children: [
-              // ============== DRAWER HEADER ==============
-              _buildDrawerHeader(context),
+      backgroundColor: Colors.white,
+      child: Column(
+        children: [
+          // Header
+          _buildDrawerHeader(context),
 
-              // ============== DRAWER SECTIONS ==============
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: sections
-                        .map((section) => _buildDrawerSection(context, section))
-                        .toList(),
-                  ),
-                ),
+          // ============== DRAWER SECTIONS ==============
+          Expanded(
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              child: Column(
+                children: sections
+                    .map((section) => _buildDrawerSection(context, section))
+                    .toList(),
               ),
-
-              // ============== DRAWER FOOTER (Logout) ==============
-              _buildDrawerFooter(context),
-            ],
+            ),
           ),
-        ),
+
+          // ============== DRAWER FOOTER (Logout) ==============
+          SafeArea(top: false, child: _buildDrawerFooter(context)),
+        ],
       ),
     );
   }
 
-  /// Build the drawer header with user profile
+  /// Build the expanded drawer header with user profile
   Widget _buildDrawerHeader(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.blue[600]!,
-            Colors.blue[400]!,
+            const Color(0xFF1E293B),
+            const Color(0xFF0F172A),
+            Colors.blue[900]!,
           ],
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
-          // User avatar
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: 2),
-            ),
-            child: const Icon(
-              Icons.person,
-              color: Colors.blue,
-              size: 32,
+          // Decorative background pattern
+          Positioned(
+            right: -30,
+            top: -20,
+            child: Icon(
+              CupertinoIcons.circle_grid_hex_fill,
+              size: 150,
+              color: Colors.white.withOpacity(0.05),
             ),
           ),
-          const SizedBox(height: 12),
-          // User name
-          const Text(
-            'Ajay Kumar',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 4),
-          // Account type
-          Text(
-            'Premium Account',
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.9),
-              fontSize: 13,
-            ),
-          ),
-          const SizedBox(height: 8),
-          // Net worth
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: const Text(
-              '₹45.67L',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // User avatar with premium border
+                  Container(
+                    width: 72,
+                    height: 72,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF3B82F6), Color(0xFF10B981)],
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.2),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    padding: const EdgeInsets.all(3),
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                      ),
+                      child: ClipOval(
+                        child: Icon(
+                          CupertinoIcons.person_fill,
+                          color: Colors.blue[900],
+                          size: 40,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  // User info
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Ajay Kumar',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'ajay.kumar@securewealth.com',
+                        style: TextStyle(
+                          color: Colors.white.withOpacity(0.5),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      // Row(
+                      //   children: [
+                      //     Container(
+                      //       padding: const EdgeInsets.symmetric(
+                      //         horizontal: 8,
+                      //         vertical: 3,
+                      //       ),
+                      //       decoration: BoxDecoration(
+                      //         color: Colors.blue.withOpacity(0.2),
+                      //         borderRadius: BorderRadius.circular(6),
+                      //         border: Border.all(
+                      //           color: Colors.blue.withOpacity(0.3),
+                      //         ),
+                      //       ),
+                      //       child: const Text(
+                      //         'PREMIUM',
+                      //         style: TextStyle(
+                      //           color: Colors.blue,
+                      //           fontSize: 10,
+                      //           fontWeight: FontWeight.w900,
+                      //           letterSpacing: 1,
+                      //         ),
+                      //       ),
+                      //     ),
+
+                      //   ],
+                      // ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),
@@ -325,8 +374,9 @@ class AppNavigationDrawer extends StatelessWidget {
                         item.label,
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight:
-                              isActive ? FontWeight.w600 : FontWeight.w500,
+                          fontWeight: isActive
+                              ? FontWeight.w600
+                              : FontWeight.w500,
                           color: isActive ? Colors.blue[600] : Colors.grey[700],
                         ),
                       ),
@@ -366,9 +416,7 @@ class AppNavigationDrawer extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(color: Colors.grey[200]!),
-        ),
+        border: Border(top: BorderSide(color: Colors.grey[200]!)),
       ),
       child: SizedBox(
         width: double.infinity,

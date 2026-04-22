@@ -1,7 +1,10 @@
+import 'package:WealthVault/app/di/providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:secure_wealth_guardian/app/di/providers.dart';
+
+import 'package:flutter_localizations/flutter_localizations.dart';
+
 import 'app/router/app_router.dart';
 import 'app/theme/app_theme.dart';
 
@@ -16,26 +19,33 @@ void main() async {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(sharedPreferences),
       ],
-      child: const WealthVaultGuardianApp(),
+      child: const WealthVaultApp(),
     ),
   );
 }
 
-class WealthVaultGuardianApp extends ConsumerWidget {
-  const WealthVaultGuardianApp();
+class WealthVaultApp extends ConsumerWidget {
+  const WealthVaultApp();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(goRouterProvider);
+    final themeMode = ref.watch(themeProvider);
+    final locale = ref.watch(languageProvider);
 
     return MaterialApp.router(
-      title: 'WealthVault Guardian',
+      title: 'WealthVault ',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.light,
+      themeMode: themeMode,
+      locale: locale,
       routerConfig: router,
-      localizationsDelegates: const [],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       supportedLocales: const [Locale('en'), Locale('hi')],
     );
   }

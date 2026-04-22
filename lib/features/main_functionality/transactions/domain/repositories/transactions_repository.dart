@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:secure_wealth_guardian/core/errors/failures.dart';
+import 'package:WealthVault/core/errors/failures.dart';
 import '../entities/transaction.dart';
 
 /// Abstract repository for transactions operations

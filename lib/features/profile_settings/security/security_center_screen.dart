@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:secure_wealth_guardian/app/di/providers.dart';
-import 'package:secure_wealth_guardian/app/theme/app_theme.dart';
-import 'package:secure_wealth_guardian/core/widgets/common_widgets.dart';
+import 'package:WealthVault/app/di/providers.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
+import 'package:WealthVault/core/widgets/common_widgets.dart';
 
 /// Security Center Screen - Main hub for security and fraud prevention
 class SecurityCenterScreen extends ConsumerWidget {

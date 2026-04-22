@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import 'package:secure_wealth_guardian/core/errors/failures.dart';
-import 'package:secure_wealth_guardian/features/main_functionality/transactions/data/models/transaction_model.dart';
+import 'package:WealthVault/core/errors/failures.dart';
+import 'package:WealthVault/features/main_functionality/transactions/data/models/transaction_model.dart';
 import '../../domain/entities/transaction.dart';
 import '../../domain/repositories/transactions_repository.dart';
 import '../datasources/transactions_remote_datasource.dart';

@@ -1,6 +1,6 @@
 /// Dialog and modal widgets
 import 'package:flutter/material.dart';
-import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
+import 'package:WealthVault/core/constants/ui_constants.dart';
 import '../../app/theme/app_theme.dart';
 
 import 'app_buttons.dart';
@@ -31,31 +31,30 @@ class ConfirmationDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape:
-          RoundedRectangleBorder(borderRadius: UIConstants.borderRadiusLarge),
+      shape: RoundedRectangleBorder(
+        borderRadius: UIConstants.borderRadiusLarge,
+      ),
       title: Row(
         children: [
           if (icon != null) ...[
-            Icon(icon,
-                color: confirmColor ?? AppTheme.primaryColor,
-                size: UIConstants.iconLarge),
+            Icon(
+              icon,
+              color: confirmColor ?? AppTheme.primaryColor,
+              size: UIConstants.iconLarge,
+            ),
             const SizedBox(width: UIConstants.spacing12),
           ],
           Expanded(
             child: Text(
               title,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
         ],
       ),
-      content: Text(
-        message,
-        style: Theme.of(context).textTheme.bodyMedium,
-      ),
+      content: Text(message, style: Theme.of(context).textTheme.bodyMedium),
       actions: [
         TextButton(
           onPressed: () {
@@ -102,28 +101,29 @@ class ErrorDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape:
-          RoundedRectangleBorder(borderRadius: UIConstants.borderRadiusLarge),
+      shape: RoundedRectangleBorder(
+        borderRadius: UIConstants.borderRadiusLarge,
+      ),
       title: Row(
         children: [
-          Icon(Icons.error_outline,
-              color: AppTheme.dangerColor, size: UIConstants.iconLarge),
+          Icon(
+            Icons.error_outline,
+            color: AppTheme.dangerColor,
+            size: UIConstants.iconLarge,
+          ),
           const SizedBox(width: UIConstants.spacing12),
           Expanded(
             child: Text(
               title,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: AppTheme.dangerColor,
-                  ),
+                fontWeight: FontWeight.bold,
+                color: AppTheme.dangerColor,
+              ),
             ),
           ),
         ],
       ),
-      content: Text(
-        message,
-        style: Theme.of(context).textTheme.bodyMedium,
-      ),
+      content: Text(message, style: Theme.of(context).textTheme.bodyMedium),
       actions: [
         TextButton(
           onPressed: () {
@@ -138,8 +138,9 @@ class ErrorDialog extends StatelessWidget {
               Navigator.of(context).pop();
               onRetry!();
             },
-            style:
-                ElevatedButton.styleFrom(backgroundColor: AppTheme.dangerColor),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.dangerColor,
+            ),
             child: Text(retryLabel!),
           ),
       ],
@@ -167,12 +168,16 @@ class SuccessDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape:
-          RoundedRectangleBorder(borderRadius: UIConstants.borderRadiusLarge),
+      shape: RoundedRectangleBorder(
+        borderRadius: UIConstants.borderRadiusLarge,
+      ),
       title: Row(
         children: [
-          Icon(Icons.check_circle_outline,
-              color: AppTheme.successColor, size: UIConstants.iconLarge),
+          Icon(
+            Icons.check_circle_outline,
+            color: AppTheme.successColor,
+            size: UIConstants.iconLarge,
+          ),
           const SizedBox(width: UIConstants.spacing12),
           Expanded(
             child: Column(
@@ -181,18 +186,17 @@ class SuccessDialog extends StatelessWidget {
                 Text(
                   title,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.successColor,
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.successColor,
+                  ),
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(height: UIConstants.spacing4),
                   Text(
                     subtitle!,
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelSmall
-                        ?.copyWith(color: AppTheme.grey500),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelSmall?.copyWith(color: AppTheme.grey500),
                   ),
                 ],
               ],
@@ -200,18 +204,16 @@ class SuccessDialog extends StatelessWidget {
           ),
         ],
       ),
-      content: Text(
-        message,
-        style: Theme.of(context).textTheme.bodyMedium,
-      ),
+      content: Text(message, style: Theme.of(context).textTheme.bodyMedium),
       actions: [
         ElevatedButton(
           onPressed: () {
             Navigator.of(context).pop();
             onAction();
           },
-          style:
-              ElevatedButton.styleFrom(backgroundColor: AppTheme.successColor),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppTheme.successColor,
+          ),
           child: Text(actionLabel),
         ),
       ],
@@ -239,8 +241,9 @@ class InfoDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape:
-          RoundedRectangleBorder(borderRadius: UIConstants.borderRadiusLarge),
+      shape: RoundedRectangleBorder(
+        borderRadius: UIConstants.borderRadiusLarge,
+      ),
       title: Row(
         children: [
           Icon(icon, color: AppTheme.infoColor, size: UIConstants.iconLarge),
@@ -248,18 +251,14 @@ class InfoDialog extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
         ],
       ),
-      content: Text(
-        message,
-        style: Theme.of(context).textTheme.bodyMedium,
-      ),
+      content: Text(message, style: Theme.of(context).textTheme.bodyMedium),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
@@ -315,10 +314,9 @@ class AppBottomSheet extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
@@ -336,10 +334,7 @@ class AppBottomSheet extends StatelessWidget {
                     padding: UIConstants.paddingStandard,
                     child: child,
                   )
-                : Padding(
-                    padding: UIConstants.paddingStandard,
-                    child: child,
-                  ),
+                : Padding(padding: UIConstants.paddingStandard, child: child),
           ),
         ],
       ),
@@ -387,8 +382,9 @@ Future<T?> showAppDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
     builder: (context) => Dialog(
-      shape:
-          RoundedRectangleBorder(borderRadius: UIConstants.borderRadiusLarge),
+      shape: RoundedRectangleBorder(
+        borderRadius: UIConstants.borderRadiusLarge,
+      ),
       child: child,
     ),
   );

@@ -140,7 +140,7 @@ context.go('/goals/123');      // With params
 ### Check Current Route
 ```dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:secure_wealth_guardian/app/navigation/navigation_state.dart';
+import 'package:WealthVault/app/navigation/navigation_state.dart';
 
 class MyWidget extends ConsumerWidget {
   @override

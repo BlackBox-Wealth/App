@@ -1,17 +1,5 @@
+import 'package:WealthVault/core/utils/ui_utils.dart';
 import 'package:flutter/material.dart';
-import 'package:secure_wealth_guardian/core/constants/enhanced_design_system.dart';
-import 'package:secure_wealth_guardian/core/utils/ui_utils.dart';
-
-/// ============================================================================
-/// RESPONSIVE LAYOUT SYSTEM
-/// ============================================================================
-/// Provides adaptive layout builders for:
-/// - Responsive grids (auto-columns based on screen width)
-/// - Two-column layouts (desktop showing 2, tablet showing 1.5, mobile showing 1)
-/// - Adaptive padding & spacing
-/// - Flexible containers
-/// - Safe area handling
-/// ============================================================================
 
 /// Adaptive layout builder based on device size
 class ResponsiveLayout extends StatelessWidget {
@@ -160,11 +148,9 @@ class ResponsiveContainer extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.all(padding),
-      decoration: decoration ??
-          BoxDecoration(
-            color: backgroundColor,
-            borderRadius: borderRadius,
-          ),
+      decoration:
+          decoration ??
+          BoxDecoration(color: backgroundColor, borderRadius: borderRadius),
       child: child,
     );
   }
@@ -257,12 +243,14 @@ class ResponsiveMultiColumn extends StatelessWidget {
 
     final rows = <List<Widget>>[];
     for (int i = 0; i < children.length; i += childrenPerRow) {
-      rows.add(children.sublist(
-        i,
-        i + childrenPerRow > children.length
-            ? children.length
-            : i + childrenPerRow,
-      ));
+      rows.add(
+        children.sublist(
+          i,
+          i + childrenPerRow > children.length
+              ? children.length
+              : i + childrenPerRow,
+        ),
+      );
     }
 
     return Padding(
@@ -290,7 +278,8 @@ class ResponsiveMultiColumn extends StatelessWidget {
                     childrenPerRow - row.length,
                     (index) => Expanded(
                       child: SizedBox(
-                        width: (ResponsiveUtils.screenWidth -
+                        width:
+                            (ResponsiveUtils.screenWidth -
                                 padding.left -
                                 padding.right -
                                 (spacing * (childrenPerRow - 1))) /
@@ -385,10 +374,7 @@ class ResponsiveSafeArea extends StatelessWidget {
       bottom: bottom,
       left: left,
       right: right,
-      child: Padding(
-        padding: EdgeInsets.all(additionalPadding),
-        child: child,
-      ),
+      child: Padding(padding: EdgeInsets.all(additionalPadding), child: child),
     );
   }
 }
@@ -427,10 +413,7 @@ class ResponsiveBox extends StatelessWidget {
         minHeight: minHeight,
         maxHeight: maxHeight ?? double.infinity,
       ),
-      decoration: decoration ??
-          BoxDecoration(
-            color: backgroundColor,
-          ),
+      decoration: decoration ?? BoxDecoration(color: backgroundColor),
       padding: padding,
       child: child,
     );

@@ -209,7 +209,7 @@ context.go('/stocks/AAPL', extra: investmentData);
 
 ```dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:secure_wealth_guardian/app/navigation/navigation_state.dart';
+import 'package:WealthVault/app/navigation/navigation_state.dart';
 
 // In a ConsumerWidget
 final currentRoute = ref.watch(currentRouteProvider);

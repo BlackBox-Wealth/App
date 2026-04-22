@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:secure_wealth_guardian/core/storage/user_preferences_service.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/data/datasources/onboarding_local_datasource.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/data/repositories/onboarding_repository_impl.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/domain/entities/onboarding_step.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/domain/repositories/onboarding_repository.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/domain/usecases/onboarding_usecases.dart';
+import 'package:WealthVault/core/storage/user_preferences_service.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/data/datasources/onboarding_local_datasource.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/data/repositories/onboarding_repository_impl.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/domain/entities/onboarding_step.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/domain/repositories/onboarding_repository.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/domain/usecases/onboarding_usecases.dart';
 
 // ============== SERVICE PROVIDERS ==============
 

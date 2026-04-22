@@ -1,6 +1,6 @@
 /// Loading indicators and skeleton loaders
 import 'package:flutter/material.dart';
-import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
+import 'package:WealthVault/core/constants/ui_constants.dart';
 import '../../app/theme/app_theme.dart';
 
 // ==================== Loading Widget ====================
@@ -9,10 +9,7 @@ class AppLoadingWidget extends StatelessWidget {
   final String? message;
   final bool fullScreen;
 
-  const AppLoadingWidget({
-    this.message,
-    this.fullScreen = false,
-  });
+  const AppLoadingWidget({this.message, this.fullScreen = false});
 
   @override
   Widget build(BuildContext context) {
@@ -71,16 +68,12 @@ class AppLinearProgressIndicator extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                label!,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+              Text(label!, style: Theme.of(context).textTheme.bodySmall),
               Text(
                 '${(value * 100).toStringAsFixed(0)}%',
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -91,8 +84,9 @@ class AppLinearProgressIndicator extends StatelessWidget {
           child: LinearProgressIndicator(
             value: value.clamp(0.0, 1.0),
             backgroundColor: backgroundColor ?? AppTheme.grey200,
-            valueColor:
-                AlwaysStoppedAnimation(valueColor ?? AppTheme.primaryColor),
+            valueColor: AlwaysStoppedAnimation(
+              valueColor ?? AppTheme.primaryColor,
+            ),
             minHeight: minHeight ?? 6,
           ),
         ),
@@ -129,8 +123,9 @@ class CircularProgressWithLabel extends StatelessWidget {
           child: CircularProgressIndicator(
             value: value.clamp(0.0, 1.0),
             backgroundColor: backgroundColor ?? AppTheme.grey200,
-            valueColor:
-                AlwaysStoppedAnimation(valueColor ?? AppTheme.primaryColor),
+            valueColor: AlwaysStoppedAnimation(
+              valueColor ?? AppTheme.primaryColor,
+            ),
             strokeWidth: 8,
           ),
         ),
@@ -139,15 +134,11 @@ class CircularProgressWithLabel extends StatelessWidget {
           children: [
             Text(
               '${(value * 100).toStringAsFixed(0)}%',
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
-            Text(
-              label,
-              style: Theme.of(context).textTheme.labelSmall,
-            ),
+            Text(label, style: Theme.of(context).textTheme.labelSmall),
           ],
         ),
       ],
@@ -341,16 +332,8 @@ class _ShimmerLoaderState extends State<ShimmerLoader>
               begin: Alignment(-1.0 - bounds.width, 0),
               end: Alignment(1.0 + bounds.width, 0),
               tileMode: TileMode.clamp,
-              colors: [
-                Colors.grey[400]!,
-                Colors.grey[200]!,
-                Colors.grey[400]!,
-              ],
-              stops: [
-                0.0,
-                _controller.value,
-                1.0,
-              ],
+              colors: [Colors.grey[400]!, Colors.grey[200]!, Colors.grey[400]!],
+              stops: [0.0, _controller.value, 1.0],
             ).createShader(bounds);
           },
           child: widget.child,
@@ -367,11 +350,7 @@ class PulsingLoader extends StatefulWidget {
   final Color? color;
   final String? message;
 
-  const PulsingLoader({
-    this.size = 50,
-    this.color,
-    this.message,
-  });
+  const PulsingLoader({this.size = 50, this.color, this.message});
 
   @override
   State<PulsingLoader> createState() => _PulsingLoaderState();

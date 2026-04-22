@@ -1,7 +1,7 @@
 /// Badge and status indicator widgets
+import 'package:WealthVault/core/constants/ui_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
 import '../../app/theme/app_theme.dart';
 
 // ==================== Status Badge ====================
@@ -106,11 +106,7 @@ class ConfidenceBadge extends StatelessWidget {
   final String? label;
   final Color? color;
 
-  const ConfidenceBadge({
-    required this.confidence,
-    this.label,
-    this.color,
-  });
+  const ConfidenceBadge({required this.confidence, this.label, this.color});
 
   Color _getColor() {
     if (color != null) return color!;
@@ -154,11 +150,7 @@ class RiskLevelBadge extends StatelessWidget {
   final double? score;
   final IconData? icon;
 
-  const RiskLevelBadge({
-    required this.level,
-    this.score,
-    this.icon,
-  });
+  const RiskLevelBadge({required this.level, this.score, this.icon});
 
   Color get _getColor {
     switch (level) {
@@ -192,8 +184,11 @@ class RiskLevelBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon ?? CupertinoIcons.exclamationmark_circle_fill,
-              size: UIConstants.iconMedium, color: color),
+          Icon(
+            icon ?? CupertinoIcons.exclamationmark_circle_fill,
+            size: UIConstants.iconMedium,
+            color: color,
+          ),
           const SizedBox(width: UIConstants.spacing8),
           Column(
             mainAxisSize: MainAxisSize.min,
@@ -210,10 +205,7 @@ class RiskLevelBadge extends StatelessWidget {
               if (score != null)
                 Text(
                   'Score: ${score!.toStringAsFixed(2)}',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: color.withOpacity(0.7),
-                  ),
+                  style: TextStyle(fontSize: 10, color: color.withOpacity(0.7)),
                 ),
             ],
           ),
@@ -376,9 +368,11 @@ class VerifiedBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(width: UIConstants.spacing4),
-          Icon(CupertinoIcons.checkmark_seal_fill,
-              size: UIConstants.iconSmall,
-              color: color ?? AppTheme.successColor),
+          Icon(
+            CupertinoIcons.checkmark_seal_fill,
+            size: UIConstants.iconSmall,
+            color: color ?? AppTheme.successColor,
+          ),
           const SizedBox(width: UIConstants.spacing4),
           Text(
             'Verified',
@@ -401,10 +395,7 @@ class OnlineStatus extends StatelessWidget {
   final bool isOnline;
   final double size;
 
-  const OnlineStatus({
-    required this.isOnline,
-    this.size = 12,
-  });
+  const OnlineStatus({required this.isOnline, this.size = 12});
 
   @override
   Widget build(BuildContext context) {

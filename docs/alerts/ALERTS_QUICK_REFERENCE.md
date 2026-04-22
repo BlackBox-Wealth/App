@@ -4,7 +4,7 @@
 
 ### Add Alerts Badge to Navigation
 ```dart
-import 'package:secure_wealth_guardian/features/alerts/presentation/widgets/alert_widgets.dart';
+import 'package:WealthVault/features/alerts/presentation/widgets/alert_widgets.dart';
 
 AppBar(
   actions: [
@@ -27,7 +27,7 @@ Navigator.push(
 
 ### Display Recent Alerts in Dashboard
 ```dart
-import 'package:secure_wealth_guardian/features/alerts/presentation/widgets/alert_widgets.dart';
+import 'package:WealthVault/features/alerts/presentation/widgets/alert_widgets.dart';
 
 RecentAlertsWidget(
   maxCount: 3,

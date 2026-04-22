@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:secure_wealth_guardian/app/theme/app_theme.dart';
-import 'package:secure_wealth_guardian/app/di/providers.dart';
-import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
-import 'package:secure_wealth_guardian/core/utils/validator.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
+import 'package:WealthVault/app/di/providers.dart';
+import 'package:WealthVault/core/constants/ui_constants.dart';
+import 'package:WealthVault/core/utils/validator.dart';
 
 // ==================== REUSABLE AUTH WIDGETS ====================
 

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dartz/dartz.dart';
-import 'package:secure_wealth_guardian/core/errors/failures.dart';
-import 'package:secure_wealth_guardian/core/network/http_client.dart';
-import 'package:secure_wealth_guardian/features/main_functionality/accounts/data/datasources/accounts_remote_datasource.dart';
-import 'package:secure_wealth_guardian/features/main_functionality/accounts/data/repositories/accounts_repository_impl.dart';
+import 'package:WealthVault/core/errors/failures.dart';
+import 'package:WealthVault/core/network/http_client.dart';
+import 'package:WealthVault/features/main_functionality/accounts/data/datasources/accounts_remote_datasource.dart';
+import 'package:WealthVault/features/main_functionality/accounts/data/repositories/accounts_repository_impl.dart';
 
 import '../../domain/entities/account.dart';
 import '../../domain/repositories/accounts_repository.dart';

@@ -81,6 +81,7 @@ abstract class BankAccount with _$BankAccount {
     required double availableBalance,
     required double ledgerBalance,
     required DateTime lastUpdated,
+    required String status,
     required bool isLinked,
     required String currency,
     required String? linkedMobileNumber,

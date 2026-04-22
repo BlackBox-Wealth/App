@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:secure_wealth_guardian/app/theme/app_theme.dart';
-import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
+import 'package:WealthVault/core/constants/ui_constants.dart';
 
 // ==================== MODELS ====================
 
@@ -281,6 +281,12 @@ class DepositsScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppTheme.grey50,
+      appBar: AppBar(
+        title: const Text('Fixed Deposits'),
+        elevation: 0,
+        backgroundColor: AppTheme.grey50,
+        foregroundColor: Colors.black,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(UIConstants.spacing16),
         child: Column(

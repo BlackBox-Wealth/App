@@ -1,5 +1,5 @@
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/domain/entities/onboarding_step.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/domain/repositories/onboarding_repository.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/domain/entities/onboarding_step.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/domain/repositories/onboarding_repository.dart';
 
 /// Use case to check if this is a first-time user
 class CheckIfFirstTimeUserUseCase {

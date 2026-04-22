@@ -1,40 +1,36 @@
+import 'package:WealthVault/features/wealth_management/stocks/stocks_screen_new.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:secure_wealth_guardian/app/di/providers.dart';
-import 'package:secure_wealth_guardian/app/router/app_constants.dart';
-import 'package:secure_wealth_guardian/features/markets/markets_screens.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/presentation/providers/onboarding_providers.dart';
-import 'package:secure_wealth_guardian/app/navigation/main_shell.dart';
-import 'package:secure_wealth_guardian/features/main_functionality/cards/cards_screen.dart';
-import 'package:secure_wealth_guardian/features/main_interface/dashboard/dashboard_screen.dart';
-import 'package:secure_wealth_guardian/features/stocks/screens/stocks_screen_new.dart';
-import 'package:secure_wealth_guardian/features/habits_trends/presentation/screens/habits_dashboard_screen.dart';
-import 'package:secure_wealth_guardian/features/habits_trends/presentation/screens/spending_trends_screen.dart';
-import 'package:secure_wealth_guardian/features/habits_trends/presentation/screens/savings_trends_screen.dart';
-import 'package:secure_wealth_guardian/features/habits_trends/presentation/screens/portfolio_trends_screen.dart';
-import 'package:secure_wealth_guardian/features/wealth_actions/presentation/screens/wealth_actions_screen.dart';
-import 'package:secure_wealth_guardian/features/wealth_actions/presentation/screens/activities_list_screen.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/presentation/screens/onboarding_screen.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/presentation/screens/app_tour_screen.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/presentation/screens/feature_tutorial_screen.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/alerts/presentation/screens/alerts_screen.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/alerts/presentation/screens/alert_settings_screen.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/alerts/presentation/screens/alert_thresholds_screen.dart';
-import 'package:secure_wealth_guardian/features/auth/screens/auth_screens.dart'
-    as auth;
-import 'package:secure_wealth_guardian/features/main_functionality/accounts/screens/accounts_screen.dart';
-import 'package:secure_wealth_guardian/features/main_functionality/transactions/screens/transfer_money_screen.dart';
-import 'package:secure_wealth_guardian/features/main_functionality/deposits/deposits_screens.dart';
-import 'package:secure_wealth_guardian/features/main_interface/insights/insights_screens.dart';
-import 'package:secure_wealth_guardian/features/assistant/assistant_screens.dart';
-import 'package:secure_wealth_guardian/features/profile_settings/profile/profile_screens.dart';
-import 'package:secure_wealth_guardian/features/profile_settings/security/security_center_screen.dart';
-import 'package:secure_wealth_guardian/features/portfolio/portfolio_screens.dart';
-import 'package:secure_wealth_guardian/features/goals/goals_screens.dart';
-import 'package:secure_wealth_guardian/features/profile_settings/support/support_screen.dart';
-import 'package:secure_wealth_guardian/features/profile_settings/settings/settings_screen.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/notifications/notifications_screen.dart';
+import 'package:WealthVault/app/di/providers.dart';
+import 'package:WealthVault/app/router/app_constants.dart';
+import 'package:WealthVault/features/wealth_management/markets/markets_screens.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/presentation/providers/onboarding_providers.dart';
+import 'package:WealthVault/app/navigation/main_shell.dart';
+import 'package:WealthVault/features/main_functionality/cards/cards_screen.dart';
+import 'package:WealthVault/features/main_interface/dashboard/dashboard_screen.dart';
+import 'package:WealthVault/features/main_functionality/habits_trends/presentation/screens/habits_dashboard_screen.dart';
+import 'package:WealthVault/features/main_functionality/habits_trends/presentation/screens/spending_trends_screen.dart';
+import 'package:WealthVault/features/main_functionality/habits_trends/presentation/screens/savings_trends_screen.dart';
+import 'package:WealthVault/features/main_functionality/habits_trends/presentation/screens/portfolio_trends_screen.dart';
+import 'package:WealthVault/features/wealth_management/wealth_actions/presentation/screens/wealth_actions_screen.dart';
+import 'package:WealthVault/features/wealth_management/wealth_actions/presentation/screens/activities_list_screen.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/presentation/screens/app_tour_screen.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/presentation/screens/feature_tutorial_screen.dart';
+import 'package:WealthVault/features/auth/screens/auth_screens.dart' as auth;
+import 'package:WealthVault/features/main_functionality/accounts/screens/accounts_screen.dart';
+import 'package:WealthVault/features/main_functionality/transactions/screens/transfer_money_screen.dart';
+import 'package:WealthVault/features/main_functionality/deposits/deposits_screens.dart';
+import 'package:WealthVault/features/main_interface/insights/insights_screens.dart';
+import 'package:WealthVault/features/assistant/assistant_screens.dart';
+import 'package:WealthVault/features/profile_settings/profile/profile_screens.dart';
+import 'package:WealthVault/features/profile_settings/security/security_center_screen.dart';
+import 'package:WealthVault/features/wealth_management/portfolio/portfolio_screens.dart';
+import 'package:WealthVault/features/wealth_management/goals/goals_screens.dart';
+import 'package:WealthVault/features/profile_settings/support/support_screen.dart';
+import 'package:WealthVault/features/profile_settings/settings/settings_screen.dart';
+import 'package:WealthVault/features/user_engagement/notifications/notifications_screen.dart';
 
 // ============== NAVIGATOR KEYS ==============
 /// Root navigator key for top-level navigation (when needed outside shell)
@@ -54,7 +50,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     navigatorKey: rootNavigatorKey,
     initialLocation: MainRoutes.home,
     redirect: (context, state) async {
+      print('🔄 Redirect called for: ${state.matchedLocation}');
+
       final isValid = await sessionManager.isSessionValid();
+      print('✅ Session valid: $isValid');
+
       final isAuthRoute =
           state.matchedLocation.startsWith('/login') ||
           state.matchedLocation.startsWith('/otp') ||
@@ -66,28 +66,29 @@ final goRouterProvider = Provider<GoRouter>((ref) {
 
       // Not authenticated, redirect to login
       if (!isValid && !isAuthRoute && !isOnboardingRoute) {
+        print('❌ Not authenticated, redirecting to login');
         return AuthRoutes.login;
       }
 
       // Authenticated, check onboarding status
       if (isValid && !isOnboardingRoute) {
-        final isOnboardingCompleted = await onboardingRepo
-            .isOnboardingCompleted();
+        try {
+          final isOnboardingCompleted = await onboardingRepo
+              .isOnboardingCompleted();
+          print('📋 Onboarding completed: $isOnboardingCompleted');
 
-        // Show onboarding if not completed
-        if (!isOnboardingCompleted) {
-          return OnboardingRoutes.onboarding;
-        }
-
-        // Restore last route if on home
-        if (state.matchedLocation == MainRoutes.home) {
-          final lastRoute = sessionManager.getLastRoute();
-          if (lastRoute != null && lastRoute != MainRoutes.home) {
-            return lastRoute;
+          // Show onboarding if not completed
+          if (!isOnboardingCompleted) {
+            print('➡️ Redirecting to onboarding');
+            return OnboardingRoutes.onboarding;
           }
+        } catch (e) {
+          // If onboarding check fails, allow navigation to continue
+          print('⚠️ Onboarding check failed: $e');
         }
       }
 
+      print('✓ No redirect needed');
       return null;
     },
 
@@ -184,8 +185,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           // ============== HOME TAB ==============
           GoRoute(
             path: MainRoutes.home,
-            pageBuilder: (context, state) =>
-                NoTransitionPage(key: state.pageKey, child: DashboardScreen()),
+            pageBuilder: (context, state) => const NoTransitionPage(
+              key: ValueKey('home'),
+              child: DashboardScreen(),
+            ),
           ),
 
           // ============== ACCOUNTS TAB ==============
@@ -322,29 +325,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             ),
           ),
 
-          // ============== ALERTS ROUTES ==============
-          GoRoute(
-            path: AlertsRoutes.alerts,
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const AlertsScreen(title: 'Alerts & Notifications'),
-            ),
-          ),
-          GoRoute(
-            path: AlertsRoutes.settings,
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const AlertSettingsScreen(),
-            ),
-          ),
-          GoRoute(
-            path: AlertsRoutes.thresholds,
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const AlertThresholdsScreen(),
-            ),
-          ),
-
           // ============== PORTFOLIO ROUTES ==============
           GoRoute(
             path: PortfolioRoutes.portfolio,
@@ -388,6 +368,20 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               key: state.pageKey,
               child: const NotificationsScreen(),
             ),
+          ),
+
+          // ============== AI FEATURE ROUTES ==============
+          GoRoute(
+            path: AIRoutes.agentic,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const AgenticScreen(),
+            ),
+          ),
+          GoRoute(
+            path: AIRoutes.rag,
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const RagScreen()),
           ),
         ],
       ),

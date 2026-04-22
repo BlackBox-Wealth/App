@@ -145,7 +145,7 @@ A production-grade Flutter fintech application for secure wealth management, dig
 ## 📁 Project Structure
 
 ```
-secure_wealth_guardian/
+WealthVault/
 ├── android/                          # Android-specific code
 ├── ios/                              # iOS-specific code
 ├── assets/

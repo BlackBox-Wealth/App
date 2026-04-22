@@ -1,4 +1,4 @@
-package com.example.secure_wealth_guardian
+package com.example.WealthVault
 
 import io.flutter.embedding.android.FlutterActivity
 

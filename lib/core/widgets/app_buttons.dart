@@ -1,6 +1,6 @@
 /// Production-grade button widgets for WealthVault Guardian
 import 'package:flutter/material.dart';
-import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
+import 'package:WealthVault/core/constants/ui_constants.dart';
 import '../../app/theme/app_theme.dart';
 
 // ==================== Primary Button ====================

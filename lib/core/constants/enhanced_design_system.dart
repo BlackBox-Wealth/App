@@ -232,22 +232,22 @@ class EnhancedDesignSystem {
   static const Curve linearCurve = Curves.linear;
 
   // ==================== COLOR TOKENS ====================
-  /// Primary brand color (Blue)
-  static const Color primaryColor = Color(0xFF10B981);
-  static const Color primaryLight = Color(0xFF6EE7B7);
-  static const Color primaryDark = Color(0xFF059669);
-  static const Color primaryVeryLight = Color(0xFFD1FAE5);
+  // All colours delegate to AppTheme for a single source of truth
+  static const Color primaryColor = Color(0xFF4CAF50);
+  static const Color primaryLight = Color(0xFF81C784);
+  static const Color primaryDark = Color(0xFF1B5E20);
+  static const Color primaryVeryLight = Color(0xFFE8F5E9);
 
-  // Secondary Colors
-  static const Color secondaryColor = Color(0xFF34D399);
-  static const Color secondaryLight = Color(0xFFA7F3D0);
-  static const Color secondaryDark = Color(0xFF10B981);
+  // Secondary — same as primary (no second brand hue)
+  static const Color secondaryColor = Color(0xFF4CAF50);
+  static const Color secondaryLight = Color(0xFF81C784);
+  static const Color secondaryDark = Color(0xFF1B5E20);
 
   /// Semantic colors
-  static const Color successColor = Color(0xFF4CAF50);
-  static const Color warningColor = Color(0xFFFFA500);
-  static const Color errorColor = Color(0xFFFF3333);
-  static const Color infoColor = Color(0xFF2196F3);
+  static const Color successColor = Color(0xFF16A34A);
+  static const Color warningColor = Color(0xFFD97706);
+  static const Color errorColor = Color(0xFFDC2626);
+  static const Color infoColor = Color(0xFF2563EB);
 
   /// Neutral colors
   static const Color white = Color(0xFFFFFFFF);

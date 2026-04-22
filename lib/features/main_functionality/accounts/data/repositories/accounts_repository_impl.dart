@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import 'package:secure_wealth_guardian/core/errors/failures.dart';
-import 'package:secure_wealth_guardian/features/main_functionality/accounts/data/models/account_model.dart';
+import 'package:WealthVault/core/errors/failures.dart';
+import 'package:WealthVault/features/main_functionality/accounts/data/models/account_model.dart';
 import '../../domain/entities/account.dart';
 import '../../domain/repositories/accounts_repository.dart';
 import '../datasources/accounts_remote_datasource.dart';

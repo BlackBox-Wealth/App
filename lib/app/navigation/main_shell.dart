@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:secure_wealth_guardian/app/navigation/widgets/app_drawer.dart';
-import 'package:secure_wealth_guardian/app/navigation/widgets/bottom_nav.dart';
+import 'package:WealthVault/app/navigation/widgets/app_drawer.dart';
+import 'package:WealthVault/app/navigation/widgets/bottom_nav.dart';
+import 'package:WealthVault/app/router/app_constants.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
 
 // ============== SCREEN TITLE MAPPING ==============
 /// Maps route paths to AppBar titles
@@ -50,6 +53,7 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   /// Global key to manage Scaffold state (opening/closing drawer)
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  bool _fabExpanded = false;
 
   /// Determines the AppBar title based on current route
   String _getTitleForRoute(String location) {
@@ -97,49 +101,74 @@ class _MainShellState extends State<MainShell> {
           title: Text(currentTitle),
           centerTitle: false,
           elevation: 0,
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black87,
+          backgroundColor: Colors.green[700],
+          foregroundColor: Colors.white,
+          systemOverlayStyle: SystemUiOverlayStyle.light,
           leading: IconButton(
             icon: const Icon(Icons.menu, size: 28),
             onPressed: _openDrawer,
             tooltip: 'Open Navigation Menu',
           ),
           actions: [
-            // Notification icon (optional)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Center(
-                child: Stack(
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.notifications_outlined, size: 24),
-                      onPressed: () {},
-                      tooltip: 'Notifications',
+            // Notification icon
+            Center(
+              child: Stack(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.notifications_outlined, size: 24),
+                    onPressed: () => context.push(NotificationsRoutes.notifications),
+                    tooltip: 'Notifications',
+                  ),
+                  // Notification badge
+                  Positioned(
+                    right: 10,
+                    top: 10,
+                    child: Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: Colors.red,
+                        shape: BoxShape.circle,
+                      ),
                     ),
-                    // Notification badge
-                    Positioned(
-                      right: 8,
-                      top: 8,
-                      child: Container(
-                        width: 8,
-                        height: 8,
-                        decoration: const BoxDecoration(
-                          color: Colors.red,
-                          shape: BoxShape.circle,
-                        ),
+                  ),
+                ],
+              ),
+            ),
+
+            // Information icon
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: IconButton(
+                icon: const Icon(Icons.info_outline, size: 24),
+                onPressed: () => showAboutDialog(
+                  context: context,
+                  applicationName: 'WealthVault Guardian',
+                  applicationVersion: '1.0.0',
+                  applicationIcon: const Icon(
+                    Icons.security,
+                    size: 40,
+                    color: AppTheme.primaryColor,
+                  ),
+                  applicationLegalese: '© 2026 WealthVault Secure Solutions',
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(top: 20),
+                      child: Text(
+                        'Your personal guardian for wealth management and banking security. '
+                        'Powered by advanced AI and bank-grade encryption.',
                       ),
                     ),
                   ],
                 ),
+                tooltip: 'About App',
               ),
             ),
           ],
         ),
 
         // ============== DRAWER ==============
-        drawer: AppNavigationDrawer(
-          currentRoute: widget.currentLocation,
-        ),
+        drawer: AppNavigationDrawer(currentRoute: widget.currentLocation),
 
         // ============== BODY ==============
         body: KeyedSubtree(
@@ -151,9 +180,118 @@ class _MainShellState extends State<MainShell> {
         bottomNavigationBar: BottomNavigationWidget(
           currentRoute: widget.currentLocation,
           onTabChanged: (index, route) {
+            print('🧭 Navigation: Going to $route from ${widget.currentLocation}');
             context.go(route);
           },
         ),
+
+        // ============== EXPANDABLE FAB ==============
+        floatingActionButton: _buildExpandableFab(context),
+      ),
+    );
+  }
+
+  Widget _buildExpandableFab(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        if (_fabExpanded) ..._buildFabOptions(context),
+        FloatingActionButton(
+          onPressed: () => setState(() => _fabExpanded = !_fabExpanded),
+          backgroundColor: AppTheme.primaryColor,
+          foregroundColor: Colors.white,
+          elevation: 4,
+          child: AnimatedRotation(
+            turns: _fabExpanded ? 0.125 : 0,
+            duration: const Duration(milliseconds: 200),
+            child: const Icon(Icons.auto_awesome, size: 26),
+          ),
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _buildFabOptions(BuildContext context) {
+    return [
+      _FabOption(
+        label: 'Agentic',
+        icon: Icons.smart_toy_outlined,
+        color: AppTheme.primaryColor,
+        onTap: () {
+          setState(() => _fabExpanded = false);
+          context.go(AIRoutes.agentic);
+        },
+      ),
+      const SizedBox(height: 10),
+      _FabOption(
+        label: 'RAG',
+        icon: Icons.manage_search_rounded,
+        color: Colors.indigo,
+        onTap: () {
+          setState(() => _fabExpanded = false);
+          context.go(AIRoutes.rag);
+        },
+      ),
+      const SizedBox(height: 10),
+    ];
+  }
+}
+
+// ============== FAB OPTION WIDGET ==============
+
+class _FabOption extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _FabOption({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.1),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          FloatingActionButton.small(
+            heroTag: label,
+            onPressed: onTap,
+            backgroundColor: color,
+            foregroundColor: Colors.white,
+            elevation: 2,
+            child: Icon(icon, size: 20),
+          ),
+        ],
       ),
     );
   }

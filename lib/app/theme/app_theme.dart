@@ -2,29 +2,30 @@
 
 import 'package:flutter/material.dart';
 
-/// Enhanced AppTheme for WealthVault Guardian
-/// Premium Fintech Design - Light Mode Only
+/// AppTheme for WealthVault Guardian
+/// Minimal, consistent colour scheme
 class AppTheme {
   // ==================== BRAND COLORS =====================
-  static const Color primaryColor = Color(0xFF0066CC);
-  static const Color primaryDark = Color(0xFF004A99);
-  static const Color primaryLight = Color(0xFF4D94FF);
-  static const Color primaryUltraLight = Color(0xFFE3F2FD);
+  static const Color primaryColor = Color(0xFF4CAF50);   // Light green — single primary
+  static const Color primaryDark = Color(0xFF1B5E20);    // Deep green
+  static const Color primaryLight = Color(0xFF81C784);   // Soft green
+  static const Color primaryUltraLight = Color(0xFFE8F5E9); // Pale green tint
 
-  static const Color accentColor = Color(0xFF00BFA5);
-  static const Color accentDark = Color(0xFF008B7D);
-  static const Color accentLight = Color(0xFF26D4C0);
-  static const Color accentUltraLight = Color(0xFFB2EBE8);
+  static const Color accentColor = Color(0xFF4CAF50);    // Same as primary
+  static const Color accentDark = Color(0xFF1B5E20);
+  static const Color accentLight = Color(0xFF81C784);
+  static const Color accentUltraLight = Color(0xFFE8F5E9);
 
   // ==================== SEMANTIC COLORS ====================
-  static const Color successColor = Color(0xFF10B981);
-  static const Color successLight = Color(0xFFD1FAE5);
-  static const Color warningColor = Color(0xFFF97316);
-  static const Color warningLight = Color(0xFFFEED7D);
-  static const Color dangerColor = Color(0xFFEF4444);
+  // Kept intentionally restrained — only used for status indicators
+  static const Color successColor = Color(0xFF16A34A);
+  static const Color successLight = Color(0xFFDCFCE7);
+  static const Color warningColor = Color(0xFFD97706);
+  static const Color warningLight = Color(0xFFFEF3C7);
+  static const Color dangerColor = Color(0xFFDC2626);
   static const Color dangerLight = Color(0xFFFEE2E2);
-  static const Color infoColor = Color(0xFF3B82F6);
-  static const Color infoLight = Color(0xFFDEF4FF);
+  static const Color infoColor = Color(0xFF2563EB);
+  static const Color infoLight = Color(0xFFDBEAFE);
 
   // ==================== NEUTRAL COLORS ====================
   static const Color white = Color(0xFFFFFFFF);
@@ -137,7 +138,8 @@ class AppTheme {
         color: grey900,
         fontWeight: FontWeight.w700,
       ),
-      iconTheme: const IconThemeData(color: grey700),
+      iconTheme: const IconThemeData(color: Color(0xFF388E3C)),
+      actionsIconTheme: const IconThemeData(color: Color(0xFF388E3C)),
       shadowColor: grey300.withOpacity(0.2),
       surfaceTintColor: Colors.transparent,
       shape: const Border(bottom: BorderSide(color: grey200, width: 1)),
@@ -217,28 +219,30 @@ class AppTheme {
       style: ElevatedButton.styleFrom(
         backgroundColor: primaryColor,
         foregroundColor: white,
+        disabledBackgroundColor: grey300,
+        disabledForegroundColor: grey500,
         elevation: 2,
         shadowColor: primaryColor.withOpacity(0.3),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        textStyle: _buttonText.copyWith(fontWeight: FontWeight.w600),
+        textStyle: _buttonText.copyWith(fontWeight: FontWeight.w600, color: white),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: primaryColor,
+        foregroundColor: primaryDark,
         side: BorderSide(color: primaryColor, width: 2),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         textStyle: _buttonText.copyWith(
-          color: primaryColor,
+          color: primaryDark,
           fontWeight: FontWeight.w600,
         ),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: primaryColor,
+        foregroundColor: primaryDark,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         textStyle: _buttonText.copyWith(fontWeight: FontWeight.w600),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -389,26 +393,16 @@ class AppTheme {
 
   // ==================== GRADIENT DEFINITIONS ====================
 
-  /// Primary gradient for premium cards
+  /// Single hero gradient — used on all hero cards for consistency
   static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [primaryColor, primaryLight],
+    colors: [Color(0xFF388E3C), Color(0xFF66BB6A)],
   );
 
-  /// Accent gradient
-  static const LinearGradient accentGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [accentColor, accentLight],
-  );
-
-  /// Success gradient
-  static const LinearGradient successGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [successColor, accentLight],
-  );
+  /// Alias kept for compatibility
+  static const LinearGradient accentGradient = primaryGradient;
+  static const LinearGradient successGradient = primaryGradient;
 
   /// Background gradient (subtle)
   static const LinearGradient backgroundGradient = LinearGradient(

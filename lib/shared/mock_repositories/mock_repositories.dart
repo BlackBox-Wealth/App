@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:secure_wealth_guardian/core/errors/failures.dart';
+import 'package:WealthVault/core/errors/failures.dart';
 import 'package:uuid/uuid.dart';
 import '../../shared/repositories/repository_interfaces.dart';
 import '../../shared/models/domain_models.dart';
@@ -117,6 +117,7 @@ class MockAccountsRepository implements AccountsRepository {
         availableBalance: 524500.00,
         ledgerBalance: 524500.00,
         lastUpdated: DateTime.now(),
+        status: 'active',
         isLinked: true,
         currency: 'INR',
         linkedMobileNumber: '+91 9876543210',
@@ -132,6 +133,7 @@ class MockAccountsRepository implements AccountsRepository {
         availableBalance: 125000.00,
         ledgerBalance: 125000.00,
         lastUpdated: DateTime.now(),
+        status: 'active',
         isLinked: true,
         currency: 'INR',
         linkedMobileNumber: '+91 9876543210',
@@ -147,6 +149,7 @@ class MockAccountsRepository implements AccountsRepository {
         availableBalance: 250000.00,
         ledgerBalance: 250000.00,
         lastUpdated: DateTime.now(),
+        status: 'active',
         isLinked: true,
         currency: 'INR',
         linkedMobileNumber: '+91 9876543210',
@@ -171,6 +174,7 @@ class MockAccountsRepository implements AccountsRepository {
         availableBalance: 524500.00,
         ledgerBalance: 524500.00,
         lastUpdated: DateTime.now(),
+        status: 'active',
         isLinked: true,
         currency: 'INR',
         linkedMobileNumber: '+91 9876543210',

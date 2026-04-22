@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:secure_wealth_guardian/app/theme/app_theme.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
 
 // ─── Models ───────────────────────────────────────────────────────────────────
 
@@ -37,33 +37,53 @@ class SpendingTrendModel {
 class _MockData {
   static const insights = [
     InsightModel(
-      id: '1', icon: '💰', category: 'Opportunity', impact: 0.8,
+      id: '1',
+      icon: '💰',
+      category: 'Opportunity',
+      impact: 0.8,
       title: 'Optimize FD Allocation',
-      description: 'Your savings account has ₹2.5L idle. FDs can earn 6.5%+ p.a. — that\'s ₹16,250 extra annually.',
+      description:
+          'Your savings account has ₹2.5L idle. FDs can earn 6.5%+ p.a. — that\'s ₹16,250 extra annually.',
       action: 'View FD Plans',
     ),
     InsightModel(
-      id: '2', icon: '🍽️', category: 'Recommendation', impact: -0.6,
+      id: '2',
+      icon: '🍽️',
+      category: 'Recommendation',
+      impact: -0.6,
       title: 'Reduce Dining Expenses',
-      description: 'Dining is 23% above your peer average. Meal planning could save ₹12,000/month.',
+      description:
+          'Dining is 23% above your peer average. Meal planning could save ₹12,000/month.',
       action: 'View Breakdown',
     ),
     InsightModel(
-      id: '3', icon: '✈️', category: 'Opportunity', impact: 0.7,
+      id: '3',
+      icon: '✈️',
+      category: 'Opportunity',
+      impact: 0.7,
       title: 'Vacation Goal On Track',
-      description: 'Your vacation goal is 68% complete and on pace for the target date. Keep it up!',
+      description:
+          'Your vacation goal is 68% complete and on pace for the target date. Keep it up!',
       action: 'View Goal',
     ),
     InsightModel(
-      id: '4', icon: '⚠️', category: 'Warning', impact: -0.8,
+      id: '4',
+      icon: '⚠️',
+      category: 'Warning',
+      impact: -0.8,
       title: 'Emergency Fund Gap',
-      description: 'Your emergency fund covers only 3.2 months. The recommended minimum is 6 months.',
+      description:
+          'Your emergency fund covers only 3.2 months. The recommended minimum is 6 months.',
       action: 'Set Goal',
     ),
     InsightModel(
-      id: '5', icon: '📊', category: 'Opportunity', impact: 0.9,
+      id: '5',
+      icon: '📊',
+      category: 'Opportunity',
+      impact: 0.9,
       title: 'Tax Saving Opportunity',
-      description: 'Invest ₹1.5L in ELSS before March to save up to ₹46,800 in taxes this fiscal year.',
+      description:
+          'Invest ₹1.5L in ELSS before March to save up to ₹46,800 in taxes this fiscal year.',
       action: 'Explore Options',
     ),
   ];
@@ -113,16 +133,15 @@ class InsightsScreen extends ConsumerWidget {
               indicatorColor: AppTheme.primaryColor,
               indicatorWeight: 3,
               labelStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-              unselectedLabelStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+              unselectedLabelStyle: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ),
         body: TabBarView(
-          children: [
-            _InsightsTab(),
-            _TrendsTab(),
-            _HealthTab(),
-          ],
+          children: [_InsightsTab(), _TrendsTab(), _HealthTab()],
         ),
       ),
     );
@@ -160,18 +179,28 @@ class _InsightsTab extends StatelessWidget {
                     color: Colors.white.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: const Center(child: Text('🤖', style: TextStyle(fontSize: 22))),
+                  child: const Center(
+                    child: Text('🤖', style: TextStyle(fontSize: 22)),
+                  ),
                 ),
                 const SizedBox(width: 12),
                 const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('AI-Powered Insights',
-                          style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700)),
+                      Text(
+                        'AI-Powered Insights',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       SizedBox(height: 2),
-                      Text('5 personalised recommendations for you',
-                          style: TextStyle(color: Colors.white70, fontSize: 11)),
+                      Text(
+                        '5 personalised recommendations for you',
+                        style: TextStyle(color: Colors.white70, fontSize: 11),
+                      ),
                     ],
                   ),
                 ),
@@ -179,8 +208,14 @@ class _InsightsTab extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          const Text('Top Recommendations',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppTheme.grey900)),
+          const Text(
+            'Top Recommendations',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: AppTheme.grey900,
+            ),
+          ),
           const SizedBox(height: 12),
           ..._MockData.insights.map((i) => _InsightCard(insight: i)),
         ],
@@ -196,9 +231,21 @@ class _InsightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bgColor, borderColor, accentColor) = switch (insight.category) {
-      'Warning' => (const Color(0xFFFFF1F2), const Color(0xFFFECACA), AppTheme.dangerColor),
-      'Recommendation' => (const Color(0xFFFFFBEB), const Color(0xFFFDE68A), AppTheme.warningColor),
-      _ => (const Color(0xFFF0F9FF), const Color(0xFFBAE6FD), AppTheme.primaryColor),
+      'Warning' => (
+        const Color(0xFFFFF1F2),
+        const Color(0xFFFECACA),
+        AppTheme.dangerColor,
+      ),
+      'Recommendation' => (
+        const Color(0xFFFFFBEB),
+        const Color(0xFFFDE68A),
+        AppTheme.warningColor,
+      ),
+      _ => (
+        const Color(0xFFF0F9FF),
+        const Color(0xFFBAE6FD),
+        AppTheme.primaryColor,
+      ),
     };
 
     return Container(
@@ -220,17 +267,32 @@ class _InsightCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(insight.title,
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppTheme.grey900)),
+                    Text(
+                      insight.title,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.grey900,
+                      ),
+                    ),
                     const SizedBox(height: 3),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: accentColor.withOpacity(0.12),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: Text(insight.category,
-                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: accentColor)),
+                      child: Text(
+                        insight.category,
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: accentColor,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -240,12 +302,19 @@ class _InsightCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Text(insight.description,
-              style: const TextStyle(fontSize: 12, color: AppTheme.grey700, height: 1.5)),
+          Text(
+            insight.description,
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppTheme.grey700,
+              height: 1.5,
+            ),
+          ),
           const SizedBox(height: 12),
           GestureDetector(
-            onTap: () => ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text('${insight.title}: ${insight.action}'))),
+            onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('${insight.title}: ${insight.action}')),
+            ),
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 10),
@@ -254,9 +323,15 @@ class _InsightCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: accentColor.withOpacity(0.3)),
               ),
-              child: Text(insight.action,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: accentColor)),
+              child: Text(
+                insight.action,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: accentColor,
+                ),
+              ),
             ),
           ),
         ],
@@ -281,7 +356,11 @@ class _ImpactRing extends StatelessWidget {
         child: Center(
           child: Text(
             '${(impact.abs() * 100).toStringAsFixed(0)}%',
-            style: TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: color),
+            style: TextStyle(
+              fontSize: 9,
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
           ),
         ),
       ),
@@ -341,7 +420,13 @@ class _TrendsTab extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(20),
-              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 2))],
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -349,22 +434,39 @@ class _TrendsTab extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Monthly Spending',
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppTheme.grey900)),
+                    const Text(
+                      'Monthly Spending',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.grey900,
+                      ),
+                    ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: AppTheme.primaryColor.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Text('2025',
-                          style: TextStyle(fontSize: 11, color: AppTheme.primaryColor, fontWeight: FontWeight.w600)),
+                      child: const Text(
+                        '2025',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppTheme.primaryColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
-                Text('Avg ₹${(data.fold<double>(0, (s, d) => s + d.amount) / data.length / 1000).toStringAsFixed(1)}K/month',
-                    style: const TextStyle(fontSize: 12, color: AppTheme.grey500)),
+                Text(
+                  'Avg ₹${(data.fold<double>(0, (s, d) => s + d.amount) / data.length / 1000).toStringAsFixed(1)}K/month',
+                  style: const TextStyle(fontSize: 12, color: AppTheme.grey500),
+                ),
                 const SizedBox(height: 20),
                 SizedBox(
                   height: 160,
@@ -379,14 +481,23 @@ class _TrendsTab extends StatelessWidget {
                         children: [
                           if (isLatest)
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
                               margin: const EdgeInsets.only(bottom: 4),
                               decoration: BoxDecoration(
                                 color: AppTheme.primaryColor,
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: Text('₹${(item.amount / 1000).toStringAsFixed(0)}K',
-                                  style: const TextStyle(fontSize: 9, color: Colors.white, fontWeight: FontWeight.w700)),
+                              child: Text(
+                                '₹${(item.amount / 1000).toStringAsFixed(0)}K',
+                                style: const TextStyle(
+                                  fontSize: 9,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                             ),
                           AnimatedContainer(
                             duration: const Duration(milliseconds: 600),
@@ -395,7 +506,10 @@ class _TrendsTab extends StatelessWidget {
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 colors: isLatest
-                                    ? [AppTheme.primaryColor, AppTheme.primaryLight]
+                                    ? [
+                                        AppTheme.primaryColor,
+                                        AppTheme.primaryLight,
+                                      ]
                                     : [AppTheme.grey300, AppTheme.grey200],
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
@@ -407,11 +521,18 @@ class _TrendsTab extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 6),
-                          Text(item.month,
-                              style: TextStyle(
-                                  fontSize: 10,
-                                  color: isLatest ? AppTheme.primaryColor : AppTheme.grey500,
-                                  fontWeight: isLatest ? FontWeight.w700 : FontWeight.w400)),
+                          Text(
+                            item.month,
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: isLatest
+                                  ? AppTheme.primaryColor
+                                  : AppTheme.grey500,
+                              fontWeight: isLatest
+                                  ? FontWeight.w700
+                                  : FontWeight.w400,
+                            ),
+                          ),
                         ],
                       );
                     }).toList(),
@@ -438,7 +559,11 @@ class _TrendsTab extends StatelessWidget {
                 const Expanded(
                   child: Text(
                     'June spending is ₹19,550 lower than April peak. Great progress on your budget!',
-                    style: TextStyle(fontSize: 12, color: AppTheme.grey700, height: 1.4),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppTheme.grey700,
+                      height: 1.4,
+                    ),
                   ),
                 ),
               ],
@@ -453,15 +578,29 @@ class _TrendsTab extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(20),
-              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 2))],
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Category Breakdown',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppTheme.grey900)),
+                const Text(
+                  'Category Breakdown',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.grey900,
+                  ),
+                ),
                 const SizedBox(height: 16),
-                ..._MockData.categories.map((c) => _CategoryRow(label: c.$1, pct: c.$2, color: c.$3)),
+                ..._MockData.categories.map(
+                  (c) => _CategoryRow(label: c.$1, pct: c.$2, color: c.$3),
+                ),
               ],
             ),
           ),
@@ -475,7 +614,11 @@ class _CategoryRow extends StatelessWidget {
   final String label;
   final double pct;
   final Color color;
-  const _CategoryRow({required this.label, required this.pct, required this.color});
+  const _CategoryRow({
+    required this.label,
+    required this.pct,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -483,11 +626,26 @@ class _CategoryRow extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
-          Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
           const SizedBox(width: 8),
-          Expanded(child: Text(label, style: const TextStyle(fontSize: 12, color: AppTheme.grey700))),
-          Text('${(pct * 100).toStringAsFixed(0)}%',
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppTheme.grey900)),
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(fontSize: 12, color: AppTheme.grey700),
+            ),
+          ),
+          Text(
+            '${(pct * 100).toStringAsFixed(0)}%',
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: AppTheme.grey900,
+            ),
+          ),
           const SizedBox(width: 10),
           SizedBox(
             width: 80,
@@ -511,10 +669,30 @@ class _CategoryRow extends StatelessWidget {
 
 class _HealthTab extends StatelessWidget {
   static const _scores = [
-    (title: 'Overall Health', score: 72, desc: 'Good — savings rate above average', color: Color(0xFF10B981)),
-    (title: 'Emergency Fund', score: 45, desc: 'Moderate — covers 3.2 of 6 months', color: Color(0xFFF59E0B)),
-    (title: 'Investment Mix', score: 58, desc: 'Fair — consider more diversification', color: Color(0xFF6366F1)),
-    (title: 'Debt Health', score: 88, desc: 'Excellent — low debt-to-income ratio', color: Color(0xFF0EA5E9)),
+    (
+      title: 'Overall Health',
+      score: 72,
+      desc: 'Good — savings rate above average',
+      color: Color(0xFF10B981),
+    ),
+    (
+      title: 'Emergency Fund',
+      score: 45,
+      desc: 'Moderate — covers 3.2 of 6 months',
+      color: Color(0xFFF59E0B),
+    ),
+    (
+      title: 'Investment Mix',
+      score: 58,
+      desc: 'Fair — consider more diversification',
+      color: Color(0xFF6366F1),
+    ),
+    (
+      title: 'Debt Health',
+      score: 88,
+      desc: 'Excellent — low debt-to-income ratio',
+      color: Color(0xFF0EA5E9),
+    ),
   ];
 
   @override
@@ -535,7 +713,13 @@ class _HealthTab extends StatelessWidget {
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(24),
-              boxShadow: [BoxShadow(color: AppTheme.primaryColor.withOpacity(0.3), blurRadius: 20, offset: const Offset(0, 8))],
+              boxShadow: [
+                BoxShadow(
+                  color: AppTheme.primaryColor.withOpacity(0.3),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                ),
+              ],
             ),
             child: Row(
               children: [
@@ -543,10 +727,19 @@ class _HealthTab extends StatelessWidget {
                   width: 80,
                   height: 80,
                   child: CustomPaint(
-                    painter: _ScoreRingPainter(value: 0.72, color: const Color(0xFF6EE7B7)),
+                    painter: _ScoreRingPainter(
+                      value: 0.72,
+                      color: const Color(0xFF6EE7B7),
+                    ),
                     child: const Center(
-                      child: Text('72',
-                          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: Colors.white)),
+                      child: Text(
+                        '72',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -555,17 +748,28 @@ class _HealthTab extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Financial Health Score',
-                          style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700)),
+                      Text(
+                        'Financial Health Score',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       SizedBox(height: 4),
-                      Text('Good standing — 3 areas need attention',
-                          style: TextStyle(color: Colors.white70, fontSize: 12)),
+                      Text(
+                        'Good standing — 3 areas need attention',
+                        style: TextStyle(color: Colors.white70, fontSize: 12),
+                      ),
                       SizedBox(height: 10),
                       Row(
                         children: [
                           _ScorePill(label: 'Good', color: Color(0xFF6EE7B7)),
                           SizedBox(width: 8),
-                          _ScorePill(label: 'Top 35%', color: Color(0xFFFCD34D)),
+                          _ScorePill(
+                            label: 'Top 35%',
+                            color: Color(0xFFFCD34D),
+                          ),
                         ],
                       ),
                     ],
@@ -577,11 +781,24 @@ class _HealthTab extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          const Text('Score Breakdown',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppTheme.grey900)),
+          const Text(
+            'Score Breakdown',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: AppTheme.grey900,
+            ),
+          ),
           const SizedBox(height: 12),
 
-          ..._scores.map((s) => _ScoreCard(title: s.title, score: s.score, desc: s.desc, color: s.color)),
+          ..._scores.map(
+            (s) => _ScoreCard(
+              title: s.title,
+              score: s.score,
+              desc: s.desc,
+              color: s.color,
+            ),
+          ),
 
           const SizedBox(height: 8),
 
@@ -602,12 +819,22 @@ class _HealthTab extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Next Steps',
-                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppTheme.grey900)),
+                      Text(
+                        'Next Steps',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.grey900,
+                        ),
+                      ),
                       SizedBox(height: 4),
                       Text(
                         'Build your emergency fund to 6 months and set up a monthly SIP to improve your investment score.',
-                        style: TextStyle(fontSize: 12, color: AppTheme.grey700, height: 1.5),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppTheme.grey700,
+                          height: 1.5,
+                        ),
                       ),
                     ],
                   ),
@@ -634,7 +861,14 @@ class _ScorePill extends StatelessWidget {
         color: color.withOpacity(0.2),
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Text(label, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: color)),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+          color: color,
+        ),
+      ),
     );
   }
 }
@@ -644,7 +878,12 @@ class _ScoreCard extends StatelessWidget {
   final int score;
   final String desc;
   final Color color;
-  const _ScoreCard({required this.title, required this.score, required this.desc, required this.color});
+  const _ScoreCard({
+    required this.title,
+    required this.score,
+    required this.desc,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -654,7 +893,13 @@ class _ScoreCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8, offset: const Offset(0, 2))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -664,8 +909,14 @@ class _ScoreCard extends StatelessWidget {
             child: CustomPaint(
               painter: _ScoreRingPainter(value: score / 100, color: color),
               child: Center(
-                child: Text('$score',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: color)),
+                child: Text(
+                  '$score',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    color: color,
+                  ),
+                ),
               ),
             ),
           ),
@@ -674,10 +925,19 @@ class _ScoreCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppTheme.grey900)),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.grey900,
+                  ),
+                ),
                 const SizedBox(height: 3),
-                Text(desc, style: const TextStyle(fontSize: 11, color: AppTheme.grey500)),
+                Text(
+                  desc,
+                  style: const TextStyle(fontSize: 11, color: AppTheme.grey500),
+                ),
                 const SizedBox(height: 8),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
@@ -706,8 +966,14 @@ class _ScoreRingPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2 - 5;
-    canvas.drawCircle(center, radius,
-        Paint()..color = color.withOpacity(0.12)..style = PaintingStyle.stroke..strokeWidth = 5);
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..color = color.withOpacity(0.12)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5,
+    );
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
       -math.pi / 2,

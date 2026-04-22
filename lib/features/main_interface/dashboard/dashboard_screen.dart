@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:secure_wealth_guardian/app/theme/app_theme.dart';
-import 'package:secure_wealth_guardian/core/utils/animation_utils.dart';
+import 'package:go_router/go_router.dart';
+import 'package:WealthVault/app/router/app_constants.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
+import 'package:WealthVault/core/utils/animation_utils.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen();
@@ -10,58 +12,23 @@ class DashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FB),
+      backgroundColor: AppTheme.grey50,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
           SliverList(
             delegate: SliverChildListDelegate([
-              // Hero Balance Section
-              ScrollAnimatedWidget(
-                delay: const Duration(milliseconds: 50),
-                child: _HeroBalanceSection(),
-              ),
-
+              _HeroBalanceSection(),
               const SizedBox(height: 20),
-
-              // Quick Actions
-              ScrollAnimatedWidget(
-                delay: const Duration(milliseconds: 100),
-                child: _QuickActionsRow(),
-              ),
-
+              _QuickActionsRow(),
               const SizedBox(height: 24),
-
-              // Spending Summary
-              ScrollAnimatedWidget(
-                delay: const Duration(milliseconds: 150),
-                child: _SpendingSummaryCard(),
-              ),
-
+              _SpendingSummaryCard(),
               const SizedBox(height: 24),
-
-              // Card Showcase
-              ScrollAnimatedWidget(
-                delay: const Duration(milliseconds: 200),
-                child: _CardShowcase(),
-              ),
-
+              _CardShowcase(),
               const SizedBox(height: 24),
-
-              // Recent Transactions
-              ScrollAnimatedWidget(
-                delay: const Duration(milliseconds: 250),
-                child: _RecentTransactions(),
-              ),
-
+              _RecentTransactions(),
               const SizedBox(height: 24),
-
-              // Scheduled Payments
-              ScrollAnimatedWidget(
-                delay: const Duration(milliseconds: 300),
-                child: _ScheduledPayments(),
-              ),
-
+              _ScheduledPayments(),
               const SizedBox(height: 32),
             ]),
           ),
@@ -80,15 +47,11 @@ class _HeroBalanceSection extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF0052A3), Color(0xFF0066CC), Color(0xFF1A7FE0)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: AppTheme.primaryGradient,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: AppTheme.primaryColor.withOpacity(0.35),
+            color: AppTheme.primaryColor.withOpacity(0.25),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -119,10 +82,10 @@ class _HeroBalanceSection extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       CupertinoIcons.arrow_up_right,
                       size: 11,
-                      color: Color(0xFF6EE7B7),
+                      color: Colors.white.withOpacity(0.8),
                     ),
                     const SizedBox(width: 4),
                     Text(
@@ -151,23 +114,11 @@ class _HeroBalanceSection extends StatelessWidget {
           const SizedBox(height: 20),
           Row(
             children: [
-              _BalancePill(
-                label: 'Savings',
-                value: '₹12.4L',
-                color: const Color(0xFF6EE7B7),
-              ),
+              _BalancePill(label: 'Savings', value: '₹12.4L'),
               const SizedBox(width: 10),
-              _BalancePill(
-                label: 'Investments',
-                value: '₹28.1L',
-                color: const Color(0xFFFCD34D),
-              ),
+              _BalancePill(label: 'Investments', value: '₹28.1L'),
               const SizedBox(width: 10),
-              _BalancePill(
-                label: 'FDs',
-                value: '₹5.1L',
-                color: const Color(0xFFA78BFA),
-              ),
+              _BalancePill(label: 'FDs', value: '₹5.1L'),
             ],
           ),
         ],
@@ -179,13 +130,8 @@ class _HeroBalanceSection extends StatelessWidget {
 class _BalancePill extends StatelessWidget {
   final String label;
   final String value;
-  final Color color;
 
-  const _BalancePill({
-    required this.label,
-    required this.value,
-    required this.color,
-  });
+  const _BalancePill({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -200,26 +146,13 @@ class _BalancePill extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Container(
-                  width: 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 9,
-                    color: Colors.white.withOpacity(0.65),
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 9,
+                color: Colors.white.withOpacity(0.65),
+                fontWeight: FontWeight.w500,
+              ),
             ),
             const SizedBox(height: 4),
             Text(
@@ -239,60 +172,237 @@ class _BalancePill extends StatelessWidget {
 
 // ─── Quick Actions ────────────────────────────────────────────────────────────
 
-class _QuickActionsRow extends StatelessWidget {
-  static const _actions = [
-    {'icon': CupertinoIcons.arrow_up_right_circle, 'label': 'Send'},
-    {'icon': CupertinoIcons.arrow_down_left_circle, 'label': 'Receive'},
-    {'icon': CupertinoIcons.arrow_2_squarepath, 'label': 'Exchange'},
-    {'icon': CupertinoIcons.doc_text, 'label': 'Pay Bill'},
-    {'icon': CupertinoIcons.ellipsis_circle, 'label': 'More'},
+class _QuickActionsRow extends StatefulWidget {
+  @override
+  State<_QuickActionsRow> createState() => _QuickActionsRowState();
+}
+
+class _QuickActionsRowState extends State<_QuickActionsRow>
+    with SingleTickerProviderStateMixin {
+  bool _expanded = false;
+  late final AnimationController _controller;
+  late final Animation<double> _fadeAnim;
+
+  static const _primaryActions = [
+    {
+      'icon': CupertinoIcons.arrow_up_right_circle,
+      'label': 'Send',
+      'route': MainRoutes.accounts,
+    },
+    {
+      'icon': CupertinoIcons.arrow_down_left_circle,
+      'label': 'Receive',
+      'route': MainRoutes.accounts,
+    },
+    {
+      'icon': CupertinoIcons.arrow_2_squarepath,
+      'label': 'Exchange',
+      'route': MainRoutes.accounts,
+    },
+    {
+      'icon': CupertinoIcons.doc_text,
+      'label': 'Pay Bill',
+      'route': MainRoutes.accounts,
+    },
   ];
+
+  static const _moreActions = [
+    {'icon': CupertinoIcons.flag, 'label': 'Goals', 'route': GoalsRoutes.goals},
+    {
+      'icon': CupertinoIcons.chart_pie,
+      'label': 'Portfolio',
+      'route': PortfolioRoutes.portfolio,
+    },
+    {
+      'icon': CupertinoIcons.bolt_circle,
+      'label': 'Activities',
+      'route': WealthActionsRoutes.activities,
+    },
+    {
+      'icon': CupertinoIcons.chart_bar,
+      'label': 'Stock Analytics',
+      'route': HabitsTrendsRoutes.spendingTrends,
+    },
+    // {
+    //   'icon': CupertinoIcons.chart_bar,
+    //   'label': 'Trends',
+    //   'route': HabitsTrendsRoutes.spendingTrends,
+    // },
+    // {'icon': CupertinoIcons.bell, 'label': 'Alerts', 'route': AlertsRoutes.alerts},
+    // {
+    //   'icon': CupertinoIcons.building_2_fill,
+    //   'label': 'Deposits',
+    //   'route': BankingRoutes.deposits,
+    // },
+    // {'icon': CupertinoIcons.creditcard, 'label': 'Cards', 'route': BankingRoutes.cards},
+    // {'icon': CupertinoIcons.person_crop_circle, 'label': 'Profile', 'route': MainRoutes.profile},
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 250),
+    );
+    _fadeAnim = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _toggle() {
+    setState(() => _expanded = !_expanded);
+    _expanded ? _controller.forward() : _controller.reverse();
+  }
+
+  Widget _actionItem(
+    BuildContext context,
+    IconData icon,
+    String label,
+    String route,
+  ) {
+    return Flexible(
+      child: AnimatedInteractiveButton(
+        onPressed: () => context.go(route),
+        scaleDown: 0.88,
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.06),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Icon(icon, color: AppTheme.primaryColor, size: 22),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: AppTheme.grey700,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: _actions.map((a) {
-          return AnimatedInteractiveButton(
-            onPressed: () {},
-            scaleDown: 0.88,
-            child: Column(
-              children: [
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.06),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              ..._primaryActions.map(
+                (a) => _actionItem(
+                  context,
+                  a['icon'] as IconData,
+                  a['label'] as String,
+                  a['route'] as String,
+                ),
+              ),
+              Flexible(
+                child: AnimatedInteractiveButton(
+                  onPressed: _toggle,
+                  scaleDown: 0.88,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 4,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        width: 52,
+                        height: 52,
+                        decoration: BoxDecoration(
+                          color: _expanded
+                              ? AppTheme.primaryColor.withOpacity(0.1)
+                              : Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.06),
+                              blurRadius: 8,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: AnimatedRotation(
+                          turns: _expanded ? 0.125 : 0,
+                          duration: const Duration(milliseconds: 250),
+                          child: Icon(
+                            CupertinoIcons.ellipsis_circle,
+                            color: AppTheme.primaryColor,
+                            size: 22,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        _expanded ? 'Less' : 'More',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: AppTheme.grey700,
+                        ),
                       ),
                     ],
                   ),
-                  child: Icon(
-                    a['icon'] as IconData,
-                    color: AppTheme.primaryColor,
-                    size: 22,
-                  ),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  a['label'] as String,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: AppTheme.grey700,
-                  ),
+              ),
+            ],
+          ),
+          SizeTransition(
+            sizeFactor: _fadeAnim,
+            axisAlignment: -1,
+            child: FadeTransition(
+              opacity: _fadeAnim,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: GridView.count(
+                  crossAxisCount: 5,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 8,
+                  childAspectRatio: 0.75,
+                  children: _moreActions
+                      .map(
+                        (a) => _actionItem(
+                          context,
+                          a['icon'] as IconData,
+                          a['label'] as String,
+                          a['route'] as String,
+                        ),
+                      )
+                      .toList(),
                 ),
-              ],
+              ),
             ),
-          );
-        }).toList(),
+          ),
+        ],
       ),
     );
   }
@@ -421,28 +531,27 @@ class _SpendingSummaryCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            Row(
+            Wrap(
+              spacing: 12,
+              runSpacing: 6,
               children: [
                 _CategoryDot(
-                  color: const Color(0xFF6366F1),
+                  color: AppTheme.grey700,
                   label: 'Food',
                   pct: '28%',
                 ),
-                const SizedBox(width: 12),
                 _CategoryDot(
-                  color: const Color(0xFF0EA5E9),
+                  color: AppTheme.grey500,
                   label: 'Transport',
                   pct: '18%',
                 ),
-                const SizedBox(width: 12),
                 _CategoryDot(
-                  color: const Color(0xFFF59E0B),
+                  color: AppTheme.grey400,
                   label: 'Shopping',
                   pct: '24%',
                 ),
-                const SizedBox(width: 12),
                 _CategoryDot(
-                  color: AppTheme.grey400,
+                  color: AppTheme.grey300,
                   label: 'Others',
                   pct: '30%',
                 ),
@@ -468,6 +577,7 @@ class _CategoryDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Container(
           width: 8,
@@ -506,7 +616,7 @@ class _CardShowcase extends StatelessWidget {
                 ),
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () => context.go('/accounts/cards'),
                 child: const Text(
                   'See all',
                   style: TextStyle(
@@ -528,11 +638,7 @@ class _CardShowcase extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             children: [
               _CreditCard(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF0052A3), Color(0xFF1A7FE0)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                gradient: AppTheme.primaryGradient,
                 last4: '8934',
                 name: 'Sajibur Rahman',
                 expiry: '09/28',
@@ -541,7 +647,7 @@ class _CardShowcase extends StatelessWidget {
               const SizedBox(width: 12),
               _CreditCard(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF1F2937), Color(0xFF374151)],
+                  colors: [Color(0xFF388E3C), Color(0xFF66BB6A)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -604,12 +710,11 @@ class _CreditCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              // Chip icon
               Container(
                 width: 28,
                 height: 20,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFCD34D).withOpacity(0.8),
+                  color: Colors.white.withOpacity(0.25),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -697,7 +802,7 @@ class _RecentTransactions extends StatelessWidget {
       'cat': 'Entertainment',
       'amount': '-₹649',
       'icon': '🎬',
-      'color': 0xFFEF4444,
+      'isIncome': false,
       'time': '2h ago',
     },
     {
@@ -705,7 +810,7 @@ class _RecentTransactions extends StatelessWidget {
       'cat': 'Income',
       'amount': '+₹85,000',
       'icon': '💼',
-      'color': 0xFF10B981,
+      'isIncome': true,
       'time': 'Yesterday',
     },
     {
@@ -713,7 +818,7 @@ class _RecentTransactions extends StatelessWidget {
       'cat': 'Food & Dining',
       'amount': '-₹342',
       'icon': '🍔',
-      'color': 0xFFF97316,
+      'isIncome': false,
       'time': 'Yesterday',
     },
     {
@@ -721,7 +826,7 @@ class _RecentTransactions extends StatelessWidget {
       'cat': 'Shopping',
       'amount': '-₹2,499',
       'icon': '🛒',
-      'color': 0xFF6366F1,
+      'isIncome': false,
       'time': '2 days ago',
     },
   ];
@@ -745,7 +850,7 @@ class _RecentTransactions extends StatelessWidget {
                 ),
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () => context.go(MainRoutes.accounts),
                 child: const Text(
                   'See all',
                   style: TextStyle(
@@ -773,7 +878,7 @@ class _RecentTransactions extends StatelessWidget {
             child: Column(
               children: List.generate(_txns.length, (i) {
                 final t = _txns[i];
-                final isIncome = (t['amount'] as String).startsWith('+');
+                final isIncome = t['isIncome'] as bool;
                 return Column(
                   children: [
                     Padding(
@@ -787,7 +892,7 @@ class _RecentTransactions extends StatelessWidget {
                             width: 44,
                             height: 44,
                             decoration: BoxDecoration(
-                              color: Color(t['color'] as int).withOpacity(0.1),
+                              color: AppTheme.grey100,
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Center(
@@ -856,34 +961,10 @@ class _RecentTransactions extends StatelessWidget {
 
 class _ScheduledPayments extends StatelessWidget {
   static const _payments = [
-    {
-      'name': 'Spotify',
-      'icon': '🎵',
-      'amount': '₹119/mo',
-      'date': 'Jun 28',
-      'color': 0xFF1DB954,
-    },
-    {
-      'name': 'Netflix',
-      'icon': '🎬',
-      'amount': '₹649/mo',
-      'date': 'Jul 1',
-      'color': 0xFFE50914,
-    },
-    {
-      'name': 'Electricity',
-      'icon': '⚡',
-      'amount': '₹1,200',
-      'date': 'Jul 5',
-      'color': 0xFFF59E0B,
-    },
-    {
-      'name': 'Internet',
-      'icon': '🌐',
-      'amount': '₹999/mo',
-      'date': 'Jul 7',
-      'color': 0xFF6366F1,
-    },
+    {'name': 'Spotify', 'icon': '🎵', 'amount': '₹119/mo', 'date': 'Jun 28'},
+    {'name': 'Netflix', 'icon': '🎬', 'amount': '₹649/mo', 'date': 'Jul 1'},
+    {'name': 'Electricity', 'icon': '⚡', 'amount': '₹1,200', 'date': 'Jul 5'},
+    {'name': 'Internet', 'icon': '🌐', 'amount': '₹999/mo', 'date': 'Jul 7'},
   ];
 
   @override
@@ -905,7 +986,7 @@ class _ScheduledPayments extends StatelessWidget {
                 ),
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () => context.go(MainRoutes.accounts),
                 child: const Text(
                   'See all',
                   style: TextStyle(
@@ -919,7 +1000,7 @@ class _ScheduledPayments extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           SizedBox(
-            height: 100,
+            height: 130,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -949,7 +1030,7 @@ class _ScheduledPayments extends StatelessWidget {
                         width: 32,
                         height: 32,
                         decoration: BoxDecoration(
-                          color: Color(p['color'] as int).withOpacity(0.1),
+                          color: AppTheme.grey100,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Center(

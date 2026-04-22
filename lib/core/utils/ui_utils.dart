@@ -1,17 +1,6 @@
+import 'package:WealthVault/core/constants/enhanced_design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:secure_wealth_guardian/core/constants/enhanced_design_system.dart';
-
-/// ============================================================================
-/// UI UTILITIES & EXTENSIONS
-/// ============================================================================
-/// Provides extension methods and utilities for:
-/// - Responsive sizing
-/// - Adaptive layouts
-/// - Device metrics
-/// - Common UI patterns
-/// - Safe area handling
-/// ============================================================================
 
 /// Device metrics and responsive utilities
 class ResponsiveUtils {
@@ -70,11 +59,7 @@ class ResponsiveUtils {
       screenWidth >= EnhancedDesignSystem.breakpointDesktop;
 
   /// Get responsive value based on breakpoint
-  static T responsive<T>(
-    T mobile, {
-    T? tablet,
-    T? desktop,
-  }) {
+  static T responsive<T>(T mobile, {T? tablet, T? desktop}) {
     if (isDesktop && desktop != null) return desktop;
     if (isTablet && tablet != null) return tablet;
     return mobile;
@@ -150,10 +135,7 @@ extension SizingContext on BuildContext {
 extension PaddingExtension on Widget {
   /// Add padding all sides
   Widget paddingAll(double padding) {
-    return Padding(
-      padding: EdgeInsets.all(padding),
-      child: this,
-    );
+    return Padding(padding: EdgeInsets.all(padding), child: this);
   }
 
   /// Add custom padding
@@ -177,15 +159,9 @@ extension PaddingExtension on Widget {
   }
 
   /// Add padding symmetrically
-  Widget paddingSymmetric({
-    double horizontal = 0,
-    double vertical = 0,
-  }) {
+  Widget paddingSymmetric({double horizontal = 0, double vertical = 0}) {
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: horizontal,
-        vertical: vertical,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical),
       child: this,
     );
   }
@@ -229,10 +205,7 @@ extension PaddingExtension on Widget {
 
   /// Add background color
   Widget withBackground(Color color) {
-    return Container(
-      color: color,
-      child: this,
-    );
+    return Container(color: color, child: this);
   }
 
   /// Add decoration (border, border radius, shadow, etc.)
@@ -272,38 +245,22 @@ extension PaddingExtension on Widget {
 
   /// Add border radius
   Widget withBorderRadius(double radius) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: this,
-    );
+    return ClipRRect(borderRadius: BorderRadius.circular(radius), child: this);
   }
 
   /// Constrain dimensions
-  Widget constrained({
-    double? width,
-    double? height,
-  }) {
-    return SizedBox(
-      width: width,
-      height: height,
-      child: this,
-    );
+  Widget constrained({double? width, double? height}) {
+    return SizedBox(width: width, height: height, child: this);
   }
 
   /// Full width
   Widget fullWidth() {
-    return SizedBox(
-      width: double.infinity,
-      child: this,
-    );
+    return SizedBox(width: double.infinity, child: this);
   }
 
   /// Full height
   Widget fullHeight() {
-    return SizedBox(
-      height: double.infinity,
-      child: this,
-    );
+    return SizedBox(height: double.infinity, child: this);
   }
 
   /// Make widget scrollable
@@ -311,66 +268,42 @@ extension PaddingExtension on Widget {
     Axis scrollDirection = Axis.vertical,
     bool shrinkWrap = false,
   }) {
-    return SingleChildScrollView(
-      scrollDirection: scrollDirection,
-      child: this,
-    );
+    return SingleChildScrollView(scrollDirection: scrollDirection, child: this);
   }
 
   /// Add opacity
   Widget withOpacity(double opacity) {
-    return Opacity(
-      opacity: opacity,
-      child: this,
-    );
+    return Opacity(opacity: opacity, child: this);
   }
 
   /// Expand in Row/Column
   Widget expand({int flex = 1}) {
-    return Expanded(
-      flex: flex,
-      child: this,
-    );
+    return Expanded(flex: flex, child: this);
   }
 
   /// Make widget flexible
   Widget flexible({int flex = 1}) {
-    return Flexible(
-      flex: flex,
-      child: this,
-    );
+    return Flexible(flex: flex, child: this);
   }
 
   /// Align widget
   Widget aligned(Alignment alignment) {
-    return Align(
-      alignment: alignment,
-      child: this,
-    );
+    return Align(alignment: alignment, child: this);
   }
 
   /// Add transform
   Widget transformed(Matrix4 transform) {
-    return Transform(
-      transform: transform,
-      child: this,
-    );
+    return Transform(transform: transform, child: this);
   }
 
   /// Add visibility
   Widget visible(bool isVisible) {
-    return Visibility(
-      visible: isVisible,
-      child: this,
-    );
+    return Visibility(visible: isVisible, child: this);
   }
 
   /// Add elevation/shadow (Material widget required)
   Widget elevated(double elevation) {
-    return Material(
-      elevation: elevation,
-      child: this,
-    );
+    return Material(elevation: elevation, child: this);
   }
 }
 
@@ -429,10 +362,12 @@ class LayoutHelper {
       children: children
           .asMap()
           .entries
-          .expand((e) => [
-                e.value,
-                if (e.key < children.length - 1) SizedBox(width: spacing),
-              ])
+          .expand(
+            (e) => [
+              e.value,
+              if (e.key < children.length - 1) SizedBox(width: spacing),
+            ],
+          )
           .toList(),
     );
   }
@@ -450,10 +385,12 @@ class LayoutHelper {
       children: children
           .asMap()
           .entries
-          .expand((e) => [
-                e.value,
-                if (e.key < children.length - 1) SizedBox(height: spacing),
-              ])
+          .expand(
+            (e) => [
+              e.value,
+              if (e.key < children.length - 1) SizedBox(height: spacing),
+            ],
+          )
           .toList(),
     );
   }
@@ -506,11 +443,7 @@ class LayoutHelper {
       clipBehavior: Clip.none,
       children: [
         child,
-        Positioned(
-          right: offset.dx,
-          top: offset.dy,
-          child: badge,
-        ),
+        Positioned(right: offset.dx, top: offset.dy, child: badge),
       ],
     );
   }
@@ -666,11 +599,7 @@ class DialogHelper {
     SnackBarAction? action,
   }) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: duration,
-        action: action,
-      ),
+      SnackBar(content: Text(message), duration: duration, action: action),
     );
   }
 }

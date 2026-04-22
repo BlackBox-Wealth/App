@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/domain/entities/onboarding_step.dart';
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/presentation/providers/onboarding_providers.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/domain/entities/onboarding_step.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/presentation/providers/onboarding_providers.dart';
 
 /// App tour screen for showing users around the main features
 /// Displayed after first onboarding for returning users

@@ -1,8 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:secure_wealth_guardian/app/theme/app_theme.dart';
-import 'package:secure_wealth_guardian/core/utils/animation_utils.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
+import 'package:WealthVault/core/utils/animation_utils.dart';
 
 // ─── Models ───────────────────────────────────────────────────────────────────
 
@@ -151,6 +151,12 @@ class _CardsScreenState extends State<CardsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FB),
+      appBar: AppBar(
+        title: const Text('Cards'),
+        elevation: 0,
+        backgroundColor: const Color(0xFFF8F9FB),
+        foregroundColor: Colors.black,
+      ),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(

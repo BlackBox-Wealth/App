@@ -591,12 +591,12 @@ await alertDetectionService.checkCategoryOverspendingAlert(
 
 1. **Import the feature in your main screen**:
 ```dart
-import 'package:secure_wealth_guardian/features/alerts/presentation/screens/alerts_screen.dart';
+import 'package:WealthVault/features/alerts/presentation/screens/alerts_screen.dart';
 ```
 
 2. **Add alerts badge to app bar**:
 ```dart
-import 'package:secure_wealth_guardian/features/alerts/presentation/widgets/alert_widgets.dart';
+import 'package:WealthVault/features/alerts/presentation/widgets/alert_widgets.dart';
 
 AppBar(
   title: const Text('Dashboard'),

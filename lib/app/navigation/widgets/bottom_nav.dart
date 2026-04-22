@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
 
 class BottomNavItem {
   final String label;
@@ -37,11 +38,11 @@ class BottomNavigationWidget extends StatefulWidget {
 class _BottomNavigationWidgetState extends State<BottomNavigationWidget>
     with TickerProviderStateMixin {
   // ── Design tokens ────────────────────────────────────────────────────────
-  static const Color _primary = Color(0xFF10B981); // emerald-500
-  static const Color _primaryLight = Color(0xFFD1FAE5); // emerald-100
-  static const Color _surface = Color(0xFFFFFFFF);
-  static const Color _iconInactive = Color(0xFFBDBDBD);
-  static const Color _shadow = Color(0x1A10B981);
+  static const Color _primary = AppTheme.primaryColor;
+  static const Color _primaryLight = AppTheme.primaryUltraLight;
+  static const Color _surface = AppTheme.white;
+  static const Color _iconInactive = AppTheme.grey400;
+  static const Color _shadow = Color(0x1A1A1A2E);
 
   // ── Nav items ────────────────────────────────────────────────────────────
   static const List<BottomNavItem> items = [
@@ -132,8 +133,12 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget>
 
     // Animate the initially active tab without a visual flash
     final initial = _getActiveIndex(widget.currentRoute);
-    _controllers[initial].value = 1.0;
-    _prevActive = initial;
+    if (initial != -1) {
+      _controllers[initial].value = 1.0;
+      _prevActive = initial;
+    } else {
+      _prevActive = -1;
+    }
   }
 
   @override
@@ -141,8 +146,14 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget>
     super.didUpdateWidget(old);
     final newActive = _getActiveIndex(widget.currentRoute);
     if (newActive != _prevActive) {
-      _controllers[_prevActive].reverse();
-      _controllers[newActive].forward();
+      // Reverse previous active tab animation if it was valid
+      if (_prevActive != -1) {
+        _controllers[_prevActive].reverse();
+      }
+      // Forward new active tab animation if it's valid
+      if (newActive != -1) {
+        _controllers[newActive].forward();
+      }
       _prevActive = newActive;
     }
   }
@@ -157,14 +168,17 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget>
 
   // ── Helpers ───────────────────────────────────────────────────────────────
   int _getActiveIndex(String location) {
+    // Check for exact match first (main tab routes)
     for (int i = 0; i < items.length; i++) {
-      if (location.startsWith(items[i].route)) return i;
+      if (location == items[i].route) return i;
     }
-    return 0;
+    // If no exact match, return -1 to indicate no tab should be highlighted
+    return -1;
   }
 
   void _handleTabSelection(int index) {
-    if (index == _getActiveIndex(widget.currentRoute)) return;
+    print('🔘 Tab selected: ${items[index].label} (${items[index].route})');
+    print('📍 Current route: ${widget.currentRoute}');
     widget.onTabChanged(index, items[index].route);
   }
 
@@ -183,7 +197,8 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget>
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: List.generate(items.length, (index) {
               final item = items[index];
-              final isActive = index == activeIndex;
+              // Only mark as active if activeIndex is valid and matches
+              final isActive = activeIndex != -1 && index == activeIndex;
 
               return _NavItem(
                 item: item,
@@ -218,16 +233,14 @@ class _NavBarSurface extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(34),
         boxShadow: const [
-          // Soft ambient lift
           BoxShadow(
             color: Color(0x0F000000),
             blurRadius: 24,
             spreadRadius: 0,
             offset: Offset(0, 8),
           ),
-          // Green-tinted glow at the bottom
           BoxShadow(
-            color: Color(0x1A10B981),
+            color: Color(0x0D1A1A2E),
             blurRadius: 16,
             spreadRadius: -4,
             offset: Offset(0, 12),

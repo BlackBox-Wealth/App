@@ -102,3 +102,9 @@ abstract class SettingsRoutes {
 abstract class NotificationsRoutes {
   static const String notifications = '/notifications';
 }
+
+/// AI Features routes
+abstract class AIRoutes {
+  static const String agentic = '/agentic';
+  static const String rag = '/rag';
+}

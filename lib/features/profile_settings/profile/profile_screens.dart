@@ -2,176 +2,423 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:secure_wealth_guardian/app/di/providers.dart';
-import 'package:secure_wealth_guardian/app/theme/app_theme.dart';
-
-// ─── Models ───────────────────────────────────────────────────────────────────
-
-class UserProfileModel {
-  final String name;
-  final String email;
-  final String phoneNumber;
-  final String accountType;
-  final DateTime joinedDate;
-  final String kycStatus;
-  final int tier;
-  final double netWorth;
-
-  const UserProfileModel({
-    required this.name,
-    required this.email,
-    required this.phoneNumber,
-    required this.accountType,
-    required this.joinedDate,
-    required this.kycStatus,
-    required this.tier,
-    required this.netWorth,
-  });
-}
-
-// ─── Mock Data ────────────────────────────────────────────────────────────────
-
-final _mockProfile = UserProfileModel(
-  name: 'Nidhi',
-  email: 'nidhi@example.com',
-  phoneNumber: '+91 98765 45555',
-  accountType: 'Premium Member',
-  joinedDate: DateTime(2021, 5, 20),
-  kycStatus: 'Verified',
-  tier: 2,
-  netWorth: 4567290.49,
-);
+import 'package:WealthVault/app/di/providers.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
+import 'package:WealthVault/app/router/app_constants.dart';
+import 'package:WealthVault/shared/models/domain_models.dart';
 
 // ─── Profile Screen ───────────────────────────────────────────────────────────
 
 class ProfileScreen extends ConsumerWidget {
-  const ProfileScreen();
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final userAsync = ref.watch(currentUserProvider);
+    final profileAsync = ref.watch(userProfileProvider);
+    final themeMode = ref.watch(themeProvider);
+    final locale = ref.watch(languageProvider);
+
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Column(
-          children: [
-            // Profile Header
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: Row(
-                children: [
-                  Container(
-                    width: 64,
-                    height: 64,
-                    decoration: BoxDecoration(
-                      color: AppTheme.primaryColor.withOpacity(0.2),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      CupertinoIcons.person_alt_circle,
-                      size: 40,
-                      color: AppTheme.primaryColor,
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _mockProfile.name,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
+      backgroundColor: themeMode == ThemeMode.dark
+          ? Colors.black
+          : const Color(0xFFF8F9FB),
+      body: userAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (err, stack) => Center(child: Text('Error: $err')),
+        data: (user) {
+          if (user == null) return const Center(child: Text('Not logged in'));
+
+          return profileAsync.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (err, stack) => Center(child: Text('Error: $err')),
+            data: (profile) {
+              return SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: Column(
+                  children: [
+                    // Profile Header
+                    _buildHeader(context, user, profile),
+
+                    // Wealth & Risk Profile
+                    _ProfileSection(
+                      title: 'WEALTH PROFILE',
+                      items: [
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.chart_pie,
+                          title: 'Risk Profile',
+                          value: profile?.riskProfile ?? 'Moderate',
+                          onTap: () {},
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _mockProfile.email,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: AppTheme.grey600,
-                          ),
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.money_dollar_circle,
+                          title: 'Annual Income',
+                          value: profile?.annualIncome ?? '₹10L - ₹25L',
+                          onTap: () {},
+                        ),
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.briefcase,
+                          title: 'Occupation',
+                          value: profile?.occupation ?? 'Salaried',
+                          onTap: () {},
                         ),
                       ],
                     ),
-                  ),
-                ],
-              ),
-            ),
 
-            // Account Section
-            _ProfileSection(
-              title: 'Account',
-              items: [
-                _ProfileMenuItem(
-                  icon: CupertinoIcons.person,
-                  title: 'Manage Profile',
-                  onTap: () {},
-                ),
-                _ProfileMenuItem(
-                  icon: CupertinoIcons.lock,
-                  title: 'Password & Security',
-                  onTap: () {},
-                ),
-                _ProfileMenuItem(
-                  icon: CupertinoIcons.bell,
-                  title: 'Notifications',
-                  onTap: () {},
-                ),
-                _ProfileMenuItem(
-                  icon: CupertinoIcons.globe,
-                  title: 'Language',
-                  value: 'English',
-                  onTap: () {},
-                ),
-              ],
-            ),
+                    // Compliance & Security
+                    _ProfileSection(
+                      title: 'COMPLIANCE & SECURITY',
+                      items: [
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.checkmark_shield,
+                          title: 'KYC Status',
+                          value: user.kycStatus.status.toUpperCase(),
+                          onTap: () {},
+                        ),
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.creditcard,
+                          title: 'PAN Details',
+                          value: profile?.panNumber ?? 'ABCDE1234F',
+                          onTap: () {},
+                        ),
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.person_2,
+                          title: 'Nominee Details',
+                          value: '1 Nominee Added',
+                          onTap: () {},
+                        ),
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.lock_shield,
+                          title: 'Security Center',
+                          onTap: () =>
+                              context.push(SecurityRoutes.securityCenter),
+                        ),
+                      ],
+                    ),
 
-            // Preferences Section
-            _ProfileSection(
-              title: 'Preferences',
-              items: [
-                _ProfileMenuItem(
-                  icon: CupertinoIcons.info_circle,
-                  title: 'About Us',
-                  onTap: () {},
-                ),
-                _ProfileMenuItem(
-                  icon: CupertinoIcons.brightness,
-                  title: 'Theme',
-                  value: 'Light',
-                  onTap: () {},
-                ),
-                _ProfileMenuItem(
-                  icon: CupertinoIcons.calendar,
-                  title: 'Appointments',
-                  onTap: () {},
-                ),
-              ],
-            ),
+                    // Banking & Limits
+                    _ProfileSection(
+                      title: 'BANKING & LIMITS',
+                      items: [
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.building_2_fill,
+                          title: 'Linked Bank Accounts',
+                          value: '2 Accounts',
+                          onTap: () => context.push(MainRoutes.accounts),
+                        ),
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.gauge,
+                          title: 'Transaction Limits',
+                          onTap: () {},
+                        ),
+                      ],
+                    ),
 
-            // Support Section
-            _ProfileSection(
-              title: 'Support',
-              items: [
-                _ProfileMenuItem(
-                  icon: CupertinoIcons.question_circle,
-                  title: 'Help Center',
-                  onTap: () {},
-                ),
-              ],
-            ),
+                    // Preferences
+                    _ProfileSection(
+                      title: 'PREFERENCES',
+                      items: [
+                        // _ProfileMenuItem(
+                        //   icon: CupertinoIcons.brightness,
+                        //   title: 'Appearance',
+                        //   value: themeMode == ThemeMode.light ? 'Light' : themeMode == ThemeMode.dark ? 'Dark' : 'System',
+                        //   onTap: () => _showThemePicker(context, ref, themeMode),
+                        // ),
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.globe,
+                          title: 'Language',
+                          value: locale.languageCode == 'en'
+                              ? 'English'
+                              : 'हिंदी',
+                          onTap: () =>
+                              _showLanguagePicker(context, ref, locale),
+                        ),
+                      ],
+                    ),
 
-            const SizedBox(height: 32),
-          ],
+                    // Support
+                    _ProfileSection(
+                      title: 'SUPPORT',
+                      items: [
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.question_circle,
+                          title: 'Help & Support',
+                          onTap: () => context.push(SupportRoutes.support),
+                        ),
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.doc_text,
+                          title: 'Terms & Privacy',
+                          onTap: () {},
+                        ),
+                      ],
+                    ),
+
+                    // Logout Button
+                    Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => _handleLogout(context, ref),
+                          icon: const Icon(
+                            CupertinoIcons.arrow_right_square,
+                            size: 18,
+                          ),
+                          label: const Text('Logout'),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppTheme.dangerColor,
+                            side: const BorderSide(color: AppTheme.dangerColor),
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 32),
+                  ],
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context, User user, UserProfile? profile) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(24, 40, 24, 24),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(32),
+          bottomRight: Radius.circular(32),
         ),
+      ),
+      child: Column(
+        children: [
+          Stack(
+            children: [
+              Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: AppTheme.primaryColor.withOpacity(0.2),
+                    width: 4,
+                  ),
+                  image: DecorationImage(
+                    image: NetworkImage(user.avatar),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+              Positioned(
+                bottom: 0,
+                right: 0,
+                child: Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: const BoxDecoration(
+                    color: AppTheme.primaryColor,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    CupertinoIcons.camera_fill,
+                    size: 16,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            user.fullName,
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: AppTheme.grey900,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                '@${user.username}',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: AppTheme.grey600,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                width: 4,
+                height: 4,
+                decoration: const BoxDecoration(
+                  color: AppTheme.grey300,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'Gold Member',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: AppTheme.warningColor,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _buildHeaderStat('KYC', 'Verified', AppTheme.successColor),
+              _buildHeaderStat('Tier', 'Level 2', AppTheme.infoColor),
+              _buildHeaderStat('Score', '785', AppTheme.primaryColor),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeaderStat(String label, String value, Color color) {
+    return Column(
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 12,
+            color: AppTheme.grey500,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _showThemePicker(
+    BuildContext context,
+    WidgetRef ref,
+    ThemeMode currentMode,
+  ) {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        title: const Text('Select Appearance'),
+        actions: [
+          CupertinoActionSheetAction(
+            onPressed: () {
+              ref.read(themeProvider.notifier).setThemeMode(ThemeMode.light);
+              Navigator.pop(context);
+            },
+            child: const Text('Light'),
+          ),
+          CupertinoActionSheetAction(
+            onPressed: () {
+              ref.read(themeProvider.notifier).setThemeMode(ThemeMode.dark);
+              Navigator.pop(context);
+            },
+            child: const Text('Dark'),
+          ),
+          CupertinoActionSheetAction(
+            onPressed: () {
+              ref.read(themeProvider.notifier).setThemeMode(ThemeMode.system);
+              Navigator.pop(context);
+            },
+            child: const Text('System'),
+          ),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          onPressed: () => Navigator.pop(context),
+          isDefaultAction: true,
+          child: const Text('Cancel'),
+        ),
+      ),
+    );
+  }
+
+  void _showLanguagePicker(
+    BuildContext context,
+    WidgetRef ref,
+    Locale currentLocale,
+  ) {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        title: const Text('Select Language'),
+        actions: [
+          CupertinoActionSheetAction(
+            onPressed: () {
+              ref.read(languageProvider.notifier).setLocale('en');
+              Navigator.pop(context);
+            },
+            child: const Text('English'),
+          ),
+          CupertinoActionSheetAction(
+            onPressed: () {
+              ref.read(languageProvider.notifier).setLocale('hi');
+              Navigator.pop(context);
+            },
+            child: const Text('हिंदी (Hindi)'),
+          ),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          onPressed: () => Navigator.pop(context),
+          isDefaultAction: true,
+          child: const Text('Cancel'),
+        ),
+      ),
+    );
+  }
+
+  void _handleLogout(BuildContext context, WidgetRef ref) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Logout'),
+        content: const Text('Are you sure you want to logout?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('CANCEL'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              ref.read(authStateProvider.notifier).logout();
+              context.go(AuthRoutes.login);
+            },
+            child: const Text(
+              'LOGOUT',
+              style: TextStyle(color: AppTheme.dangerColor),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-// ─── Profile Section ─────────────────────────────────────────────────────────
+// ─── Profile Section Widget ───────────────────────────────────────────────────
 
 class _ProfileSection extends StatelessWidget {
   final String title;
@@ -185,77 +432,91 @@ class _ProfileSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+          padding: const EdgeInsets.fromLTRB(24, 32, 24, 12),
           child: Text(
             title,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppTheme.grey600,
-              letterSpacing: 0.5,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: AppTheme.grey500,
+              letterSpacing: 1.2,
             ),
           ),
         ),
-        ...items.asMap().entries.map((entry) {
-          final index = entry.key;
-          final item = entry.value;
-          final isLast = index == items.length - 1;
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.02),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            children: items.asMap().entries.map((entry) {
+              final index = entry.key;
+              final item = entry.value;
+              final isLast = index == items.length - 1;
 
-          return Column(
-            children: [
-              GestureDetector(
-                onTap: item.onTap,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 16,
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(item.icon, size: 20, color: AppTheme.grey700),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Text(
-                          item.title,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: AppTheme.grey900,
-                          ),
-                        ),
+              return Column(
+                children: [
+                  ListTile(
+                    onTap: item.onTap,
+                    leading: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: AppTheme.grey50,
+                        borderRadius: BorderRadius.circular(10),
                       ),
-                      if (item.value != null)
-                        Text(
-                          item.value!,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: AppTheme.grey600,
+                      child: Icon(item.icon, size: 20, color: AppTheme.grey700),
+                    ),
+                    title: Text(
+                      item.title,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.grey900,
+                      ),
+                    ),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (item.value != null)
+                          Text(
+                            item.value!,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppTheme.grey700,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        )
-                      else
+                        const SizedBox(width: 4),
                         Icon(
                           CupertinoIcons.chevron_right,
-                          size: 16,
+                          size: 14,
                           color: AppTheme.grey400,
                         ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ),
-              if (!isLast)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Divider(height: 1, color: AppTheme.grey100),
-                ),
-            ],
-          );
-        }).toList(),
+                  if (!isLast)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 64, right: 16),
+                      child: Divider(height: 1, color: AppTheme.grey100),
+                    ),
+                ],
+              );
+            }).toList(),
+          ),
+        ),
       ],
     );
   }
 }
-
-// ─── Profile Menu Item ────────────────────────────────────────────────────────
 
 class _ProfileMenuItem {
   final IconData icon;
@@ -269,4 +530,113 @@ class _ProfileMenuItem {
     this.value,
     required this.onTap,
   });
+}
+
+// ─── Manage Profile Screen remains same (optional: could add more fields) ────
+class ManageProfileScreen extends StatefulWidget {
+  final User user;
+  const ManageProfileScreen({super.key, required this.user});
+
+  @override
+  State<ManageProfileScreen> createState() => _ManageProfileScreenState();
+}
+
+class _ManageProfileScreenState extends State<ManageProfileScreen> {
+  late TextEditingController _nameController;
+  late TextEditingController _emailController;
+  late TextEditingController _phoneController;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(text: widget.user.fullName);
+    _emailController = TextEditingController(text: widget.user.email);
+    _phoneController = TextEditingController(text: widget.user.phoneNumber);
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Manage Profile'),
+        actions: [
+          TextButton(
+            onPressed: () {
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('Profile updated')));
+              Navigator.pop(context);
+            },
+            child: const Text(
+              'SAVE',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: AppTheme.primaryColor,
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            _buildTextField(
+              'Full Name',
+              _nameController,
+              CupertinoIcons.person,
+            ),
+            const SizedBox(height: 20),
+            _buildTextField(
+              'Email Address',
+              _emailController,
+              CupertinoIcons.mail,
+            ),
+            const SizedBox(height: 20),
+            _buildTextField(
+              'Phone Number',
+              _phoneController,
+              CupertinoIcons.phone,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTextField(
+    String label,
+    TextEditingController controller,
+    IconData icon,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: AppTheme.grey700,
+          ),
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: controller,
+          decoration: InputDecoration(
+            prefixIcon: Icon(icon, size: 20),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+          ),
+        ),
+      ],
+    );
+  }
 }

@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dartz/dartz.dart';
-import 'package:secure_wealth_guardian/core/errors/failures.dart';
-import 'package:secure_wealth_guardian/core/network/http_client.dart';
-import 'package:secure_wealth_guardian/core/utils/result.dart' hide Failure;
-import 'package:secure_wealth_guardian/features/auth/data/datasources/auth_remote_datasource.dart';
-import 'package:secure_wealth_guardian/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:WealthVault/core/errors/failures.dart';
+import 'package:WealthVault/core/network/http_client.dart';
+import 'package:WealthVault/core/utils/result.dart' hide Failure;
+import 'package:WealthVault/features/auth/data/datasources/auth_remote_datasource.dart';
+import 'package:WealthVault/features/auth/data/repositories/auth_repository_impl.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
 

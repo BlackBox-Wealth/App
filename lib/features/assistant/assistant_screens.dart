@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:secure_wealth_guardian/app/theme/app_theme.dart';
-import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
+import 'package:WealthVault/app/theme/app_theme.dart';
+import 'package:WealthVault/core/constants/ui_constants.dart';
 
 // ==================== MODELS ====================
 
@@ -206,9 +206,7 @@ class ChatLoadingIndicatorWidget extends StatelessWidget {
                   (index) => ScaleTransition(
                     scale: Tween<double>(begin: 0.5, end: 1.0).animate(
                       CurvedAnimation(
-                        parent: AlwaysStoppedAnimation(
-                          (index * 0.33) % 1.0,
-                        ),
+                        parent: AlwaysStoppedAnimation((index * 0.33) % 1.0),
                         curve: Curves.easeInOut,
                       ),
                     ),
@@ -241,10 +239,7 @@ class SuggestionChipWidget extends StatelessWidget {
   final QuickSuggestionModel suggestion;
   final VoidCallback onTap;
 
-  const SuggestionChipWidget({
-    required this.suggestion,
-    required this.onTap,
-  });
+  const SuggestionChipWidget({required this.suggestion, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -271,6 +266,120 @@ class SuggestionChipWidget extends StatelessWidget {
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
                 color: suggestion.color,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ==================== AGENTIC SCREEN ====================
+
+class AgenticScreen extends StatelessWidget {
+  const AgenticScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppTheme.grey50,
+      appBar: AppBar(
+        title: const Text('Agentic AI'),
+        backgroundColor: AppTheme.grey50,
+        foregroundColor: Colors.black,
+        elevation: 0,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: AppTheme.primaryColor.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.smart_toy_outlined, size: 48, color: AppTheme.primaryColor),
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'Agentic AI',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppTheme.grey900),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Autonomous AI agent that takes actions\non your behalf to manage your finances.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 14, color: AppTheme.grey600, height: 1.5),
+            ),
+            const SizedBox(height: 32),
+            ElevatedButton.icon(
+              onPressed: () {},
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: const Text('Start Agent'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppTheme.primaryColor,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ==================== RAG SCREEN ====================
+
+class RagScreen extends StatelessWidget {
+  const RagScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppTheme.grey50,
+      appBar: AppBar(
+        title: const Text('RAG Search'),
+        backgroundColor: AppTheme.grey50,
+        foregroundColor: Colors.black,
+        elevation: 0,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: Colors.indigo.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.manage_search_rounded, size: 48, color: Colors.indigo),
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'RAG Search',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppTheme.grey900),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Retrieval-Augmented Generation to search\nyour financial documents and history.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 14, color: AppTheme.grey600, height: 1.5),
+            ),
+            const SizedBox(height: 32),
+            ElevatedButton.icon(
+              onPressed: () {},
+              icon: const Icon(Icons.search_rounded),
+              label: const Text('Search Documents'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.indigo,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
             ),
           ],
@@ -395,7 +504,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text(
-                      'AI Assistant powered by advanced financial analytics'),
+                    'AI Assistant powered by advanced financial analytics',
+                  ),
                 ),
               );
             },
@@ -427,13 +537,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         const Text(
                           'Start Your Financial Journey',
                           style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.bold),
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         const SizedBox(height: UIConstants.spacing8),
                         const Text(
                           'Ask me anything about your finances',
-                          style:
-                              TextStyle(fontSize: 12, color: AppTheme.grey600),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppTheme.grey600,
+                          ),
                         ),
                       ],
                     ),
@@ -454,8 +568,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           // Suggestions Area
           if (_showInitialSuggestions && !_isLoading)
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: UIConstants.spacing16),
+              padding: const EdgeInsets.symmetric(
+                horizontal: UIConstants.spacing16,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -468,14 +583,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: _MockChatData.suggestions
-                          .map((suggestion) => Padding(
-                                padding: const EdgeInsets.only(
-                                    right: UIConstants.spacing8),
-                                child: SuggestionChipWidget(
-                                  suggestion: suggestion,
-                                  onTap: () => _sendMessage(suggestion.title),
-                                ),
-                              ))
+                          .map(
+                            (suggestion) => Padding(
+                              padding: const EdgeInsets.only(
+                                right: UIConstants.spacing8,
+                              ),
+                              child: SuggestionChipWidget(
+                                suggestion: suggestion,
+                                onTap: () => _sendMessage(suggestion.title),
+                              ),
+                            ),
+                          )
                           .toList(),
                     ),
                   ),
@@ -489,9 +607,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             padding: const EdgeInsets.all(UIConstants.spacing16),
             decoration: BoxDecoration(
               color: Colors.white,
-              border: Border(
-                top: BorderSide(color: AppTheme.grey200),
-              ),
+              border: Border(top: BorderSide(color: AppTheme.grey200)),
             ),
             child: Column(
               children: [
@@ -504,22 +620,28 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         decoration: InputDecoration(
                           hintText: 'Ask me anything...',
                           border: OutlineInputBorder(
-                            borderRadius:
-                                BorderRadius.circular(UIConstants.radiusMedium),
-                            borderSide:
-                                const BorderSide(color: AppTheme.grey200),
+                            borderRadius: BorderRadius.circular(
+                              UIConstants.radiusMedium,
+                            ),
+                            borderSide: const BorderSide(
+                              color: AppTheme.grey200,
+                            ),
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius:
-                                BorderRadius.circular(UIConstants.radiusMedium),
-                            borderSide:
-                                const BorderSide(color: AppTheme.grey200),
+                            borderRadius: BorderRadius.circular(
+                              UIConstants.radiusMedium,
+                            ),
+                            borderSide: const BorderSide(
+                              color: AppTheme.grey200,
+                            ),
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderRadius:
-                                BorderRadius.circular(UIConstants.radiusMedium),
-                            borderSide:
-                                const BorderSide(color: AppTheme.primaryColor),
+                            borderRadius: BorderRadius.circular(
+                              UIConstants.radiusMedium,
+                            ),
+                            borderSide: const BorderSide(
+                              color: AppTheme.primaryColor,
+                            ),
                           ),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: UIConstants.spacing12,
@@ -548,8 +670,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     Container(
                       decoration: BoxDecoration(
                         color: AppTheme.primaryColor,
-                        borderRadius:
-                            BorderRadius.circular(UIConstants.radiusMedium),
+                        borderRadius: BorderRadius.circular(
+                          UIConstants.radiusMedium,
+                        ),
                       ),
                       child: IconButton(
                         icon: _isLoading
@@ -559,7 +682,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
                                   valueColor: AlwaysStoppedAnimation<Color>(
-                                      Colors.white),
+                                    Colors.white,
+                                  ),
                                 ),
                               )
                             : const Icon(Icons.send, color: Colors.white),

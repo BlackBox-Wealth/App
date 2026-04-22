@@ -915,7 +915,7 @@ as DateTime,
 mixin _$BankAccount {
 
  String get id; String get accountNumber; String get accountType;// savings, current, salary, fd, rd, nre, nro
- String get bankName; String get bankIconUrl; String get branch; double get availableBalance; double get ledgerBalance; DateTime get lastUpdated; bool get isLinked; String get currency; String? get linkedMobileNumber; String? get accountHolderName;
+ String get bankName; String get bankIconUrl; String get branch; double get availableBalance; double get ledgerBalance; DateTime get lastUpdated; String get status; bool get isLinked; String get currency; String? get linkedMobileNumber; String? get accountHolderName;
 /// Create a copy of BankAccount
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -928,16 +928,16 @@ $BankAccountCopyWith<BankAccount> get copyWith => _$BankAccountCopyWithImpl<Bank
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BankAccount&&(identical(other.id, id) || other.id == id)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber)&&(identical(other.accountType, accountType) || other.accountType == accountType)&&(identical(other.bankName, bankName) || other.bankName == bankName)&&(identical(other.bankIconUrl, bankIconUrl) || other.bankIconUrl == bankIconUrl)&&(identical(other.branch, branch) || other.branch == branch)&&(identical(other.availableBalance, availableBalance) || other.availableBalance == availableBalance)&&(identical(other.ledgerBalance, ledgerBalance) || other.ledgerBalance == ledgerBalance)&&(identical(other.lastUpdated, lastUpdated) || other.lastUpdated == lastUpdated)&&(identical(other.isLinked, isLinked) || other.isLinked == isLinked)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.linkedMobileNumber, linkedMobileNumber) || other.linkedMobileNumber == linkedMobileNumber)&&(identical(other.accountHolderName, accountHolderName) || other.accountHolderName == accountHolderName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BankAccount&&(identical(other.id, id) || other.id == id)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber)&&(identical(other.accountType, accountType) || other.accountType == accountType)&&(identical(other.bankName, bankName) || other.bankName == bankName)&&(identical(other.bankIconUrl, bankIconUrl) || other.bankIconUrl == bankIconUrl)&&(identical(other.branch, branch) || other.branch == branch)&&(identical(other.availableBalance, availableBalance) || other.availableBalance == availableBalance)&&(identical(other.ledgerBalance, ledgerBalance) || other.ledgerBalance == ledgerBalance)&&(identical(other.lastUpdated, lastUpdated) || other.lastUpdated == lastUpdated)&&(identical(other.status, status) || other.status == status)&&(identical(other.isLinked, isLinked) || other.isLinked == isLinked)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.linkedMobileNumber, linkedMobileNumber) || other.linkedMobileNumber == linkedMobileNumber)&&(identical(other.accountHolderName, accountHolderName) || other.accountHolderName == accountHolderName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,accountNumber,accountType,bankName,bankIconUrl,branch,availableBalance,ledgerBalance,lastUpdated,isLinked,currency,linkedMobileNumber,accountHolderName);
+int get hashCode => Object.hash(runtimeType,id,accountNumber,accountType,bankName,bankIconUrl,branch,availableBalance,ledgerBalance,lastUpdated,status,isLinked,currency,linkedMobileNumber,accountHolderName);
 
 @override
 String toString() {
-  return 'BankAccount(id: $id, accountNumber: $accountNumber, accountType: $accountType, bankName: $bankName, bankIconUrl: $bankIconUrl, branch: $branch, availableBalance: $availableBalance, ledgerBalance: $ledgerBalance, lastUpdated: $lastUpdated, isLinked: $isLinked, currency: $currency, linkedMobileNumber: $linkedMobileNumber, accountHolderName: $accountHolderName)';
+  return 'BankAccount(id: $id, accountNumber: $accountNumber, accountType: $accountType, bankName: $bankName, bankIconUrl: $bankIconUrl, branch: $branch, availableBalance: $availableBalance, ledgerBalance: $ledgerBalance, lastUpdated: $lastUpdated, status: $status, isLinked: $isLinked, currency: $currency, linkedMobileNumber: $linkedMobileNumber, accountHolderName: $accountHolderName)';
 }
 
 
@@ -948,7 +948,7 @@ abstract mixin class $BankAccountCopyWith<$Res>  {
   factory $BankAccountCopyWith(BankAccount value, $Res Function(BankAccount) _then) = _$BankAccountCopyWithImpl;
 @useResult
 $Res call({
- String id, String accountNumber, String accountType, String bankName, String bankIconUrl, String branch, double availableBalance, double ledgerBalance, DateTime lastUpdated, bool isLinked, String currency, String? linkedMobileNumber, String? accountHolderName
+ String id, String accountNumber, String accountType, String bankName, String bankIconUrl, String branch, double availableBalance, double ledgerBalance, DateTime lastUpdated, String status, bool isLinked, String currency, String? linkedMobileNumber, String? accountHolderName
 });
 
 
@@ -965,7 +965,7 @@ class _$BankAccountCopyWithImpl<$Res>
 
 /// Create a copy of BankAccount
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? accountNumber = null,Object? accountType = null,Object? bankName = null,Object? bankIconUrl = null,Object? branch = null,Object? availableBalance = null,Object? ledgerBalance = null,Object? lastUpdated = null,Object? isLinked = null,Object? currency = null,Object? linkedMobileNumber = freezed,Object? accountHolderName = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? accountNumber = null,Object? accountType = null,Object? bankName = null,Object? bankIconUrl = null,Object? branch = null,Object? availableBalance = null,Object? ledgerBalance = null,Object? lastUpdated = null,Object? status = null,Object? isLinked = null,Object? currency = null,Object? linkedMobileNumber = freezed,Object? accountHolderName = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,accountNumber: null == accountNumber ? _self.accountNumber : accountNumber // ignore: cast_nullable_to_non_nullable
@@ -976,7 +976,8 @@ as String,branch: null == branch ? _self.branch : branch // ignore: cast_nullabl
 as String,availableBalance: null == availableBalance ? _self.availableBalance : availableBalance // ignore: cast_nullable_to_non_nullable
 as double,ledgerBalance: null == ledgerBalance ? _self.ledgerBalance : ledgerBalance // ignore: cast_nullable_to_non_nullable
 as double,lastUpdated: null == lastUpdated ? _self.lastUpdated : lastUpdated // ignore: cast_nullable_to_non_nullable
-as DateTime,isLinked: null == isLinked ? _self.isLinked : isLinked // ignore: cast_nullable_to_non_nullable
+as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,isLinked: null == isLinked ? _self.isLinked : isLinked // ignore: cast_nullable_to_non_nullable
 as bool,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,linkedMobileNumber: freezed == linkedMobileNumber ? _self.linkedMobileNumber : linkedMobileNumber // ignore: cast_nullable_to_non_nullable
 as String?,accountHolderName: freezed == accountHolderName ? _self.accountHolderName : accountHolderName // ignore: cast_nullable_to_non_nullable
@@ -1065,10 +1066,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String accountNumber,  String accountType,  String bankName,  String bankIconUrl,  String branch,  double availableBalance,  double ledgerBalance,  DateTime lastUpdated,  bool isLinked,  String currency,  String? linkedMobileNumber,  String? accountHolderName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String accountNumber,  String accountType,  String bankName,  String bankIconUrl,  String branch,  double availableBalance,  double ledgerBalance,  DateTime lastUpdated,  String status,  bool isLinked,  String currency,  String? linkedMobileNumber,  String? accountHolderName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BankAccount() when $default != null:
-return $default(_that.id,_that.accountNumber,_that.accountType,_that.bankName,_that.bankIconUrl,_that.branch,_that.availableBalance,_that.ledgerBalance,_that.lastUpdated,_that.isLinked,_that.currency,_that.linkedMobileNumber,_that.accountHolderName);case _:
+return $default(_that.id,_that.accountNumber,_that.accountType,_that.bankName,_that.bankIconUrl,_that.branch,_that.availableBalance,_that.ledgerBalance,_that.lastUpdated,_that.status,_that.isLinked,_that.currency,_that.linkedMobileNumber,_that.accountHolderName);case _:
   return orElse();
 
 }
@@ -1086,10 +1087,10 @@ return $default(_that.id,_that.accountNumber,_that.accountType,_that.bankName,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String accountNumber,  String accountType,  String bankName,  String bankIconUrl,  String branch,  double availableBalance,  double ledgerBalance,  DateTime lastUpdated,  bool isLinked,  String currency,  String? linkedMobileNumber,  String? accountHolderName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String accountNumber,  String accountType,  String bankName,  String bankIconUrl,  String branch,  double availableBalance,  double ledgerBalance,  DateTime lastUpdated,  String status,  bool isLinked,  String currency,  String? linkedMobileNumber,  String? accountHolderName)  $default,) {final _that = this;
 switch (_that) {
 case _BankAccount():
-return $default(_that.id,_that.accountNumber,_that.accountType,_that.bankName,_that.bankIconUrl,_that.branch,_that.availableBalance,_that.ledgerBalance,_that.lastUpdated,_that.isLinked,_that.currency,_that.linkedMobileNumber,_that.accountHolderName);case _:
+return $default(_that.id,_that.accountNumber,_that.accountType,_that.bankName,_that.bankIconUrl,_that.branch,_that.availableBalance,_that.ledgerBalance,_that.lastUpdated,_that.status,_that.isLinked,_that.currency,_that.linkedMobileNumber,_that.accountHolderName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1106,10 +1107,10 @@ return $default(_that.id,_that.accountNumber,_that.accountType,_that.bankName,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String accountNumber,  String accountType,  String bankName,  String bankIconUrl,  String branch,  double availableBalance,  double ledgerBalance,  DateTime lastUpdated,  bool isLinked,  String currency,  String? linkedMobileNumber,  String? accountHolderName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String accountNumber,  String accountType,  String bankName,  String bankIconUrl,  String branch,  double availableBalance,  double ledgerBalance,  DateTime lastUpdated,  String status,  bool isLinked,  String currency,  String? linkedMobileNumber,  String? accountHolderName)?  $default,) {final _that = this;
 switch (_that) {
 case _BankAccount() when $default != null:
-return $default(_that.id,_that.accountNumber,_that.accountType,_that.bankName,_that.bankIconUrl,_that.branch,_that.availableBalance,_that.ledgerBalance,_that.lastUpdated,_that.isLinked,_that.currency,_that.linkedMobileNumber,_that.accountHolderName);case _:
+return $default(_that.id,_that.accountNumber,_that.accountType,_that.bankName,_that.bankIconUrl,_that.branch,_that.availableBalance,_that.ledgerBalance,_that.lastUpdated,_that.status,_that.isLinked,_that.currency,_that.linkedMobileNumber,_that.accountHolderName);case _:
   return null;
 
 }
@@ -1121,7 +1122,7 @@ return $default(_that.id,_that.accountNumber,_that.accountType,_that.bankName,_t
 @JsonSerializable()
 
 class _BankAccount implements BankAccount {
-  const _BankAccount({required this.id, required this.accountNumber, required this.accountType, required this.bankName, required this.bankIconUrl, required this.branch, required this.availableBalance, required this.ledgerBalance, required this.lastUpdated, required this.isLinked, required this.currency, required this.linkedMobileNumber, required this.accountHolderName});
+  const _BankAccount({required this.id, required this.accountNumber, required this.accountType, required this.bankName, required this.bankIconUrl, required this.branch, required this.availableBalance, required this.ledgerBalance, required this.lastUpdated, required this.status, required this.isLinked, required this.currency, required this.linkedMobileNumber, required this.accountHolderName});
   factory _BankAccount.fromJson(Map<String, dynamic> json) => _$BankAccountFromJson(json);
 
 @override final  String id;
@@ -1134,6 +1135,7 @@ class _BankAccount implements BankAccount {
 @override final  double availableBalance;
 @override final  double ledgerBalance;
 @override final  DateTime lastUpdated;
+@override final  String status;
 @override final  bool isLinked;
 @override final  String currency;
 @override final  String? linkedMobileNumber;
@@ -1152,16 +1154,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BankAccount&&(identical(other.id, id) || other.id == id)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber)&&(identical(other.accountType, accountType) || other.accountType == accountType)&&(identical(other.bankName, bankName) || other.bankName == bankName)&&(identical(other.bankIconUrl, bankIconUrl) || other.bankIconUrl == bankIconUrl)&&(identical(other.branch, branch) || other.branch == branch)&&(identical(other.availableBalance, availableBalance) || other.availableBalance == availableBalance)&&(identical(other.ledgerBalance, ledgerBalance) || other.ledgerBalance == ledgerBalance)&&(identical(other.lastUpdated, lastUpdated) || other.lastUpdated == lastUpdated)&&(identical(other.isLinked, isLinked) || other.isLinked == isLinked)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.linkedMobileNumber, linkedMobileNumber) || other.linkedMobileNumber == linkedMobileNumber)&&(identical(other.accountHolderName, accountHolderName) || other.accountHolderName == accountHolderName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BankAccount&&(identical(other.id, id) || other.id == id)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber)&&(identical(other.accountType, accountType) || other.accountType == accountType)&&(identical(other.bankName, bankName) || other.bankName == bankName)&&(identical(other.bankIconUrl, bankIconUrl) || other.bankIconUrl == bankIconUrl)&&(identical(other.branch, branch) || other.branch == branch)&&(identical(other.availableBalance, availableBalance) || other.availableBalance == availableBalance)&&(identical(other.ledgerBalance, ledgerBalance) || other.ledgerBalance == ledgerBalance)&&(identical(other.lastUpdated, lastUpdated) || other.lastUpdated == lastUpdated)&&(identical(other.status, status) || other.status == status)&&(identical(other.isLinked, isLinked) || other.isLinked == isLinked)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.linkedMobileNumber, linkedMobileNumber) || other.linkedMobileNumber == linkedMobileNumber)&&(identical(other.accountHolderName, accountHolderName) || other.accountHolderName == accountHolderName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,accountNumber,accountType,bankName,bankIconUrl,branch,availableBalance,ledgerBalance,lastUpdated,isLinked,currency,linkedMobileNumber,accountHolderName);
+int get hashCode => Object.hash(runtimeType,id,accountNumber,accountType,bankName,bankIconUrl,branch,availableBalance,ledgerBalance,lastUpdated,status,isLinked,currency,linkedMobileNumber,accountHolderName);
 
 @override
 String toString() {
-  return 'BankAccount(id: $id, accountNumber: $accountNumber, accountType: $accountType, bankName: $bankName, bankIconUrl: $bankIconUrl, branch: $branch, availableBalance: $availableBalance, ledgerBalance: $ledgerBalance, lastUpdated: $lastUpdated, isLinked: $isLinked, currency: $currency, linkedMobileNumber: $linkedMobileNumber, accountHolderName: $accountHolderName)';
+  return 'BankAccount(id: $id, accountNumber: $accountNumber, accountType: $accountType, bankName: $bankName, bankIconUrl: $bankIconUrl, branch: $branch, availableBalance: $availableBalance, ledgerBalance: $ledgerBalance, lastUpdated: $lastUpdated, status: $status, isLinked: $isLinked, currency: $currency, linkedMobileNumber: $linkedMobileNumber, accountHolderName: $accountHolderName)';
 }
 
 
@@ -1172,7 +1174,7 @@ abstract mixin class _$BankAccountCopyWith<$Res> implements $BankAccountCopyWith
   factory _$BankAccountCopyWith(_BankAccount value, $Res Function(_BankAccount) _then) = __$BankAccountCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String accountNumber, String accountType, String bankName, String bankIconUrl, String branch, double availableBalance, double ledgerBalance, DateTime lastUpdated, bool isLinked, String currency, String? linkedMobileNumber, String? accountHolderName
+ String id, String accountNumber, String accountType, String bankName, String bankIconUrl, String branch, double availableBalance, double ledgerBalance, DateTime lastUpdated, String status, bool isLinked, String currency, String? linkedMobileNumber, String? accountHolderName
 });
 
 
@@ -1189,7 +1191,7 @@ class __$BankAccountCopyWithImpl<$Res>
 
 /// Create a copy of BankAccount
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? accountNumber = null,Object? accountType = null,Object? bankName = null,Object? bankIconUrl = null,Object? branch = null,Object? availableBalance = null,Object? ledgerBalance = null,Object? lastUpdated = null,Object? isLinked = null,Object? currency = null,Object? linkedMobileNumber = freezed,Object? accountHolderName = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? accountNumber = null,Object? accountType = null,Object? bankName = null,Object? bankIconUrl = null,Object? branch = null,Object? availableBalance = null,Object? ledgerBalance = null,Object? lastUpdated = null,Object? status = null,Object? isLinked = null,Object? currency = null,Object? linkedMobileNumber = freezed,Object? accountHolderName = freezed,}) {
   return _then(_BankAccount(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,accountNumber: null == accountNumber ? _self.accountNumber : accountNumber // ignore: cast_nullable_to_non_nullable
@@ -1200,7 +1202,8 @@ as String,branch: null == branch ? _self.branch : branch // ignore: cast_nullabl
 as String,availableBalance: null == availableBalance ? _self.availableBalance : availableBalance // ignore: cast_nullable_to_non_nullable
 as double,ledgerBalance: null == ledgerBalance ? _self.ledgerBalance : ledgerBalance // ignore: cast_nullable_to_non_nullable
 as double,lastUpdated: null == lastUpdated ? _self.lastUpdated : lastUpdated // ignore: cast_nullable_to_non_nullable
-as DateTime,isLinked: null == isLinked ? _self.isLinked : isLinked // ignore: cast_nullable_to_non_nullable
+as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,isLinked: null == isLinked ? _self.isLinked : isLinked // ignore: cast_nullable_to_non_nullable
 as bool,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,linkedMobileNumber: freezed == linkedMobileNumber ? _self.linkedMobileNumber : linkedMobileNumber // ignore: cast_nullable_to_non_nullable
 as String?,accountHolderName: freezed == accountHolderName ? _self.accountHolderName : accountHolderName // ignore: cast_nullable_to_non_nullable

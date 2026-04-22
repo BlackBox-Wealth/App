@@ -1,17 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:secure_wealth_guardian/core/constants/enhanced_design_system.dart';
-
-/// ============================================================================
-/// ANIMATION UTILITIES & BUILDERS
-/// ============================================================================
-/// Provides reusable animation widgets and utilities for:
-/// - Smooth page transitions
-/// - Scroll-triggered animations
-/// - Button interactions & ripple effects
-/// - List item animations
-/// - Fade & scale animations
-/// - Parallax effects
-/// ============================================================================
 
 /// Page transition animation types
 enum PageTransitionType {
@@ -90,34 +77,37 @@ class AnimatedPageRoute<T> extends PageRoute<T> {
 
       case PageTransitionType.slideLeftToRight:
         return SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(-1.0, 0.0),
-            end: Offset.zero,
-          ).animate(
-            CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-          ),
+          position:
+              Tween<Offset>(
+                begin: const Offset(-1.0, 0.0),
+                end: Offset.zero,
+              ).animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+              ),
           child: child,
         );
 
       case PageTransitionType.slideRightToLeft:
         return SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(1.0, 0.0),
-            end: Offset.zero,
-          ).animate(
-            CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-          ),
+          position:
+              Tween<Offset>(
+                begin: const Offset(1.0, 0.0),
+                end: Offset.zero,
+              ).animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+              ),
           child: child,
         );
 
       case PageTransitionType.slideBottomToTop:
         return SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0.0, 1.0),
-            end: Offset.zero,
-          ).animate(
-            CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-          ),
+          position:
+              Tween<Offset>(
+                begin: const Offset(0.0, 1.0),
+                end: Offset.zero,
+              ).animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+              ),
           child: child,
         );
 
@@ -174,22 +164,20 @@ class _ScrollAnimatedWidgetState extends State<ScrollAnimatedWidget>
   void initState() {
     super.initState();
 
-    _controller = AnimationController(
-      duration: widget.duration,
-      vsync: this,
-    );
+    _controller = AnimationController(duration: widget.duration, vsync: this);
 
     if (widget.fadeIn) {
-      _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-        CurvedAnimation(parent: _controller, curve: Curves.easeOut),
-      );
+      _fadeAnimation = Tween<double>(
+        begin: 0.0,
+        end: 1.0,
+      ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
     }
 
     if (widget.slideUp) {
-      _slideAnimation =
-          Tween<Offset>(begin: widget.offset, end: Offset.zero).animate(
-        CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-      );
+      _slideAnimation = Tween<Offset>(begin: widget.offset, end: Offset.zero)
+          .animate(
+            CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
+          );
     }
 
     Future.delayed(widget.delay, () {
@@ -214,17 +202,11 @@ class _ScrollAnimatedWidgetState extends State<ScrollAnimatedWidget>
     if (widget.slideUp) {
       return SlideTransition(
         position: _slideAnimation,
-        child: FadeTransition(
-          opacity: _fadeAnimation,
-          child: widget.child,
-        ),
+        child: FadeTransition(opacity: _fadeAnimation, child: widget.child),
       );
     }
 
-    return FadeTransition(
-      opacity: _fadeAnimation,
-      child: widget.child,
-    );
+    return FadeTransition(opacity: _fadeAnimation, child: widget.child);
   }
 }
 
@@ -296,10 +278,7 @@ class _AnimatedInteractiveButtonState extends State<AnimatedInteractiveButton>
         scale: Tween<double>(begin: 1.0, end: widget.scaleDown).animate(
           CurvedAnimation(parent: _controller, curve: Curves.easeInOutQuad),
         ),
-        child: Padding(
-          padding: widget.padding,
-          child: widget.child,
-        ),
+        child: Padding(padding: widget.padding, child: widget.child),
       ),
     );
   }
@@ -441,10 +420,8 @@ class _RotatingWidgetState extends State<RotatingWidget>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      duration: widget.duration,
-      vsync: this,
-    )..repeat();
+    _controller = AnimationController(duration: widget.duration, vsync: this)
+      ..repeat();
   }
 
   @override
@@ -511,9 +488,10 @@ class _RippleEffectState extends State<RippleEffect>
     final ripple = RippleData(
       dx: details.localPosition.dx,
       dy: details.localPosition.dy,
-      animation: Tween<double>(begin: 0.0, end: 1.0).animate(
-        CurvedAnimation(parent: _controller, curve: Curves.easeOut),
-      ),
+      animation: Tween<double>(
+        begin: 0.0,
+        end: 1.0,
+      ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut)),
     );
 
     setState(() {
@@ -546,8 +524,9 @@ class _RippleEffectState extends State<RippleEffect>
                     height: 50 + (ripple.animation.value * 150),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: widget.rippleColor
-                          .withOpacity(0.5 * (1 - ripple.animation.value)),
+                      color: widget.rippleColor.withOpacity(
+                        0.5 * (1 - ripple.animation.value),
+                      ),
                     ),
                   );
                 },
@@ -565,11 +544,7 @@ class RippleData {
   final double dy;
   final Animation<double> animation;
 
-  RippleData({
-    required this.dx,
-    required this.dy,
-    required this.animation,
-  });
+  RippleData({required this.dx, required this.dy, required this.animation});
 }
 
 /// ============================================================================
@@ -581,11 +556,8 @@ class ElasticBounce extends StatefulWidget {
   final Widget child;
   final bool animate;
 
-  const ElasticBounce({
-    Key? key,
-    required this.child,
-    this.animate = true,
-  }) : super(key: key);
+  const ElasticBounce({Key? key, required this.child, this.animate = true})
+    : super(key: key);
 
   @override
   State<ElasticBounce> createState() => _ElasticBounceState();
@@ -617,9 +589,10 @@ class _ElasticBounceState extends State<ElasticBounce>
   @override
   Widget build(BuildContext context) {
     return ScaleTransition(
-      scale: Tween<double>(begin: 0.0, end: 1.0).animate(
-        CurvedAnimation(parent: _controller, curve: Curves.elasticOut),
-      ),
+      scale: Tween<double>(
+        begin: 0.0,
+        end: 1.0,
+      ).animate(CurvedAnimation(parent: _controller, curve: Curves.elasticOut)),
       child: widget.child,
     );
   }

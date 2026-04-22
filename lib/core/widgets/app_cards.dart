@@ -1,7 +1,7 @@
 /// Production-grade card and container widgets
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
+import 'package:WealthVault/core/constants/ui_constants.dart';
 import '../../app/theme/app_theme.dart';
 
 // ==================== Standard Card ====================
@@ -35,7 +35,8 @@ class AppCard extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: borderRadius ?? UIConstants.borderRadiusLarge,
         side: BorderSide(
-          color: borderColor ??
+          color:
+              borderColor ??
               (isSelected ? AppTheme.primaryColor : AppTheme.grey200),
           width: isSelected ? 2 : 1,
         ),
@@ -94,9 +95,9 @@ class AccountCard extends StatelessWidget {
               Text(
                 accountName,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               Container(
                 padding: UIConstants.paddingHorizontalMedium,
@@ -115,9 +116,9 @@ class AccountCard extends StatelessWidget {
           Text(
             balance,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: UIConstants.spacing12),
           Text(
@@ -175,18 +176,16 @@ class TransactionCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w600),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: UIConstants.spacing4),
                 Text(
                   subtitle,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: AppTheme.grey500),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: AppTheme.grey500),
                 ),
               ],
             ),
@@ -198,19 +197,16 @@ class TransactionCard extends StatelessWidget {
               Text(
                 '${isDebit ? '-' : '+'} ₹$amount',
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: isDebit
-                          ? AppTheme.dangerColor
-                          : AppTheme.successColor,
-                    ),
+                  fontWeight: FontWeight.bold,
+                  color: isDebit ? AppTheme.dangerColor : AppTheme.successColor,
+                ),
               ),
               const SizedBox(height: UIConstants.spacing4),
               Text(
                 date,
-                style: Theme.of(context)
-                    .textTheme
-                    .labelSmall
-                    ?.copyWith(color: AppTheme.grey500),
+                style: Theme.of(
+                  context,
+                ).textTheme.labelSmall?.copyWith(color: AppTheme.grey500),
               ),
             ],
           ),
@@ -252,13 +248,16 @@ class InfoCard extends StatelessWidget {
               width: UIConstants.buttonHeightMedium,
               height: UIConstants.buttonHeightMedium,
               decoration: BoxDecoration(
-                color: (iconColor ?? AppTheme.primaryColor)
-                    .withOpacity(UIConstants.opacityLight),
+                color: (iconColor ?? AppTheme.primaryColor).withOpacity(
+                  UIConstants.opacityLight,
+                ),
                 borderRadius: UIConstants.borderRadiusMedium,
               ),
-              child: Icon(icon,
-                  color: iconColor ?? AppTheme.primaryColor,
-                  size: UIConstants.iconMedium),
+              child: Icon(
+                icon,
+                color: iconColor ?? AppTheme.primaryColor,
+                size: UIConstants.iconMedium,
+              ),
             ),
             const SizedBox(width: UIConstants.spacing12),
           ],
@@ -268,27 +267,24 @@ class InfoCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: AppTheme.grey600),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: AppTheme.grey600),
                 ),
                 const SizedBox(height: UIConstants.spacing4),
                 Text(
                   value,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(height: UIConstants.spacing4),
                   Text(
                     subtitle!,
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelSmall
-                        ?.copyWith(color: AppTheme.grey500),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelSmall?.copyWith(color: AppTheme.grey500),
                   ),
                 ],
               ],
@@ -332,8 +328,9 @@ class FeatureCard extends StatelessWidget {
                 width: UIConstants.iconXL + UIConstants.spacing8,
                 height: UIConstants.iconXL + UIConstants.spacing8,
                 decoration: BoxDecoration(
-                  color: (iconColor ?? AppTheme.primaryColor)
-                      .withOpacity(UIConstants.opacityLight),
+                  color: (iconColor ?? AppTheme.primaryColor).withOpacity(
+                    UIConstants.opacityLight,
+                  ),
                   borderRadius: UIConstants.borderRadiusMedium,
                 ),
                 child: Icon(
@@ -345,20 +342,18 @@ class FeatureCard extends StatelessWidget {
               const SizedBox(height: UIConstants.spacing12),
               Text(
                 title,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w600),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: UIConstants.spacing4),
               Text(
                 description,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(color: AppTheme.grey500),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: AppTheme.grey500),
               ),
             ],
           ),
@@ -378,9 +373,10 @@ class FeatureCard extends StatelessWidget {
                 child: const Text(
                   'Premium',
                   style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold),
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),
@@ -431,17 +427,18 @@ class _ExpandableCardState extends State<ExpandableCard> {
                 Row(
                   children: [
                     if (widget.icon != null) ...[
-                      Icon(widget.icon,
-                          size: UIConstants.iconMedium,
-                          color: AppTheme.primaryColor),
+                      Icon(
+                        widget.icon,
+                        size: UIConstants.iconMedium,
+                        color: AppTheme.primaryColor,
+                      ),
                       const SizedBox(width: UIConstants.spacing12),
                     ],
                     Text(
                       widget.title,
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w600),
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ],
                 ),

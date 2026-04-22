@@ -1,4 +1,4 @@
-import 'package:secure_wealth_guardian/features/user_engagement/onboarding/domain/entities/onboarding_step.dart';
+import 'package:WealthVault/features/user_engagement/onboarding/domain/entities/onboarding_step.dart';
 
 /// Repository for managing onboarding data and preferences
 abstract class OnboardingRepository {

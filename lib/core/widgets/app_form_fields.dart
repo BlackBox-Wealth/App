@@ -1,7 +1,7 @@
 /// Form input widgets
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
+import 'package:WealthVault/core/constants/ui_constants.dart';
 import '../../app/theme/app_theme.dart';
 
 // ==================== Text Input Field ====================
@@ -61,16 +61,17 @@ class _AppTextInputFieldState extends State<AppTextInputField> {
           children: [
             Text(
               widget.label,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             if (widget.isRequired)
               const Text(
                 ' *',
                 style: TextStyle(
-                    color: AppTheme.dangerColor, fontWeight: FontWeight.bold),
+                  color: AppTheme.dangerColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
           ],
         ),
@@ -86,22 +87,25 @@ class _AppTextInputFieldState extends State<AppTextInputField> {
           textInputAction: widget.textInputAction,
           decoration: InputDecoration(
             hintText: widget.hintText ?? 'Enter ${widget.label.toLowerCase()}',
-            prefixIcon:
-                widget.prefixIcon != null ? Icon(widget.prefixIcon) : null,
+            prefixIcon: widget.prefixIcon != null
+                ? Icon(widget.prefixIcon)
+                : null,
             suffixIcon: widget.isPassword
                 ? GestureDetector(
                     onTap: () => setState(() => _obscureText = !_obscureText),
                     child: Icon(
-                        _obscureText ? Icons.visibility_off : Icons.visibility),
+                      _obscureText ? Icons.visibility_off : Icons.visibility,
+                    ),
                   )
                 : widget.suffixIcon != null
-                    ? GestureDetector(
-                        onTap: widget.onSuffixIconPressed,
-                        child: Icon(widget.suffixIcon),
-                      )
-                    : null,
+                ? GestureDetector(
+                    onTap: widget.onSuffixIconPressed,
+                    child: Icon(widget.suffixIcon),
+                  )
+                : null,
             border: OutlineInputBorder(
-                borderRadius: UIConstants.borderRadiusMedium),
+              borderRadius: UIConstants.borderRadiusMedium,
+            ),
           ),
         ),
       ],
@@ -137,16 +141,17 @@ class CurrencyInputField extends StatelessWidget {
           children: [
             Text(
               label,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             if (isRequired)
               const Text(
                 ' *',
                 style: TextStyle(
-                    color: AppTheme.dangerColor, fontWeight: FontWeight.bold),
+                  color: AppTheme.dangerColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
           ],
         ),
@@ -163,7 +168,8 @@ class CurrencyInputField extends StatelessWidget {
             prefixText: '$currency ',
             hintText: '0.00',
             border: OutlineInputBorder(
-                borderRadius: UIConstants.borderRadiusMedium),
+              borderRadius: UIConstants.borderRadiusMedium,
+            ),
           ),
         ),
       ],
@@ -212,16 +218,17 @@ class _DatePickerFieldState extends State<DatePickerField> {
           children: [
             Text(
               widget.label,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             if (widget.isRequired)
               const Text(
                 ' *',
                 style: TextStyle(
-                    color: AppTheme.dangerColor, fontWeight: FontWeight.bold),
+                  color: AppTheme.dangerColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
           ],
         ),
@@ -231,7 +238,8 @@ class _DatePickerFieldState extends State<DatePickerField> {
             final picked = await showDatePicker(
               context: context,
               initialDate: _selectedDate ?? widget.lastDate ?? DateTime.now(),
-              firstDate: widget.firstDate ?? DateTime(DateTime.now().year - 100),
+              firstDate:
+                  widget.firstDate ?? DateTime(DateTime.now().year - 100),
               lastDate: widget.lastDate ?? DateTime.now(),
             );
             if (picked != null) {
@@ -253,10 +261,10 @@ class _DatePickerFieldState extends State<DatePickerField> {
                       ? '${_selectedDate!.day}/${_selectedDate!.month}/${_selectedDate!.year}'
                       : 'Select date',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: _selectedDate != null
-                            ? AppTheme.grey900
-                            : AppTheme.grey500,
-                      ),
+                    color: _selectedDate != null
+                        ? AppTheme.grey900
+                        : AppTheme.grey500,
+                  ),
                 ),
                 const Icon(Icons.calendar_today, color: AppTheme.primaryColor),
               ],
@@ -296,16 +304,17 @@ class PhoneNumberField extends StatelessWidget {
           children: [
             Text(
               label,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             if (isRequired)
               const Text(
                 ' *',
                 style: TextStyle(
-                    color: AppTheme.dangerColor, fontWeight: FontWeight.bold),
+                  color: AppTheme.dangerColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
           ],
         ),
@@ -320,10 +329,9 @@ class PhoneNumberField extends StatelessWidget {
               ),
               child: Text(
                 countryCode,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(fontWeight: FontWeight.w600),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
             ),
             const SizedBox(width: UIConstants.spacing8),
@@ -334,13 +342,12 @@ class PhoneNumberField extends StatelessWidget {
                 maxLength: 10,
                 validator: validator,
                 onChanged: onChanged,
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                ],
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 decoration: InputDecoration(
                   hintText: '9876543210',
                   border: OutlineInputBorder(
-                      borderRadius: UIConstants.borderRadiusMedium),
+                    borderRadius: UIConstants.borderRadiusMedium,
+                  ),
                   counterText: '',
                 ),
               ),
@@ -380,16 +387,17 @@ class PINField extends StatelessWidget {
           children: [
             Text(
               label,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             if (isRequired)
               const Text(
                 ' *',
                 style: TextStyle(
-                    color: AppTheme.dangerColor, fontWeight: FontWeight.bold),
+                  color: AppTheme.dangerColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
           ],
         ),
@@ -406,7 +414,8 @@ class PINField extends StatelessWidget {
             hintText: '•' * length,
             counterText: '',
             border: OutlineInputBorder(
-                borderRadius: UIConstants.borderRadiusMedium),
+              borderRadius: UIConstants.borderRadiusMedium,
+            ),
           ),
           onChanged: (value) {
             if (value.length == length) {
@@ -462,16 +471,17 @@ class _DropdownFieldState<T> extends State<DropdownField<T>> {
           children: [
             Text(
               widget.label,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             if (widget.isRequired)
               const Text(
                 ' *',
                 style: TextStyle(
-                    color: AppTheme.dangerColor, fontWeight: FontWeight.bold),
+                  color: AppTheme.dangerColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
           ],
         ),
@@ -487,7 +497,8 @@ class _DropdownFieldState<T> extends State<DropdownField<T>> {
           decoration: InputDecoration(
             hintText: widget.hint ?? 'Select ${widget.label.toLowerCase()}',
             border: OutlineInputBorder(
-                borderRadius: UIConstants.borderRadiusMedium),
+              borderRadius: UIConstants.borderRadiusMedium,
+            ),
           ),
         ),
       ],
@@ -550,7 +561,9 @@ class _CheckboxFieldState extends State<CheckboxField> {
           const Text(
             ' *',
             style: TextStyle(
-                color: AppTheme.dangerColor, fontWeight: FontWeight.bold),
+              color: AppTheme.dangerColor,
+              fontWeight: FontWeight.bold,
+            ),
           ),
       ],
     );
@@ -601,7 +614,9 @@ class _RadioFieldState<T> extends State<RadioField<T>> {
           const Text(
             ' *',
             style: TextStyle(
-                color: AppTheme.dangerColor, fontWeight: FontWeight.bold),
+              color: AppTheme.dangerColor,
+              fontWeight: FontWeight.bold,
+            ),
           ),
       ],
     );

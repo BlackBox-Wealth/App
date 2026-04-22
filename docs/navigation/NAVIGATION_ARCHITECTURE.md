@@ -534,7 +534,7 @@ DrawerItem(
 
 ### Update main.dart
 ```dart
-import 'package:secure_wealth_guardian/app/router/app_router.dart';
+import 'package:WealthVault/app/router/app_router.dart';
 
 void main() => runApp(const WealthVaultApp());
 
