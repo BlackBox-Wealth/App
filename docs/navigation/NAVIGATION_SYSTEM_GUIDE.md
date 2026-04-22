@@ -2,7 +2,7 @@
 
 ## Overview
 
-SecureWealth Guardian now features a modern hybrid navigation system combining:
+WealthVault Guardian now features a modern hybrid navigation system combining:
 - **Bottom Navigation Bar** (persistent, 5 primary routes)
 - **Structured Side Drawer** (complete navigation with sections)
 - **GoRouter Integration** (type-safe routing)

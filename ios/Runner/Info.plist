@@ -47,8 +47,8 @@
 	<true/>
 	<!-- Biometric Authentication Permissions for local_auth_darwin -->
 	<key>NSFaceIDUsageDescription</key>
-	<string>We use Face ID to securely unlock your SecureWealth Guardian app and authorize transactions.</string>
+	<string>We use Face ID to securely unlock your WealthVault Guardian app and authorize transactions.</string>
 	<key>NSBiometricsUsageDescription</key>
-	<string>We use biometric authentication (Face ID or Touch ID) to securely unlock your SecureWealth Guardian app and authorize transactions.</string>
+	<string>We use biometric authentication (Face ID or Touch ID) to securely unlock your WealthVault Guardian app and authorize transactions.</string>
 </dict>
 </plist>

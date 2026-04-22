@@ -1,4 +1,4 @@
-# SecureWealth Guardian - Production-Grade Flutter Fintech App
+# WealthVault Guardian - Production-Grade Flutter Fintech App
 
 ## Architecture Overview
 

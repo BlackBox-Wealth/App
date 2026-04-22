@@ -20,7 +20,7 @@ A comprehensive **first-time user navigation system** that:
 ✅ Works offline (stored locally)
 
 ### 2. **Welcome Onboarding Flow** (4 steps)
-- **Step 1**: Welcome to SecureWealth - Overview
+- **Step 1**: Welcome to WealthVault - Overview
 - **Step 2**: Smart Recommendations - AI-powered suggestions
 - **Step 3**: Track Your Progress - Analytics and monitoring
 - **Step 4**: Secure & Private - Security assurance
@@ -192,8 +192,8 @@ Navigate to /home immediately
 
 ### Onboarding Steps (First Time)
 ```
-Step 1: Welcome to SecureWealth
-  - Title: "Welcome to SecureWealth"
+Step 1: Welcome to WealthVault
+  - Title: "Welcome to WealthVault"
   - Description: "Your personal financial companion..."
   - Icon: security
   - Color: #6750A4 (purple)

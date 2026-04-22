@@ -1,7 +1,7 @@
 # WealthVault API Integration Verification Report
 
 **Report Date:** 21 April 2026  
-**Base URL Configured:** `https://api.securewealthbank.com/v1`  
+**Base URL Configured:** `https://api.WealthVaultbank.com/v1`  
 **Mock Mode:** `true` (API calls disabled, using local mock data)
 
 ---
@@ -249,16 +249,16 @@
 ```dart
 // File: lib/core/constants/app_constants.dart
 static const bool mockMode = true; // Set to false for real API
-static const String baseUrl = 'https://api.securewealthbank.com/v1';
+static const String baseUrl = 'https://api.WealthVaultbank.com/v1';
 ```
 
 **Impact:** Even where HTTP clients are used (alerts), the app may not be making real API calls if `mockMode` checks are in place.
 
 ### 2. **Base URL Mismatch** ⚠️
 - **Documentation:** `http://localhost:8000/api/v1`
-- **Code:** `https://api.securewealthbank.com/v1`
+- **Code:** `https://api.WealthVaultbank.com/v1`
 
-The documented base URL uses `localhost:8000` for development, but the code is configured for production domain `securewealthbank.com`.
+The documented base URL uses `localhost:8000` for development, but the code is configured for production domain `WealthVaultbank.com`.
 
 ### 3. **HTTP Client Configuration**
 ```dart
@@ -325,7 +325,7 @@ BaseOptions(
 5. **Fix Base URL Configuration**
    - Use environment variables for environment-specific URLs
    - For development: `http://localhost:8000/api/v1`
-   - For production: `https://api.securewealthbank.com/v1`
+   - For production: `https://api.WealthVaultbank.com/v1`
 
 ### Mid-Term Actions
 

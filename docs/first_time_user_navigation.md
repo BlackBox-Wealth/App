@@ -40,7 +40,7 @@ A **complete, production-ready first-time user navigation and onboarding system*
 ## 🎪 Five Onboarding Flows
 
 ### 1. **First-Time User Welcome** (4 steps)
-Welcome to SecureWealth → Smart Recommendations → Track Progress → Secure & Private
+Welcome to WealthVault → Smart Recommendations → Track Progress → Secure & Private
 
 ### 2. **App Tour** (5 steps)
 Dashboard → Accounts & Cards → Market Insights → Spending & Savings → Wealth Building

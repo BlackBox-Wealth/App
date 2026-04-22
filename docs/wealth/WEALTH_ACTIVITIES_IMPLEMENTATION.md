@@ -625,7 +625,7 @@ Move to next step or complete
 ✅ **Select tax-saving options** under various investment schemes  
 ✅ **Build financial habits** with reminders and tracking  
 
-**All integrated seamlessly** into the existing SecureWealth Guardian app with:
+**All integrated seamlessly** into the existing WealthVault Guardian app with:
 - Professional multi-step wizard interface
 - Comprehensive form validation
 - Real-time progress tracking

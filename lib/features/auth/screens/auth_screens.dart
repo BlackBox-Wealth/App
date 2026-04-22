@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secure_wealth_guardian/app/theme/app_theme.dart';
+import 'package:secure_wealth_guardian/app/di/providers.dart';
 import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
 import 'package:secure_wealth_guardian/core/utils/validator.dart';
 
@@ -64,9 +65,8 @@ class _OtpTimerWidgetState extends State<OtpTimerWidget> {
               ? 'Didn\'t receive OTP?'
               : 'Resend OTP in $_timeRemaining sec',
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color:
-                    _isResendEnabled ? AppTheme.primaryColor : AppTheme.grey600,
-              ),
+            color: _isResendEnabled ? AppTheme.primaryColor : AppTheme.grey600,
+          ),
         ),
         if (_isResendEnabled)
           Padding(
@@ -87,11 +87,7 @@ class AuthScreenHeader extends StatelessWidget {
   final String? subtitle;
   final Widget? illustration;
 
-  const AuthScreenHeader({
-    this.title,
-    this.subtitle,
-    this.illustration,
-  });
+  const AuthScreenHeader({this.title, this.subtitle, this.illustration});
 
   @override
   Widget build(BuildContext context) {
@@ -121,18 +117,18 @@ class AuthScreenHeader extends StatelessWidget {
             Text(
               title!,
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
               textAlign: TextAlign.center,
             ),
           if (subtitle != null) ...[
             const SizedBox(height: UIConstants.spacing8),
             Text(
               subtitle!,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Colors.white70,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: Colors.white70),
               textAlign: TextAlign.center,
             ),
           ],
@@ -209,8 +205,9 @@ class _AuthFormFieldState extends State<AuthFormField> {
           validator: widget.validator,
           decoration: InputDecoration(
             hintText: widget.hintText ?? 'Enter ${widget.label.toLowerCase()}',
-            prefixIcon:
-                widget.prefixIcon != null ? Icon(widget.prefixIcon) : null,
+            prefixIcon: widget.prefixIcon != null
+                ? Icon(widget.prefixIcon)
+                : null,
             suffixIcon: widget.obscureText
                 ? GestureDetector(
                     onTap: () => setState(() => _isObscured = !_isObscured),
@@ -319,8 +316,9 @@ class SplashScreen extends ConsumerWidget {
                       height: 100,
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius:
-                            BorderRadius.circular(UIConstants.radiusXL),
+                        borderRadius: BorderRadius.circular(
+                          UIConstants.radiusXL,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(0.2),
@@ -348,21 +346,21 @@ class SplashScreen extends ConsumerWidget {
                 child: Column(
                   children: [
                     Text(
-                      'SecureWealth',
+                      'WealthVault',
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: UIConstants.spacing4),
                     Text(
                       'Guardian',
-                      style:
-                          Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                color: Colors.white70,
-                                letterSpacing: 2,
-                                fontWeight: FontWeight.w300,
-                              ),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: Colors.white70,
+                            letterSpacing: 2,
+                            fontWeight: FontWeight.w300,
+                          ),
                     ),
                   ],
                 ),
@@ -374,9 +372,9 @@ class SplashScreen extends ConsumerWidget {
               const SizedBox(height: UIConstants.spacing24),
               Text(
                 'Smart Banking & Wealth Management',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Colors.white70,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: Colors.white70),
               ),
             ],
           ),
@@ -525,16 +523,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Text(
                 item.title,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  fontWeight: FontWeight.bold,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: UIConstants.spacing16),
               Text(
                 item.description,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppTheme.grey600,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: AppTheme.grey600),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -664,9 +662,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           children: [
                             TextSpan(
                               text: 'Create One',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
+                              style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(
                                     color: AppTheme.primaryColor,
                                     fontWeight: FontWeight.bold,
@@ -949,9 +945,7 @@ class _MpinSetupScreenState extends ConsumerState<MpinSetupScreen> {
                           Expanded(
                             child: Text(
                               'Never share your MPIN with anyone',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
+                              style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(color: AppTheme.infoColor),
                             ),
                           ),
@@ -976,9 +970,9 @@ class _MpinSetupScreenState extends ConsumerState<MpinSetupScreen> {
       _confirmMpinController.clear();
     } else {
       if (_mpinController.text != _confirmMpinController.text) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('MPINs do not match')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('MPINs do not match')));
         return;
       }
 
@@ -1039,7 +1033,7 @@ class _MpinLoginScreenState extends ConsumerState<MpinLoginScreen> {
           children: [
             AuthScreenHeader(
               title: 'Enter MPIN',
-              subtitle: 'Quick access to your SecureWealth account',
+              subtitle: 'Quick access to your WealthVault account',
               illustration: Container(
                 width: 100,
                 height: 100,
@@ -1093,12 +1087,8 @@ class _MpinLoginScreenState extends ConsumerState<MpinLoginScreen> {
                             Expanded(
                               child: Text(
                                 'Too many failed attempts. Try again later.',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(
-                                      color: AppTheme.dangerColor,
-                                    ),
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(color: AppTheme.dangerColor),
                               ),
                             ),
                           ],
@@ -1111,12 +1101,12 @@ class _MpinLoginScreenState extends ConsumerState<MpinLoginScreen> {
                         ),
                         child: Text(
                           'Attempts remaining: ${3 - _failedAttempts}',
-                          style:
-                              Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: _failedAttempts >= 2
-                                        ? AppTheme.warningColor
-                                        : AppTheme.grey600,
-                                  ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: _failedAttempts >= 2
+                                    ? AppTheme.warningColor
+                                    : AppTheme.grey600,
+                              ),
                         ),
                       ),
                     const SizedBox(height: UIConstants.spacing32),
@@ -1160,7 +1150,7 @@ class _MpinLoginScreenState extends ConsumerState<MpinLoginScreen> {
       if (_mpinController.text == '1234') {
         if (mounted) {
           _failedAttempts = 0;
-          context.go('/dashboard');
+          context.go('/home');
         }
       } else {
         setState(() => _failedAttempts++);
@@ -1176,9 +1166,9 @@ class _MpinLoginScreenState extends ConsumerState<MpinLoginScreen> {
           }
         } else {
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Invalid MPIN')),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('Invalid MPIN')));
           }
         }
         setState(() => _isProcessing = false);
@@ -1289,10 +1279,8 @@ class _BiometricSetupScreenState extends ConsumerState<BiometricSetupScreen> {
                         Expanded(
                           child: Text(
                             'Your biometric data is never sent to servers',
-                            style:
-                                Theme.of(context).textTheme.bodySmall?.copyWith(
-                                      color: AppTheme.successColor,
-                                    ),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: AppTheme.successColor),
                           ),
                         ),
                       ],
@@ -1324,17 +1312,11 @@ class _BiometricSetupScreenState extends ConsumerState<BiometricSetupScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
               const SizedBox(height: UIConstants.spacing2),
               Text(
                 description,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppTheme.grey600,
-                ),
+                style: const TextStyle(fontSize: 12, color: AppTheme.grey600),
               ),
             ],
           ),
@@ -1350,7 +1332,16 @@ class _BiometricSetupScreenState extends ConsumerState<BiometricSetupScreen> {
       await Future.delayed(const Duration(seconds: 2));
 
       if (mounted) {
-        context.go('/dashboard');
+        // Save session before navigating to dashboard
+        final sessionManager = ref.read(sessionManagerProvider);
+        await sessionManager.saveSession(
+          userId: 'user_001',
+          token: 'mock_token_${DateTime.now().millisecondsSinceEpoch}',
+        );
+
+        if (mounted) {
+          context.go('/home');
+        }
       }
     } catch (e) {
       if (mounted) {
@@ -1363,6 +1354,424 @@ class _BiometricSetupScreenState extends ConsumerState<BiometricSetupScreen> {
   }
 
   void _skipBiometricSetup() {
-    context.go('/dashboard');
+    // Save session before navigating to dashboard
+    final sessionManager = ref.read(sessionManagerProvider);
+    sessionManager.saveSession(
+      userId: 'user_001',
+      token: 'mock_token_${DateTime.now().millisecondsSinceEpoch}',
+    );
+
+    // Navigate without awaiting
+    context.go('/home');
+  }
+}
+
+// ==================== FORGOT PASSWORD SCREEN ====================
+
+class ForgotPasswordScreen extends ConsumerStatefulWidget {
+  const ForgotPasswordScreen();
+
+  @override
+  ConsumerState<ForgotPasswordScreen> createState() =>
+      _ForgotPasswordScreenState();
+}
+
+class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  late final TextEditingController _phoneController;
+  bool _isProcessing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _phoneController = TextEditingController(text: '9876543210');
+  }
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            AuthScreenHeader(
+              title: 'Reset Password',
+              subtitle: 'Enter your phone number to reset your password',
+              illustration: Container(
+                width: 70,
+                height: 70,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(UIConstants.radiusXL),
+                ),
+                child: const Icon(
+                  Icons.lock_reset,
+                  size: 40,
+                  color: AppTheme.primaryColor,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(UIConstants.spacing24),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AuthFormField(
+                      label: 'Phone Number',
+                      controller: _phoneController,
+                      hintText: '9876543210',
+                      keyboardType: TextInputType.phone,
+                      validator: (value) => Validator.validatePhone(value),
+                      isRequired: true,
+                    ),
+                    const SizedBox(height: UIConstants.spacing32),
+                    AuthActionButton(
+                      label: 'Send Reset Link',
+                      onPressed: _handleForgotPassword,
+                      isLoading: _isProcessing,
+                    ),
+                    const SizedBox(height: UIConstants.spacing16),
+                    Center(
+                      child: TextButton(
+                        onPressed: () => context.go('/login'),
+                        child: const Text('Back to Login'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _handleForgotPassword() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _isProcessing = true);
+    try {
+      await Future.delayed(const Duration(seconds: 2));
+      if (mounted) {
+        context.go('/otp-verification', extra: _phoneController.text);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Failed: ${e.toString()}')));
+        setState(() => _isProcessing = false);
+      }
+    }
+  }
+}
+
+// ==================== FORGOT USERNAME SCREEN ====================
+
+class ForgotUsernameScreen extends ConsumerStatefulWidget {
+  const ForgotUsernameScreen();
+
+  @override
+  ConsumerState<ForgotUsernameScreen> createState() =>
+      _ForgotUsernameScreenState();
+}
+
+class _ForgotUsernameScreenState extends ConsumerState<ForgotUsernameScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  late final TextEditingController _phoneController;
+  bool _isProcessing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _phoneController = TextEditingController(text: '9876543210');
+  }
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            AuthScreenHeader(
+              title: 'Recover Username',
+              subtitle: 'Enter your phone number to recover your username',
+              illustration: Container(
+                width: 70,
+                height: 70,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(UIConstants.radiusXL),
+                ),
+                child: const Icon(
+                  Icons.person_search,
+                  size: 40,
+                  color: AppTheme.primaryColor,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(UIConstants.spacing24),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AuthFormField(
+                      label: 'Phone Number',
+                      controller: _phoneController,
+                      hintText: '9876543210',
+                      keyboardType: TextInputType.phone,
+                      validator: (value) => Validator.validatePhone(value),
+                      isRequired: true,
+                    ),
+                    const SizedBox(height: UIConstants.spacing32),
+                    AuthActionButton(
+                      label: 'Recover Username',
+                      onPressed: _handleForgotUsername,
+                      isLoading: _isProcessing,
+                    ),
+                    const SizedBox(height: UIConstants.spacing16),
+                    Center(
+                      child: TextButton(
+                        onPressed: () => context.go('/login'),
+                        child: const Text('Back to Login'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _handleForgotUsername() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _isProcessing = true);
+    try {
+      await Future.delayed(const Duration(seconds: 2));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Username: sa**ju (check SMS)')),
+        );
+        setState(() => _isProcessing = false);
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isProcessing = false);
+      }
+    }
+  }
+}
+
+// ==================== DEVICE VERIFICATION SCREEN ====================
+
+class DeviceVerificationScreen extends ConsumerStatefulWidget {
+  const DeviceVerificationScreen();
+
+  @override
+  ConsumerState<DeviceVerificationScreen> createState() =>
+      _DeviceVerificationScreenState();
+}
+
+class _DeviceVerificationScreenState
+    extends ConsumerState<DeviceVerificationScreen> {
+  bool _isProcessing = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            AuthScreenHeader(
+              title: 'Verify Device',
+              subtitle: 'Complete verification to continue',
+              illustration: Container(
+                width: 70,
+                height: 70,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(UIConstants.radiusXL),
+                ),
+                child: const Icon(
+                  Icons.verified_user,
+                  size: 40,
+                  color: AppTheme.primaryColor,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(UIConstants.spacing24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(UIConstants.spacing16),
+                    decoration: BoxDecoration(
+                      color: AppTheme.infoColor.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(
+                        UIConstants.radiusMedium,
+                      ),
+                      border: Border.all(color: AppTheme.infoColor),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'New device detected:',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        const SizedBox(height: UIConstants.spacing8),
+                        Text(
+                          'Device: iPhone 14',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        Text(
+                          'OS: iOS 17.4',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        Text(
+                          'IP: 192.168.1.1',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: UIConstants.spacing32),
+                  AuthActionButton(
+                    label: 'Verify with OTP',
+                    onPressed: _isProcessing
+                        ? null
+                        : () {
+                            context.go('/otp-verification');
+                          },
+                    isLoading: _isProcessing,
+                  ),
+                  const SizedBox(height: UIConstants.spacing16),
+                  Center(
+                    child: TextButton(
+                      onPressed: () => context.go('/login'),
+                      child: const Text('Cancel'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ==================== CAPTCHA VERIFICATION SCREEN ====================
+
+class CaptchaVerificationScreen extends ConsumerStatefulWidget {
+  const CaptchaVerificationScreen();
+
+  @override
+  ConsumerState<CaptchaVerificationScreen> createState() =>
+      _CaptchaVerificationScreenState();
+}
+
+class _CaptchaVerificationScreenState
+    extends ConsumerState<CaptchaVerificationScreen> {
+  bool _isProcessing = false;
+  bool _captchaVerified = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            AuthScreenHeader(
+              title: 'Verify You\'re Human',
+              subtitle: 'Complete the CAPTCHA to continue',
+              illustration: Container(
+                width: 70,
+                height: 70,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(UIConstants.radiusXL),
+                ),
+                child: const Icon(
+                  Icons.security,
+                  size: 40,
+                  color: AppTheme.primaryColor,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(UIConstants.spacing24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(UIConstants.spacing24),
+                    decoration: BoxDecoration(
+                      color: AppTheme.grey100,
+                      borderRadius: BorderRadius.circular(
+                        UIConstants.radiusMedium,
+                      ),
+                      border: Border.all(color: AppTheme.grey300),
+                    ),
+                    child: Center(
+                      child: Column(
+                        children: [
+                          const Text(
+                            'reCAPTCHA',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(height: UIConstants.spacing16),
+                          Checkbox(
+                            value: _captchaVerified,
+                            onChanged: (value) {
+                              setState(() => _captchaVerified = value ?? false);
+                            },
+                          ),
+                          const SizedBox(height: UIConstants.spacing8),
+                          const Text(
+                            'I\'m not a robot',
+                            style: TextStyle(fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: UIConstants.spacing32),
+                  AuthActionButton(
+                    label: 'Verify',
+                    onPressed: !_captchaVerified
+                        ? null
+                        : () {
+                            context.go('/login');
+                          },
+                    isLoading: _isProcessing,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

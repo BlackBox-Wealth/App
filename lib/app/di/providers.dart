@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:secure_wealth_guardian/shared/models/domain_models.dart';
 import '../../core/network/http_client.dart';
 import '../../core/storage/secure_storage_service.dart';
+import '../../core/storage/session_manager.dart';
 import '../../shared/mock_repositories/mock_repositories.dart';
 import '../../shared/repositories/repository_interfaces.dart';
 
@@ -17,10 +20,28 @@ final secureStorageProvider = Provider<SecureStorageService>((ref) {
   return MockSecureStorageService();
 });
 
+final flutterSecureStorageProvider = Provider<FlutterSecureStorage>((ref) {
+  return const FlutterSecureStorage();
+});
+
+final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
+  throw UnimplementedError('SharedPreferences must be overridden in main.dart');
+});
+
+final sessionManagerProvider = Provider<SessionManager>((ref) {
+  return SessionManager(
+    ref.watch(flutterSecureStorageProvider),
+    ref.watch(sharedPreferencesProvider),
+  );
+});
+
 // ==================== Mock Repository Providers ====================
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return MockAuthRepository(ref.watch(secureStorageProvider));
+  return MockAuthRepository(
+    ref.watch(secureStorageProvider),
+    ref.watch(sessionManagerProvider),
+  );
 });
 
 final accountsRepositoryProvider = Provider<AccountsRepository>((ref) {
@@ -267,10 +288,14 @@ class AuthNotifier extends AsyncNotifier<User?> {
 
   Future<void> logout() async {
     state = const AsyncValue.loading();
+    final sessionManager = ref.read(sessionManagerProvider);
     final result = await _repository.logout();
     result.fold(
       (failure) => state = const AsyncValue.data(null),
-      (_) => state = const AsyncValue.data(null),
+      (_) {
+        sessionManager.clearSession();
+        state = const AsyncValue.data(null);
+      },
     );
   }
 }

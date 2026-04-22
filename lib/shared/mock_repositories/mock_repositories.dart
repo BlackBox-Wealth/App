@@ -10,13 +10,19 @@ const uuid = Uuid();
 
 class MockAuthRepository implements AuthRepository {
   final secureStorage;
+  final sessionManager;
 
-  MockAuthRepository(this.secureStorage);
+  MockAuthRepository(this.secureStorage, this.sessionManager);
 
   @override
   Future<Either<Failure, User>> loginWithPhone(String phoneNumber) async {
     await Future.delayed(Duration(seconds: 1));
-    return Right(_createMockUser());
+    final user = _createMockUser();
+    await sessionManager.saveSession(
+      userId: user.id,
+      token: 'mock_token_${DateTime.now().millisecondsSinceEpoch}',
+    );
+    return Right(user);
   }
 
   @override
@@ -52,6 +58,7 @@ class MockAuthRepository implements AuthRepository {
   @override
   Future<Either<Failure, void>> logout() async {
     await Future.delayed(Duration(milliseconds: 300));
+    await sessionManager.clearSession();
     return Right(null);
   }
 
@@ -74,23 +81,23 @@ class MockAuthRepository implements AuthRepository {
   }
 
   User _createMockUser() => User(
-        id: uuid.v4(),
-        phoneNumber: '+91 9876543210',
-        email: 'user@securewealthbank.com',
-        fullName: 'Rajesh Kumar',
-        username: 'rajesh.kumar',
-        avatar: 'https://via.placeholder.com/150',
-        kycStatus: KycStatus(
-          status: 'completed',
-          lastUpdated: DateTime.now(),
-          verificationDocument: 'aadhar_verified',
-        ),
-        createdAt: DateTime(2023, 1, 15),
-        isKycVerified: true,
-        isBiometricEnabled: true,
-        isSimBinding: true,
-        userMode: UserMode.retail,
-      );
+    id: uuid.v4(),
+    phoneNumber: '+91 9876543210',
+    email: 'user@WealthVaultbank.com',
+    fullName: 'Rajesh Kumar',
+    username: 'rajesh.kumar',
+    avatar: 'https://via.placeholder.com/150',
+    kycStatus: KycStatus(
+      status: 'completed',
+      lastUpdated: DateTime.now(),
+      verificationDocument: 'aadhar_verified',
+    ),
+    createdAt: DateTime(2023, 1, 15),
+    isKycVerified: true,
+    isBiometricEnabled: true,
+    isSimBinding: true,
+    userMode: UserMode.retail,
+  );
 }
 
 // ==================== Mock Accounts Repository ====================
@@ -104,7 +111,7 @@ class MockAccountsRepository implements AccountsRepository {
         id: uuid.v4(),
         accountNumber: '****2345',
         accountType: 'savings',
-        bankName: 'SecureWealth Bank',
+        bankName: 'WealthVault Bank',
         bankIconUrl: 'https://via.placeholder.com/48',
         branch: 'Bangalore',
         availableBalance: 524500.00,
@@ -158,7 +165,7 @@ class MockAccountsRepository implements AccountsRepository {
         id: accountId,
         accountNumber: '****2345',
         accountType: 'savings',
-        bankName: 'SecureWealth Bank',
+        bankName: 'WealthVault Bank',
         bankIconUrl: 'https://via.placeholder.com/48',
         branch: 'Bangalore',
         availableBalance: 524500.00,
@@ -180,12 +187,12 @@ class MockAccountsRepository implements AccountsRepository {
 
   @override
   Future<Either<Failure, List<LinkedInstitution>>>
-      getLinkedInstitutions() async {
+  getLinkedInstitutions() async {
     await Future.delayed(Duration(milliseconds: 500));
     return Right([
       LinkedInstitution(
         id: uuid.v4(),
-        bankName: 'SecureWealth Bank',
+        bankName: 'WealthVault Bank',
         bankCode: 'SWEALTH',
         bankIconUrl: 'https://via.placeholder.com/48',
         linkedAccountsCount: 1,
@@ -755,40 +762,39 @@ class MockGoalsRepository implements GoalsRepository {
   Future<Either<Failure, List<Goal>>> getAllGoals() => _future([]);
   @override
   Future<Either<Failure, Goal>> getGoalDetails(String goalId) => _future(
-        Goal(
-          id: '',
-          title: '',
-          category: '',
-          targetAmount: 0,
-          savedAmount: 0,
-          targetDate: DateTime.now(),
-          createdDate: DateTime.now(),
-          status: '',
-          suggestedMonthlySavings: null,
-          successProbability: null,
-        ),
-      );
+    Goal(
+      id: '',
+      title: '',
+      category: '',
+      targetAmount: 0,
+      savedAmount: 0,
+      targetDate: DateTime.now(),
+      createdDate: DateTime.now(),
+      status: '',
+      suggestedMonthlySavings: null,
+      successProbability: null,
+    ),
+  );
   @override
   Future<Either<Failure, Goal>> createGoal(
     String title,
     String category,
     double targetAmount,
     DateTime targetDate,
-  ) =>
-      _future(
-        Goal(
-          id: '',
-          title: '',
-          category: '',
-          targetAmount: 0,
-          savedAmount: 0,
-          targetDate: DateTime.now(),
-          createdDate: DateTime.now(),
-          status: '',
-          suggestedMonthlySavings: null,
-          successProbability: null,
-        ),
-      );
+  ) => _future(
+    Goal(
+      id: '',
+      title: '',
+      category: '',
+      targetAmount: 0,
+      savedAmount: 0,
+      targetDate: DateTime.now(),
+      createdDate: DateTime.now(),
+      status: '',
+      suggestedMonthlySavings: null,
+      successProbability: null,
+    ),
+  );
   @override
   Future<Either<Failure, void>> updateGoal(String goalId, Goal updatedGoal) =>
       _future(null);
@@ -798,8 +804,7 @@ class MockGoalsRepository implements GoalsRepository {
   Future<Either<Failure, Map<String, dynamic>>> getWhatIfSimulation(
     String goalId,
     double monthlyInvestment,
-  ) =>
-      _future({});
+  ) => _future({});
 }
 
 class MockInsightsRepository implements InsightsRepository {
@@ -810,21 +815,20 @@ class MockInsightsRepository implements InsightsRepository {
       _future([]);
   @override
   Future<Either<Failure, SpendingAnalysis>> getSpendingAnalysis() => _future(
-        SpendingAnalysis(
-          currentMonthTotal: 0,
-          previousMonthTotal: 0,
-          changePercent: 0,
-          categoryBreakdown: {},
-          topCategories: [],
-          recurringTransactions: [],
-          anomalies: [],
-        ),
-      );
+    SpendingAnalysis(
+      currentMonthTotal: 0,
+      previousMonthTotal: 0,
+      changePercent: 0,
+      categoryBreakdown: {},
+      topCategories: [],
+      recurringTransactions: [],
+      anomalies: [],
+    ),
+  );
   @override
   Future<Either<Failure, String>> explainRecommendation(
     String recommendationId,
-  ) =>
-      _future('');
+  ) => _future('');
   @override
   Future<Either<Failure, Insight>> getInsightDetails(String insightId) =>
       _future(
@@ -845,20 +849,20 @@ class MockInsightsRepository implements InsightsRepository {
 class MockMarketsRepository implements MarketsRepository {
   @override
   Future<Either<Failure, MarketSnapshot>> getMarketSnapshot() => _future(
-        MarketSnapshot(
-          sensexValue: '68000',
-          sensexChange: 250,
-          sensexChangePercent: 0.37,
-          niftyValue: '20500',
-          niftyChange: 75,
-          niftyChangePercent: 0.37,
-          bankNiftyValue: '45000',
-          bankNiftyChange: 200,
-          bankNiftyChangePercent: 0.45,
-          timestamp: DateTime.now(),
-          sectorIndices: [],
-        ),
-      );
+    MarketSnapshot(
+      sensexValue: '68000',
+      sensexChange: 250,
+      sensexChangePercent: 0.37,
+      niftyValue: '20500',
+      niftyChange: 75,
+      niftyChangePercent: 0.37,
+      bankNiftyValue: '45000',
+      bankNiftyChange: 200,
+      bankNiftyChangePercent: 0.45,
+      timestamp: DateTime.now(),
+      sectorIndices: [],
+    ),
+  );
   @override
   Future<Either<Failure, List<MarketTrend>>> getTrends() => _future([]);
   @override
@@ -878,8 +882,7 @@ class MockMarketsRepository implements MarketsRepository {
   @override
   Future<Either<Failure, List<MarketTrend>>> getTrendsByCategory(
     String category,
-  ) =>
-      _future([]);
+  ) => _future([]);
 }
 
 class MockStockRepository implements StockRepository {
@@ -922,41 +925,39 @@ class MockAssetsRepository implements AssetsRepository {
   Future<Either<Failure, List<Asset>>> getAllAssets() => _future([]);
   @override
   Future<Either<Failure, Asset>> getAssetDetails(String assetId) => _future(
-        Asset(
-          id: '',
-          type: '',
-          name: '',
-          description: '',
-          currentValue: 0,
-          valuationDate: DateTime.now(),
-          valuationHistory: [],
-          documentUrl: null,
-        ),
-      );
+    Asset(
+      id: '',
+      type: '',
+      name: '',
+      description: '',
+      currentValue: 0,
+      valuationDate: DateTime.now(),
+      valuationHistory: [],
+      documentUrl: null,
+    ),
+  );
   @override
   Future<Either<Failure, Asset>> createAsset(
     String type,
     String name,
     double value,
-  ) =>
-      _future(
-        Asset(
-          id: '',
-          type: '',
-          name: '',
-          description: '',
-          currentValue: 0,
-          valuationDate: DateTime.now(),
-          valuationHistory: [],
-          documentUrl: null,
-        ),
-      );
+  ) => _future(
+    Asset(
+      id: '',
+      type: '',
+      name: '',
+      description: '',
+      currentValue: 0,
+      valuationDate: DateTime.now(),
+      valuationHistory: [],
+      documentUrl: null,
+    ),
+  );
   @override
   Future<Either<Failure, void>> updateAssetValue(
     String assetId,
     double newValue,
-  ) =>
-      _future(null);
+  ) => _future(null);
   @override
   Future<Either<Failure, void>> deleteAsset(String assetId) => _future(null);
   @override
@@ -983,28 +984,26 @@ class MockAssetsRepository implements AssetsRepository {
     String type,
     String lenderName,
     double amount,
-  ) =>
-      _future(
-        Liability(
-          id: '',
-          type: '',
-          lenderName: '',
-          principalAmount: 0,
-          outstandingAmount: 0,
-          monthlyEmi: 0,
-          interestRate: 0,
-          startDate: DateTime.now(),
-          maturityDate: DateTime.now(),
-          remainingMonths: 0,
-          status: '',
-        ),
-      );
+  ) => _future(
+    Liability(
+      id: '',
+      type: '',
+      lenderName: '',
+      principalAmount: 0,
+      outstandingAmount: 0,
+      monthlyEmi: 0,
+      interestRate: 0,
+      startDate: DateTime.now(),
+      maturityDate: DateTime.now(),
+      remainingMonths: 0,
+      status: '',
+    ),
+  );
   @override
   Future<Either<Failure, void>> updateLiability(
     String liabilityId,
     Liability updated,
-  ) =>
-      _future(null);
+  ) => _future(null);
   @override
   Future<Either<Failure, void>> deleteLiability(String liabilityId) =>
       _future(null);
@@ -1013,18 +1012,18 @@ class MockAssetsRepository implements AssetsRepository {
 class MockTaxRepository implements TaxRepository {
   @override
   Future<Either<Failure, TaxSummary>> getTaxSummary() => _future(
-        TaxSummary(
-          totalIncome: 0,
-          taxableIncome: 0,
-          estimatedTax: 0,
-          opportunities: [],
-          documents: [],
-          calculatedAt: DateTime.now(),
-        ),
-      );
+    TaxSummary(
+      totalIncome: 0,
+      taxableIncome: 0,
+      estimatedTax: 0,
+      opportunities: [],
+      documents: [],
+      calculatedAt: DateTime.now(),
+    ),
+  );
   @override
   Future<Either<Failure, List<TaxSavingOpportunity>>>
-      getTaxSavingOpportunities() => _future([]);
+  getTaxSavingOpportunities() => _future([]);
   @override
   Future<Either<Failure, String>> downloadTaxReport() => _future('');
 }
@@ -1041,19 +1040,18 @@ class MockSecurityRepository implements SecurityRepository {
   @override
   Future<Either<Failure, TrustedDevice>> registerTrustedDevice(
     String deviceId,
-  ) =>
-      _future(
-        TrustedDevice(
-          id: '',
-          deviceId: '',
-          deviceName: '',
-          deviceType: '',
-          registeredDate: DateTime.now(),
-          lastUsedDate: DateTime.now(),
-          isTrusted: false,
-          isCurrentDevice: false,
-        ),
-      );
+  ) => _future(
+    TrustedDevice(
+      id: '',
+      deviceId: '',
+      deviceName: '',
+      deviceType: '',
+      registeredDate: DateTime.now(),
+      lastUsedDate: DateTime.now(),
+      isTrusted: false,
+      isCurrentDevice: false,
+    ),
+  );
   @override
   Future<Either<Failure, void>> removeTrustedDevice(String deviceId) =>
       _future(null);
@@ -1061,19 +1059,18 @@ class MockSecurityRepository implements SecurityRepository {
   Future<Either<Failure, RiskAssessment>> assessRisk(
     String action,
     Map<String, dynamic> parameters,
-  ) =>
-      _future(
-        RiskAssessment(
-          id: '',
-          action: '',
-          riskScore: 0,
-          riskLevel: 'LOW',
-          riskFactors: [],
-          humanReadableReason: '',
-          recommendedAction: '',
-          assessedAt: DateTime.now(),
-        ),
-      );
+  ) => _future(
+    RiskAssessment(
+      id: '',
+      action: '',
+      riskScore: 0,
+      riskLevel: 'LOW',
+      riskFactors: [],
+      humanReadableReason: '',
+      recommendedAction: '',
+      assessedAt: DateTime.now(),
+    ),
+  );
   @override
   Future<Either<Failure, void>> reportFraud(String description) =>
       _future(null);
@@ -1090,34 +1087,33 @@ class MockNotificationsRepository implements NotificationsRepository {
   @override
   Future<Either<Failure, void>> updatePreferences(
     Map<String, bool> preferences,
-  ) =>
-      _future(null);
+  ) => _future(null);
 }
 
 class MockProfileRepository implements ProfileRepository {
   @override
   Future<Either<Failure, UserProfile>> getUserProfile() => _future(
-        UserProfile(
-          userId: '',
-          phoneNumber: '',
-          email: '',
-          fullName: '',
-          panNumber: null,
-          aadharNumber: null,
-          address: null,
-          city: null,
-          state: null,
-          pinCode: null,
-          dateOfBirth: null,
-          gender: null,
-          occupation: null,
-          annualIncome: null,
-          riskProfile: null,
-          consentProvided: false,
-          aiUsageConsent: false,
-          lastUpdated: DateTime.now(),
-        ),
-      );
+    UserProfile(
+      userId: '',
+      phoneNumber: '',
+      email: '',
+      fullName: '',
+      panNumber: null,
+      aadharNumber: null,
+      address: null,
+      city: null,
+      state: null,
+      pinCode: null,
+      dateOfBirth: null,
+      gender: null,
+      occupation: null,
+      annualIncome: null,
+      riskProfile: null,
+      consentProvided: false,
+      aiUsageConsent: false,
+      lastUpdated: DateTime.now(),
+    ),
+  );
   @override
   Future<Either<Failure, void>> updateUserProfile(UserProfile profile) =>
       _future(null);
@@ -1125,8 +1121,7 @@ class MockProfileRepository implements ProfileRepository {
   Future<Either<Failure, void>> changePassword(
     String oldPassword,
     String newPassword,
-  ) =>
-      _future(null);
+  ) => _future(null);
   @override
   Future<Either<Failure, void>> changeMpin(String oldMpin, String newMpin) =>
       _future(null);
@@ -1161,21 +1156,20 @@ class MockSupportRepository implements SupportRepository {
     String title,
     String description,
     String category,
-  ) =>
-      _future(
-        SupportTicket(
-          id: '',
-          title: '',
-          description: '',
-          category: '',
-          priority: '',
-          status: '',
-          createdAt: DateTime.now(),
-          updatedAt: null,
-          resolution: null,
-          attachments: [],
-        ),
-      );
+  ) => _future(
+    SupportTicket(
+      id: '',
+      title: '',
+      description: '',
+      category: '',
+      priority: '',
+      status: '',
+      createdAt: DateTime.now(),
+      updatedAt: null,
+      resolution: null,
+      attachments: [],
+    ),
+  );
   @override
   Future<Either<Failure, void>> updateTicket(String ticketId, String update) =>
       _future(null);
@@ -1188,23 +1182,21 @@ class MockAssistantRepository implements AssistantRepository {
   Future<Either<Failure, ChatMessage>> sendMessage(
     String message,
     String sessionId,
-  ) =>
-      _future(
-        ChatMessage(
-          id: '',
-          sessionId: '',
-          text: '',
-          role: '',
-          timestamp: DateTime.now(),
-          sourceReferences: null,
-          isSensitiveDataMasked: false,
-        ),
-      );
+  ) => _future(
+    ChatMessage(
+      id: '',
+      sessionId: '',
+      text: '',
+      role: '',
+      timestamp: DateTime.now(),
+      sourceReferences: null,
+      isSensitiveDataMasked: false,
+    ),
+  );
   @override
   Future<Either<Failure, List<ChatMessage>>> getConversation(
     String sessionId,
-  ) =>
-      _future([]);
+  ) => _future([]);
   @override
   Future<Either<Failure, String>> createNewSession() => _future('');
 }
@@ -1212,17 +1204,17 @@ class MockAssistantRepository implements AssistantRepository {
 class MockCorporateRepository implements CorporateRepository {
   @override
   Future<Either<Failure, CorporateProfile>> getProfile() => _future(
-        CorporateProfile(
-          id: '',
-          companyName: '',
-          cin: '',
-          gstNumber: '',
-          industry: '',
-          annualRevenue: 0,
-          employeeCount: 0,
-          registrationDate: DateTime.now(),
-        ),
-      );
+    CorporateProfile(
+      id: '',
+      companyName: '',
+      cin: '',
+      gstNumber: '',
+      industry: '',
+      annualRevenue: 0,
+      employeeCount: 0,
+      registrationDate: DateTime.now(),
+    ),
+  );
   @override
   Future<Either<Failure, CorporateCashFlowSummary>> getCashFlowSummary() =>
       _future(
@@ -1241,14 +1233,12 @@ class MockCorporateRepository implements CorporateRepository {
     String email,
     String role,
     List<String> permissions,
-  ) =>
-      _future(null);
+  ) => _future(null);
   @override
   Future<Either<Failure, void>> updateTeamMemberRole(
     String memberId,
     String role,
-  ) =>
-      _future(null);
+  ) => _future(null);
   @override
   Future<Either<Failure, void>> removeTeamMember(String memberId) =>
       _future(null);

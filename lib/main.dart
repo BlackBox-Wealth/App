@@ -1,41 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:secure_wealth_guardian/app/router/app_router_old.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:secure_wealth_guardian/app/di/providers.dart';
 import 'app/router/app_router.dart';
 import 'app/theme/app_theme.dart';
 
 void main() async {
-  // Initialize app
   WidgetsFlutterBinding.ensureInitialized();
 
-  // TODO: Initialize Firebase
-  // TODO: Initialize local storage
-  // TODO: Initialize secure storage
-  // TODO: Initialize biometrics
+  // Initialize SharedPreferences
+  final sharedPreferences = await SharedPreferences.getInstance();
 
-  runApp(const ProviderScope(child: SecureWealthGuardianApp()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(sharedPreferences),
+      ],
+      child: const WealthVaultGuardianApp(),
+    ),
+  );
 }
 
-class SecureWealthGuardianApp extends StatelessWidget {
-  const SecureWealthGuardianApp();
+class WealthVaultGuardianApp extends ConsumerWidget {
+  const WealthVaultGuardianApp();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(goRouterProvider);
+
     return MaterialApp.router(
-      title: 'SecureWealth Guardian',
+      title: 'WealthVault Guardian',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
-      routerConfig: appRouter,
-      localizationsDelegates: const [
-        // TODO: Add localization delegates
-      ],
-      supportedLocales: const [
-        Locale('en'),
-        Locale('hi'),
-        // Add more languages as needed
-      ],
+      themeMode: ThemeMode.light,
+      routerConfig: router,
+      localizationsDelegates: const [],
+      supportedLocales: const [Locale('en'), Locale('hi')],
     );
   }
 }

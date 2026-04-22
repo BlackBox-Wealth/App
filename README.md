@@ -1,4 +1,4 @@
-# SecureWealth Guardian 🏦
+# WealthVault Guardian 🏦
 
 A production-grade Flutter fintech application for secure wealth management, digital banking, and advanced financial intelligence. Built with modern architecture, comprehensive risk assessment, and institutional-grade security.
 
@@ -235,7 +235,7 @@ secure_wealth_guardian/
 
 1. **Clone the repository**
    ```bash
-   cd /Volumes/DevSSD/Developer/SecureWealth-App
+   cd /Volumes/DevSSD/Developer/WealthVault-App
    ```
 
 2. **Install dependencies**
@@ -602,7 +602,7 @@ For issues, improvements, or discussions:
 
 ## 📄 License
 
-SecureWealth Guardian © 2026. All rights reserved.
+WealthVault Guardian © 2026. All rights reserved.
 
 ---
 

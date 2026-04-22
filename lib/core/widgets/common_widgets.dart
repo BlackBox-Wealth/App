@@ -89,20 +89,14 @@ class EmptyStateWidget extends StatelessWidget {
         children: [
           Icon(icon, size: 64, color: AppTheme.grey400),
           const SizedBox(height: 16),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          Text(title, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           Text(
             subtitle,
             style: Theme.of(context).textTheme.bodySmall,
             textAlign: TextAlign.center,
           ),
-          if (action != null) ...[
-            const SizedBox(height: 24),
-            action!,
-          ],
+          if (action != null) ...[const SizedBox(height: 24), action!],
         ],
       ),
     );
@@ -111,14 +105,14 @@ class EmptyStateWidget extends StatelessWidget {
 
 // ==================== Cards & Containers ====================
 
-class SecureWealthCard extends StatelessWidget {
+class WealthVaultCard extends StatelessWidget {
   final Widget child;
   final EdgeInsets? padding;
   final Color? backgroundColor;
   final VoidCallback? onTap;
   final bool isSelected;
 
-  const SecureWealthCard({
+  const WealthVaultCard({
     required this.child,
     this.padding,
     this.backgroundColor,
@@ -167,8 +161,8 @@ class ConfidenceBadge extends StatelessWidget {
     final color = confidence > 0.8
         ? AppTheme.successColor
         : confidence > 0.6
-            ? AppTheme.warningColor
-            : AppTheme.dangerColor;
+        ? AppTheme.warningColor
+        : AppTheme.dangerColor;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -193,10 +187,7 @@ class StatusBadge extends StatelessWidget {
   final String status;
   final IconData? icon;
 
-  const StatusBadge({
-    required this.status,
-    this.icon,
-  });
+  const StatusBadge({required this.status, this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -376,10 +367,7 @@ class RiskLevelIndicator extends StatelessWidget {
   final String level; // LOW, MEDIUM, HIGH, CRITICAL
   final double? score;
 
-  const RiskLevelIndicator({
-    required this.level,
-    this.score,
-  });
+  const RiskLevelIndicator({required this.level, this.score});
 
   @override
   Widget build(BuildContext context) {
@@ -468,7 +456,7 @@ class SecurityScoreCard extends StatelessWidget {
       color = AppTheme.dangerColor;
     }
 
-    return SecureWealthCard(
+    return WealthVaultCard(
       child: Column(
         children: [
           Row(
@@ -508,8 +496,8 @@ class SecurityScoreCard extends StatelessWidget {
             score >= 80
                 ? 'Your account is secure'
                 : score >= 60
-                    ? 'Take action to improve security'
-                    : 'Security needs attention',
+                ? 'Take action to improve security'
+                : 'Security needs attention',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
@@ -584,10 +572,7 @@ class _SmartPauseDialogState extends State<SmartPauseDialog> {
         ],
       ),
       actions: [
-        TextButton(
-          onPressed: widget.onCancel,
-          child: const Text('Cancel'),
-        ),
+        TextButton(onPressed: widget.onCancel, child: const Text('Cancel')),
         ElevatedButton(
           onPressed: secondsRemaining == 0 ? widget.onRetry : null,
           child: const Text('Retry'),
@@ -603,14 +588,11 @@ class SimpleLineChart extends StatelessWidget {
   final List<double> data;
   final String? title;
 
-  const SimpleLineChart({
-    required this.data,
-    this.title,
-  });
+  const SimpleLineChart({required this.data, this.title});
 
   @override
   Widget build(BuildContext context) {
-    return SecureWealthCard(
+    return WealthVaultCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

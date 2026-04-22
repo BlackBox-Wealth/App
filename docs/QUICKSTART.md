@@ -1,4 +1,4 @@
-# SecureWealth Guardian - Quick Start Guide
+# WealthVault Guardian - Quick Start Guide
 
 ## ✅ What's Ready to Use
 
@@ -29,7 +29,7 @@ A complete, production-grade Flutter banking application with:
 
 ### Step 1: Setup
 ```bash
-cd /Volumes/DevSSD/Developer/SecureWealth-App
+cd /Volumes/DevSSD/Developer/WealthVault-App
 
 # Install dependencies
 flutter pub get

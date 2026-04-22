@@ -1,7 +1,7 @@
 /// Core application constants
 class AppConstants {
   /// API Configuration
-  static const String baseUrl = 'https://api.securewealthbank.com/v1';
+  static const String baseUrl = 'https://api.WealthVaultbank.com/v1';
   static const bool mockMode = true; // Set to false for real API
   static const Duration apiTimeout = Duration(seconds: 30);
 

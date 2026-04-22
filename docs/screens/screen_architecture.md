@@ -1,4 +1,4 @@
-# SecureWealth Guardian - Complete Screen Architecture
+# WealthVault Guardian - Complete Screen Architecture
 ## Production-Grade Fintech Banking & Wealth Management App
 
 **Version:** 1.0.0 Final  
@@ -14,7 +14,7 @@
 The app is organized into **10 main feature modules** under a unified root navigation:
 
 ```
-SecureWealth Guardian
+WealthVault Guardian
 ├── Authentication & Onboarding (Pre-login)
 ├── Dashboard & Home (Post-login, hub)
 ├── Accounts & Banking (Account management, statements)
@@ -1452,4 +1452,4 @@ Advanced/Innovation (20+ Screens)
 
 ---
 
-*This specification document is the source of truth for SecureWealth Guardian's product design and serves as the contract between product, design, and engineering teams.*
+*This specification document is the source of truth for WealthVault Guardian's product design and serves as the contract between product, design, and engineering teams.*

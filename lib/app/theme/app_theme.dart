@@ -2,168 +2,330 @@
 
 import 'package:flutter/material.dart';
 
+/// Enhanced AppTheme for WealthVault Guardian
+/// Premium Fintech Design - Light Mode Only
 class AppTheme {
-  // Primary Colors - Banking Green
-  static const Color primaryColor = Color(0xFF10B981);
-  static const Color primaryDark = Color(0xFF059669);
-  static const Color primaryLight = Color(0xFF6EE7B7);
-  static const Color accentColor = Color(0xFF34D399);
-  static const Color accentDark = Color(0xFF10B981);
+  // ==================== BRAND COLORS =====================
+  static const Color primaryColor = Color(0xFF0066CC);
+  static const Color primaryDark = Color(0xFF004A99);
+  static const Color primaryLight = Color(0xFF4D94FF);
+  static const Color primaryUltraLight = Color(0xFFE3F2FD);
 
-  // Success, Warning, Error Colors
-  static const Color successColor = Color(0xFF4CAF50);
-  static const Color warningColor = Color(0xFFFFA500);
-  static const Color dangerColor = Color(0xFFFF3333);
-  static const Color infoColor = Color(0xFF2196F3);
+  static const Color accentColor = Color(0xFF00BFA5);
+  static const Color accentDark = Color(0xFF008B7D);
+  static const Color accentLight = Color(0xFF26D4C0);
+  static const Color accentUltraLight = Color(0xFFB2EBE8);
 
-  // Neutral Colors
+  // ==================== SEMANTIC COLORS ====================
+  static const Color successColor = Color(0xFF10B981);
+  static const Color successLight = Color(0xFFD1FAE5);
+  static const Color warningColor = Color(0xFFF97316);
+  static const Color warningLight = Color(0xFFFEED7D);
+  static const Color dangerColor = Color(0xFFEF4444);
+  static const Color dangerLight = Color(0xFFFEE2E2);
+  static const Color infoColor = Color(0xFF3B82F6);
+  static const Color infoLight = Color(0xFFDEF4FF);
+
+  // ==================== NEUTRAL COLORS ====================
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
-  static const Color grey50 = Color(0xFFF9FAFB);
-  static const Color grey100 = Color(0xFFF3F4F6);
-  static const Color grey200 = Color(0xFFE5E7EB);
-  static const Color grey300 = Color(0xFFD1D5DB);
-  static const Color grey400 = Color(0xFF9CA3AF);
-  static const Color grey500 = Color(0xFF6B7280);
-  static const Color grey600 = Color(0xFF4B5563);
-  static const Color grey700 = Color(0xFF374151);
-  static const Color grey800 = Color(0xFF1F2937);
-  static const Color grey900 = Color(0xFF111827);
+  static const Color grey50 = Color(0xFFFAFAFA);
+  static const Color grey100 = Color(0xFFF5F5F5);
+  static const Color grey200 = Color(0xFFEEEEEE);
+  static const Color grey300 = Color(0xFFE0E0E0);
+  static const Color grey400 = Color(0xFFBDBDBD);
+  static const Color grey500 = Color(0xFF9E9E9E);
+  static const Color grey600 = Color(0xFF757575);
+  static const Color grey700 = Color(0xFF616161);
+  static const Color grey800 = Color(0xFF424242);
+  static const Color grey900 = Color(0xFF212121);
 
-  // Dark theme neutral colors
-  static const Color darkBackground = Color(0xFF0F1419);
-  static const Color darkSurface = Color(0xFF1A1F2B);
-  static const Color darkCard = Color(0xFF252D3D);
+  // ==================== BORDER RADIUS ====================
+  static const double radiusXS = 4;
+  static const double radiusSM = 8;
+  static const double radiusMD = 12;
+  static const double radiusLG = 16;
+  static const double radiusXL = 20;
+  static const double radiusXXL = 24;
 
-  /// Light Theme
+  // ==================== SPACING ====================
+  static const double spacing2 = 2;
+  static const double spacing4 = 4;
+  static const double spacing8 = 8;
+  static const double spacing12 = 12;
+  static const double spacing16 = 16;
+  static const double spacing20 = 20;
+  static const double spacing24 = 24;
+  static const double spacing32 = 32;
+  static const double spacing48 = 48;
+
+  // ==================== SHADOW DEFINITIONS ====================
+  static final List<BoxShadow> shadowXS = [
+    BoxShadow(
+      color: black.withOpacity(0.05),
+      blurRadius: 2,
+      offset: const Offset(0, 1),
+    ),
+  ];
+
+  static final List<BoxShadow> shadowSM = [
+    BoxShadow(
+      color: black.withOpacity(0.08),
+      blurRadius: 4,
+      offset: const Offset(0, 2),
+    ),
+  ];
+
+  static final List<BoxShadow> shadowMD = [
+    BoxShadow(
+      color: black.withOpacity(0.1),
+      blurRadius: 8,
+      offset: const Offset(0, 4),
+    ),
+  ];
+
+  static final List<BoxShadow> shadowLG = [
+    BoxShadow(
+      color: black.withOpacity(0.12),
+      blurRadius: 12,
+      offset: const Offset(0, 6),
+    ),
+  ];
+
+  static final List<BoxShadow> shadowXL = [
+    BoxShadow(
+      color: black.withOpacity(0.15),
+      blurRadius: 16,
+      offset: const Offset(0, 8),
+    ),
+  ];
+
+  /// Light Theme - Enhanced with Premium Fintech Design
   static final ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
     colorScheme: ColorScheme.light(
       primary: primaryColor,
       onPrimary: white,
+      primaryContainer: primaryUltraLight,
+      onPrimaryContainer: primaryDark,
       secondary: accentColor,
       onSecondary: white,
-      surface: white,
-      onSurface: grey900,
+      secondaryContainer: accentUltraLight,
+      onSecondaryContainer: accentDark,
+      tertiary: infoColor,
+      onTertiary: white,
       error: dangerColor,
       onError: white,
+      errorContainer: dangerLight,
+      onErrorContainer: dangerColor,
+      surface: white,
+      onSurface: grey900,
+      surfaceVariant: grey100,
+      onSurfaceVariant: grey700,
+      outline: grey300,
     ),
     scaffoldBackgroundColor: grey50,
+
+    // ==================== APP BAR ====================
     appBarTheme: AppBarTheme(
       elevation: 0,
       backgroundColor: white,
       foregroundColor: grey900,
-      centerTitle: true,
-      titleTextStyle: _titleLarge.copyWith(color: grey900),
+      centerTitle: false,
+      titleTextStyle: _titleLarge.copyWith(
+        color: grey900,
+        fontWeight: FontWeight.w700,
+      ),
+      iconTheme: const IconThemeData(color: grey700),
+      shadowColor: grey300.withOpacity(0.2),
+      surfaceTintColor: Colors.transparent,
+      shape: const Border(bottom: BorderSide(color: grey200, width: 1)),
     ),
+
+    // ==================== CARDS ====================
     cardTheme: CardThemeData(
       color: white,
       elevation: 0,
+      shadowColor: grey300.withOpacity(0.1),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: grey200, width: 1),
       ),
+      clipBehavior: Clip.antiAlias,
+      margin: EdgeInsets.zero,
     ),
+
+    // ==================== INPUT DECORATION ====================
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: grey50,
-      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      isDense: false,
+
+      // Borders
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: grey300, width: 1),
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide(color: grey300, width: 1.5),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: grey300, width: 1),
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide(color: grey300, width: 1.5),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: primaryColor, width: 2),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: dangerColor, width: 1),
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide(color: dangerColor, width: 1.5),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: dangerColor, width: 2),
       ),
-      labelStyle: _bodyMedium.copyWith(color: grey700),
+
+      // Text Styles
+      labelStyle: _bodyMedium.copyWith(
+        color: grey700,
+        fontWeight: FontWeight.w500,
+      ),
       hintStyle: _bodyMedium.copyWith(color: grey500),
       helperStyle: _bodySmall.copyWith(color: grey500),
+      errorStyle: _bodySmall.copyWith(
+        color: dangerColor,
+        fontWeight: FontWeight.w500,
+      ),
+
+      // Prefix/Suffix
+      prefixIconColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.focused)) {
+          return primaryColor;
+        }
+        return grey500;
+      }),
+      suffixIconColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.focused)) {
+          return primaryColor;
+        }
+        return grey500;
+      }),
     ),
+
+    // ==================== BUTTONS ====================
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: primaryColor,
         foregroundColor: white,
-        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        textStyle: _buttonText,
-        elevation: 0,
+        elevation: 2,
+        shadowColor: primaryColor.withOpacity(0.3),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        textStyle: _buttonText.copyWith(fontWeight: FontWeight.w600),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: primaryColor,
-        side: BorderSide(color: primaryColor, width: 1.5),
-        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        textStyle: _buttonText.copyWith(color: primaryColor),
+        side: BorderSide(color: primaryColor, width: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        textStyle: _buttonText.copyWith(
+          color: primaryColor,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: primaryColor,
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        textStyle: _buttonText,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        textStyle: _buttonText.copyWith(fontWeight: FontWeight.w600),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     ),
+
+    // ==================== TEXT THEME ====================
     textTheme: _buildTextTheme(isDark: false),
+
+    // ==================== DIVIDER ====================
     dividerColor: grey200,
-    dividerTheme: DividerThemeData(color: grey200, thickness: 1, space: 0),
+    dividerTheme: DividerThemeData(color: grey200, thickness: 1, space: 16),
+
+    // ==================== SNACKBAR ====================
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: grey800,
-      contentTextStyle: _bodyMedium.copyWith(color: white),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      backgroundColor: grey900,
+      contentTextStyle: _bodyMedium.copyWith(
+        color: white,
+        fontWeight: FontWeight.w500,
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       elevation: 8,
+      behavior: SnackBarBehavior.floating,
+      actionTextColor: accentLight,
+    ),
+
+    // ==================== CHIP ====================
+    chipTheme: ChipThemeData(
+      backgroundColor: grey100,
+      selectedColor: primaryColor,
+      secondarySelectedColor: accentColor,
+      side: const BorderSide(color: grey300, width: 1),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      labelStyle: _bodyMedium.copyWith(
+        color: grey900,
+        fontWeight: FontWeight.w500,
+      ),
+    ),
+
+    // ==================== BOTTOM SHEET ====================
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: white,
+      elevation: 8,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(24),
+          topRight: Radius.circular(24),
+        ),
+      ),
     ),
   );
 
-  /// Dark Theme
+  /// Dark Theme (maintained for compatibility)
   static final ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
     colorScheme: ColorScheme.dark(
       primary: primaryLight,
-      onPrimary: darkBackground,
-      secondary: accentColor,
-      onSecondary: black,
-      surface: darkCard,
+      onPrimary: primaryDark,
+      secondary: accentLight,
+      onSecondary: accentDark,
+      surface: grey900,
       onSurface: white,
       error: dangerColor,
-      onError: white,
+      onError: dangerLight,
     ),
-    scaffoldBackgroundColor: darkBackground,
+    scaffoldBackgroundColor: black,
     appBarTheme: AppBarTheme(
       elevation: 0,
-      backgroundColor: darkSurface,
+      backgroundColor: grey900,
       foregroundColor: white,
       centerTitle: true,
       titleTextStyle: _titleLarge.copyWith(color: white),
     ),
     cardTheme: CardThemeData(
-      color: darkCard,
+      color: grey900,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: grey700.withOpacity(0.3), width: 1),
+        side: BorderSide(color: grey800, width: 1),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: darkSurface,
-      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      fillColor: grey800,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(color: grey700, width: 1),
@@ -185,14 +347,14 @@ class AppTheme {
         borderSide: BorderSide(color: dangerColor, width: 2),
       ),
       labelStyle: _bodyMedium.copyWith(color: grey300),
-      hintStyle: _bodyMedium.copyWith(color: grey400),
-      helperStyle: _bodySmall.copyWith(color: grey400),
+      hintStyle: _bodyMedium.copyWith(color: grey500),
+      helperStyle: _bodySmall.copyWith(color: grey500),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: primaryLight,
-        foregroundColor: darkBackground,
-        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        foregroundColor: primaryDark,
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         textStyle: _buttonText,
         elevation: 0,
@@ -202,7 +364,7 @@ class AppTheme {
       style: OutlinedButton.styleFrom(
         foregroundColor: primaryLight,
         side: BorderSide(color: primaryLight, width: 1.5),
-        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         textStyle: _buttonText.copyWith(color: primaryLight),
       ),
@@ -210,22 +372,53 @@ class AppTheme {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: primaryLight,
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         textStyle: _buttonText,
       ),
     ),
     textTheme: _buildTextTheme(isDark: true),
-    dividerColor: grey700,
-    dividerTheme: DividerThemeData(color: grey700, thickness: 1, space: 0),
+    dividerColor: grey800,
+    dividerTheme: DividerThemeData(color: grey800, thickness: 1, space: 0),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: grey800,
+      backgroundColor: grey900,
       contentTextStyle: _bodyMedium.copyWith(color: white),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       elevation: 8,
     ),
   );
 
-  // Text Styles
+  // ==================== GRADIENT DEFINITIONS ====================
+
+  /// Primary gradient for premium cards
+  static const LinearGradient primaryGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [primaryColor, primaryLight],
+  );
+
+  /// Accent gradient
+  static const LinearGradient accentGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [accentColor, accentLight],
+  );
+
+  /// Success gradient
+  static const LinearGradient successGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [successColor, accentLight],
+  );
+
+  /// Background gradient (subtle)
+  static const LinearGradient backgroundGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [grey50, white],
+  );
+
+  // ==================== TEXT STYLES ====================
+
   static const TextStyle _displayLarge = TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.bold,

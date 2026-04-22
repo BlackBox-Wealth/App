@@ -226,14 +226,14 @@ if (item.showBadge && item.badgeCount > 0)
 **Setup**:
 ```dart
 void main() {
-  runApp(const SecureWealthApp());
+  runApp(const WealthVaultApp());
 }
 
-class SecureWealthApp extends StatelessWidget {
+class WealthVaultApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'SecureWealth Guardian',
+      title: 'WealthVault Guardian',
       theme: AppTheme.theme(),
       routerConfig: goRouter,  // Connect GoRouter
     );
@@ -536,10 +536,10 @@ DrawerItem(
 ```dart
 import 'package:secure_wealth_guardian/app/router/app_router.dart';
 
-void main() => runApp(const SecureWealthApp());
+void main() => runApp(const WealthVaultApp());
 
-class SecureWealthApp extends StatelessWidget {
-  const SecureWealthApp();
+class WealthVaultApp extends StatelessWidget {
+  const WealthVaultApp();
 
   @override
   Widget build(BuildContext context) {

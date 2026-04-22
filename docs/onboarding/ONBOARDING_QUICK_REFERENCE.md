@@ -50,7 +50,7 @@ Navigator.push(
 ## Onboarding Steps
 
 ### Welcome Onboarding (4 Steps)
-1. Welcome to SecureWealth
+1. Welcome to WealthVault
 2. Smart Recommendations
 3. Track Your Progress
 4. Secure & Private

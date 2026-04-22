@@ -1,4 +1,4 @@
-/// Production-grade button widgets for SecureWealth Guardian
+/// Production-grade button widgets for WealthVault Guardian
 import 'package:flutter/material.dart';
 import 'package:secure_wealth_guardian/core/constants/ui_constants.dart';
 import '../../app/theme/app_theme.dart';
@@ -37,8 +37,9 @@ class AppButton extends StatelessWidget {
           backgroundColor: AppTheme.primaryColor,
           disabledBackgroundColor: AppTheme.grey300,
           shape: RoundedRectangleBorder(
-            borderRadius:
-                BorderRadius.circular(borderRadius ?? UIConstants.radiusMedium),
+            borderRadius: BorderRadius.circular(
+              borderRadius ?? UIConstants.radiusMedium,
+            ),
           ),
         ),
         child: isLoading
@@ -119,9 +120,11 @@ class SecondaryButton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) ...[
-                    Icon(icon,
-                        size: UIConstants.iconMedium,
-                        color: textColor ?? AppTheme.primaryColor),
+                    Icon(
+                      icon,
+                      size: UIConstants.iconMedium,
+                      color: textColor ?? AppTheme.primaryColor,
+                    ),
                     const SizedBox(width: UIConstants.spacing8),
                   ],
                   Text(
@@ -178,9 +181,11 @@ class TertiaryButton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) ...[
-                    Icon(icon,
-                        size: UIConstants.iconMedium,
-                        color: textColor ?? AppTheme.primaryColor),
+                    Icon(
+                      icon,
+                      size: UIConstants.iconMedium,
+                      color: textColor ?? AppTheme.primaryColor,
+                    ),
                     const SizedBox(width: UIConstants.spacing8),
                   ],
                   Text(
@@ -295,7 +300,8 @@ class AppIconButton extends StatelessWidget {
             child: Icon(
               icon,
               size: iconSize ?? UIConstants.iconMedium,
-              color: iconColor ??
+              color:
+                  iconColor ??
                   (isEnabled ? AppTheme.primaryColor : AppTheme.grey400),
             ),
           ),

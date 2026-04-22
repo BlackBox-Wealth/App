@@ -293,7 +293,7 @@ String _getTitleForRoute(String location) {
   }
   
   // Default
-  return 'SecureWealth';
+  return 'WealthVault';
 }
 
 routeTitleMap = {
@@ -462,4 +462,4 @@ User → Taps "Accounts" in drawer
 
 ---
 
-**These diagrams represent the complete navigation system architecture, state flows, and visual layouts for the SecureWealth Guardian fintech app.** ✅
+**These diagrams represent the complete navigation system architecture, state flows, and visual layouts for the WealthVault Guardian fintech app.** ✅
