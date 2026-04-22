@@ -4,12 +4,14 @@ import 'package:flutter/cupertino.dart';
 class BottomNavItem {
   final String label;
   final IconData icon;
+  final IconData activeIcon;
   final String route;
   final int index;
 
   const BottomNavItem({
     required this.label,
     required this.icon,
+    required this.activeIcon,
     required this.route,
     required this.index,
   });
@@ -20,10 +22,10 @@ class BottomNavigationWidget extends StatefulWidget {
   final String currentRoute;
 
   /// Callback when user taps a different tab
-  /// Provides: tab index and destination route
   final Function(int index, String route) onTabChanged;
 
   const BottomNavigationWidget({
+    super.key,
     required this.currentRoute,
     required this.onTabChanged,
   });
@@ -32,174 +34,297 @@ class BottomNavigationWidget extends StatefulWidget {
   State<BottomNavigationWidget> createState() => _BottomNavigationWidgetState();
 }
 
-class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
-  /// Define all bottom navigation items
+class _BottomNavigationWidgetState extends State<BottomNavigationWidget>
+    with TickerProviderStateMixin {
+  // ── Design tokens ────────────────────────────────────────────────────────
+  static const Color _primary = Color(0xFF10B981); // emerald-500
+  static const Color _primaryLight = Color(0xFFD1FAE5); // emerald-100
+  static const Color _surface = Color(0xFFFFFFFF);
+  static const Color _iconInactive = Color(0xFFBDBDBD);
+  static const Color _shadow = Color(0x1A10B981);
+
+  // ── Nav items ────────────────────────────────────────────────────────────
   static const List<BottomNavItem> items = [
     BottomNavItem(
       label: 'Home',
-      icon: CupertinoIcons.home,
+      icon: CupertinoIcons.house,
+      activeIcon: CupertinoIcons.house_fill,
       route: '/home',
       index: 0,
     ),
     BottomNavItem(
       label: 'Accounts',
-      icon: CupertinoIcons.money_dollar,
+      icon: CupertinoIcons.creditcard,
+      activeIcon: CupertinoIcons.creditcard_fill,
       route: '/accounts',
       index: 1,
     ),
     BottomNavItem(
       label: 'Markets',
-      icon: CupertinoIcons.arrowtriangle_up_fill,
+      icon: CupertinoIcons.chart_bar,
+      activeIcon: CupertinoIcons.chart_bar_fill,
       route: '/markets',
       index: 2,
     ),
     BottomNavItem(
       label: 'Insights',
       icon: CupertinoIcons.lightbulb,
+      activeIcon: CupertinoIcons.lightbulb_fill,
       route: '/insights',
       index: 3,
     ),
     BottomNavItem(
       label: 'Profile',
       icon: CupertinoIcons.person,
+      activeIcon: CupertinoIcons.person_fill,
       route: '/profile',
       index: 4,
     ),
   ];
 
-  /// Determine which tab is currently active based on route
-  int _getActiveIndex(String location) {
-    // Match by exact path
-    for (int i = 0; i < items.length; i++) {
-      if (location.startsWith(items[i].route)) {
-        return i;
-      }
+  // ── Animation controllers (one per tab) ──────────────────────────────────
+  late final List<AnimationController> _controllers;
+  late final List<Animation<double>> _scaleAnims;
+  late final List<Animation<double>> _widthAnims;
+  late final List<Animation<double>> _labelFadeAnims;
+
+  int _prevActive = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _controllers = List.generate(
+      items.length,
+      (i) => AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 320),
+      ),
+    );
+
+    _scaleAnims = _controllers
+        .map(
+          (c) => Tween<double>(
+            begin: 1.0,
+            end: 1.08,
+          ).animate(CurvedAnimation(parent: c, curve: Curves.elasticOut)),
+        )
+        .toList();
+
+    _widthAnims = _controllers
+        .map(
+          (c) => Tween<double>(
+            begin: 0.0,
+            end: 1.0,
+          ).animate(CurvedAnimation(parent: c, curve: Curves.easeOutCubic)),
+        )
+        .toList();
+
+    _labelFadeAnims = _controllers
+        .map(
+          (c) => Tween<double>(begin: 0.0, end: 1.0).animate(
+            CurvedAnimation(
+              parent: c,
+              curve: const Interval(0.35, 1.0, curve: Curves.easeOut),
+            ),
+          ),
+        )
+        .toList();
+
+    // Animate the initially active tab without a visual flash
+    final initial = _getActiveIndex(widget.currentRoute);
+    _controllers[initial].value = 1.0;
+    _prevActive = initial;
+  }
+
+  @override
+  void didUpdateWidget(covariant BottomNavigationWidget old) {
+    super.didUpdateWidget(old);
+    final newActive = _getActiveIndex(widget.currentRoute);
+    if (newActive != _prevActive) {
+      _controllers[_prevActive].reverse();
+      _controllers[newActive].forward();
+      _prevActive = newActive;
     }
-    // Default to first tab if no match
+  }
+
+  @override
+  void dispose() {
+    for (final c in _controllers) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  // ── Helpers ───────────────────────────────────────────────────────────────
+  int _getActiveIndex(String location) {
+    for (int i = 0; i < items.length; i++) {
+      if (location.startsWith(items[i].route)) return i;
+    }
     return 0;
   }
 
-  /// Handle tab selection
   void _handleTabSelection(int index) {
-    final selectedItem = items[index];
-
-    // Don't navigate if already on that tab
-    if (index == _getActiveIndex(widget.currentRoute)) {
-      return;
-    }
-
-    // Notify parent and trigger navigation
-    widget.onTabChanged(index, selectedItem.route);
+    if (index == _getActiveIndex(widget.currentRoute)) return;
+    widget.onTabChanged(index, items[index].route);
   }
 
+  // ── Build ─────────────────────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
     final activeIndex = _getActiveIndex(widget.currentRoute);
 
     return Container(
-      color: Colors.white,
-      padding: const EdgeInsets.only(top: 8, bottom: 12, left: 16, right: 16),
+      color: Colors.transparent,
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
       child: SafeArea(
         top: false,
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.grey[50],
-            borderRadius: BorderRadius.circular(32),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.06),
-                blurRadius: 16,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: items.asMap().entries.map((entry) {
-                final index = entry.key;
-                final item = entry.value;
-                final isActive = index == activeIndex;
-                final isCenter = index == 2;
+        child: _NavBarSurface(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: List.generate(items.length, (index) {
+              final item = items[index];
+              final isActive = index == activeIndex;
 
-                if (isCenter) {
-                  // Center icon with green highlight circle
-                  return GestureDetector(
-                    onTap: () => _handleTabSelection(index),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 300),
-                          width: 52,
-                          height: 52,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF10B981),
-                            borderRadius: BorderRadius.circular(26),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFF10B981).withOpacity(0.4),
-                                blurRadius: 12,
-                                offset: const Offset(0, 3),
-                              ),
-                            ],
-                          ),
-                          child: Center(
-                            child: Icon(
-                              CupertinoIcons.leaf_arrow_circlepath,
-                              color: Colors.white,
-                              size: 26,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Container(
-                          width: 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF10B981),
-                            borderRadius: BorderRadius.circular(3),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-
-                // Side icons
-                return GestureDetector(
-                  onTap: () => _handleTabSelection(index),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        item.icon,
-                        color: isActive
-                            ? const Color(0xFF10B981)
-                            : Colors.grey[350],
-                        size: 22,
-                      ),
-                      const SizedBox(height: 6),
-                      if (isActive)
-                        Container(
-                          width: 5,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF10B981),
-                            borderRadius: BorderRadius.circular(2.5),
-                          ),
-                        )
-                      else
-                        SizedBox(width: 5, height: 5),
-                    ],
-                  ),
-                );
-              }).toList(),
-            ),
+              return _NavItem(
+                item: item,
+                isActive: isActive,
+                scaleAnim: _scaleAnims[index],
+                widthAnim: _widthAnims[index],
+                labelFadeAnim: _labelFadeAnims[index],
+                onTap: () => _handleTabSelection(index),
+                primary: _primary,
+                primaryLight: _primaryLight,
+                iconInactive: _iconInactive,
+              );
+            }),
           ),
         ),
       ),
     );
   }
 }
+
+// ── Surface container ──────────────────────────────────────────────────────
+
+class _NavBarSurface extends StatelessWidget {
+  final Widget child;
+  const _NavBarSurface({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 68,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(34),
+        boxShadow: const [
+          // Soft ambient lift
+          BoxShadow(
+            color: Color(0x0F000000),
+            blurRadius: 24,
+            spreadRadius: 0,
+            offset: Offset(0, 8),
+          ),
+          // Green-tinted glow at the bottom
+          BoxShadow(
+            color: Color(0x1A10B981),
+            blurRadius: 16,
+            spreadRadius: -4,
+            offset: Offset(0, 12),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: child,
+    );
+  }
+}
+
+// ── Individual nav item ────────────────────────────────────────────────────
+
+class _NavItem extends StatelessWidget {
+  final BottomNavItem item;
+  final bool isActive;
+  final Animation<double> scaleAnim;
+  final Animation<double> widthAnim;
+  final Animation<double> labelFadeAnim;
+  final VoidCallback onTap;
+  final Color primary;
+  final Color primaryLight;
+  final Color iconInactive;
+
+  const _NavItem({
+    required this.item,
+    required this.isActive,
+    required this.scaleAnim,
+    required this.widthAnim,
+    required this.labelFadeAnim,
+    required this.onTap,
+    required this.primary,
+    required this.primaryLight,
+    required this.iconInactive,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedBuilder(
+        animation: Listenable.merge([scaleAnim, widthAnim, labelFadeAnim]),
+        builder: (context, _) {
+          final t = widthAnim.value;
+
+          return Transform.scale(
+            scale: scaleAnim.value,
+            child: Container(
+              height: 44,
+              // Smoothly interpolate from icon-only width to pill width
+              width: isActive ? lerpDouble(44, 110, t) : 44,
+              decoration: BoxDecoration(
+                color: isActive
+                    ? Color.lerp(Colors.transparent, primaryLight, t)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Icon
+                  Icon(
+                    isActive ? item.activeIcon : item.icon,
+                    size: 22,
+                    color: isActive ? primary : iconInactive,
+                  ),
+                  // Expanding label
+                  if (isActive && t > 0.1) ...[
+                    SizedBox(width: lerpDouble(0, 6, t)),
+                    Opacity(
+                      opacity: labelFadeAnim.value.clamp(0.0, 1.0),
+                      child: Text(
+                        item.label,
+                        style: TextStyle(
+                          color: primary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: -0.2,
+                          height: 1,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.clip,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+// Dart's lerpDouble isn't imported by default in all contexts
+double lerpDouble(double a, double b, double t) => a + (b - a) * t;

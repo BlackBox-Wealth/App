@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dartz/dartz.dart';
 import 'package:secure_wealth_guardian/core/errors/failures.dart';
 import 'package:secure_wealth_guardian/core/network/http_client.dart';
-import 'package:secure_wealth_guardian/features/payments/data/datasources/payments_remote_datasource.dart';
-import 'package:secure_wealth_guardian/features/payments/data/repositories/payments_repository_impl.dart';
+import 'package:secure_wealth_guardian/features/main_functionality/payments/data/datasources/payments_remote_datasource.dart';
+import 'package:secure_wealth_guardian/features/main_functionality/payments/data/repositories/payments_repository_impl.dart';
 import '../../domain/entities/payment.dart';
 import '../../domain/repositories/payments_repository.dart';
 
@@ -133,7 +133,8 @@ class PaymentsListNotifier extends AsyncNotifier<List<Payment>> {
     state = const AsyncValue.loading();
     final result = await _paymentsRepository.getPayments();
     state = result.fold(
-      (Failure failure) => AsyncValue.error(AppException(failure), StackTrace.current),
+      (Failure failure) =>
+          AsyncValue.error(AppException(failure), StackTrace.current),
       (payments) => AsyncValue.data(payments),
     );
   }
@@ -179,15 +180,15 @@ class SinglePaymentNotifier extends AsyncNotifier<Payment?> {
     state = const AsyncValue.loading();
     final result = await _paymentsRepository.getPayment(paymentId);
     state = result.fold(
-      (Failure failure) => AsyncValue.error(AppException(failure), StackTrace.current),
+      (Failure failure) =>
+          AsyncValue.error(AppException(failure), StackTrace.current),
       (payment) => AsyncValue.data(payment),
     );
   }
 }
 
 /// Provider for single payment by ID
-final singlePaymentProvider =
-    AsyncNotifierProvider.autoDispose
-        .family<SinglePaymentNotifier, Payment?, String>(
+final singlePaymentProvider = AsyncNotifierProvider.autoDispose
+    .family<SinglePaymentNotifier, Payment?, String>(
       (arg) => SinglePaymentNotifier(arg),
     );

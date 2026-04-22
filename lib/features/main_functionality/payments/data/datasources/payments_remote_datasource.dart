@@ -1,4 +1,4 @@
-import '../../../../core/network/http_client.dart';
+import '../../../../../core/network/http_client.dart';
 import '../models/payment_model.dart';
 
 /// Abstract interface for payments remote data source

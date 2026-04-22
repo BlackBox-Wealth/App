@@ -2,7 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:secure_wealth_guardian/core/errors/failures.dart';
 import 'package:secure_wealth_guardian/core/utils/result.dart' hide Failure;
-import 'package:secure_wealth_guardian/features/payments/data/models/payment_model.dart';
+import 'package:secure_wealth_guardian/features/main_functionality/payments/data/models/payment_model.dart';
 import '../../domain/entities/payment.dart';
 import '../../domain/repositories/payments_repository.dart';
 import '../datasources/payments_remote_datasource.dart';

@@ -71,88 +71,9 @@ class AppNavigationDrawer extends StatelessWidget {
           route: '/accounts/transactions',
         ),
         DrawerItem(
-          label: 'Cards',
-          icon: CupertinoIcons.creditcard_fill,
-          route: '/accounts/cards',
-        ),
-        DrawerItem(
           label: 'Deposits',
           icon: CupertinoIcons.money_dollar,
           route: '/accounts/deposits',
-        ),
-      ],
-    ),
-
-    // ============== WEALTH & INVESTMENTS ==============
-    DrawerSection(
-      title: 'WEALTH',
-      sectionIcon: CupertinoIcons.arrowtriangle_up_fill,
-      items: [
-        DrawerItem(
-          label: 'Portfolio',
-          icon: CupertinoIcons.chart_bar,
-          route: '/portfolio',
-        ),
-        DrawerItem(
-          label: 'Goals',
-          icon: CupertinoIcons.flag,
-          route: '/goals',
-        ),
-        DrawerItem(
-          label: 'Assets',
-          icon: CupertinoIcons.briefcase,
-          route: '/assets',
-        ),
-        DrawerItem(
-          label: 'Tax',
-          icon: CupertinoIcons.doc_on_clipboard,
-          route: '/tax',
-        ),
-      ],
-    ),
-
-    // ============== HABITS & TRENDS ==============
-    DrawerSection(
-      title: 'HABITS & TRENDS',
-      sectionIcon: CupertinoIcons.chart_bar_alt_fill,
-      items: [
-        DrawerItem(
-          label: 'Habits Dashboard',
-          icon: CupertinoIcons.chart_bar,
-          route: '/habits',
-        ),
-        DrawerItem(
-          label: 'Spending Trends',
-          icon: CupertinoIcons.arrow_down,
-          route: '/habits/spending',
-        ),
-        DrawerItem(
-          label: 'Savings Trends',
-          icon: CupertinoIcons.arrow_up,
-          route: '/habits/savings',
-        ),
-        DrawerItem(
-          label: 'Portfolio Trends',
-          icon: CupertinoIcons.arrowtriangle_up_fill,
-          route: '/habits/portfolio',
-        ),
-      ],
-    ),
-
-    // ============== WEALTH ACTIONS ==============
-    DrawerSection(
-      title: 'WEALTH BUILDING',
-      sectionIcon: CupertinoIcons.lightbulb_fill,
-      items: [
-        DrawerItem(
-          label: 'Recommended Actions',
-          icon: CupertinoIcons.flag_fill,
-          route: '/wealth-actions',
-        ),
-        DrawerItem(
-          label: 'Build Activities',
-          icon: CupertinoIcons.play_circle_fill,
-          route: '/wealth-actions/activities',
         ),
       ],
     ),
@@ -193,19 +114,6 @@ class AppNavigationDrawer extends StatelessWidget {
       ],
     ),
 
-    // ============== SECURITY ==============
-    DrawerSection(
-      title: 'SECURITY',
-      sectionIcon: CupertinoIcons.shield_fill,
-      items: [
-        DrawerItem(
-          label: 'Security Center',
-          icon: CupertinoIcons.shield,
-          route: '/security',
-        ),
-      ],
-    ),
-
     // ============== SUPPORT ==============
     DrawerSection(
       title: 'SUPPORT',
@@ -223,32 +131,17 @@ class AppNavigationDrawer extends StatelessWidget {
           icon: CupertinoIcons.question_circle,
           route: '/support',
         ),
-      ],
-    ),
-
-    // ============== ACCOUNT SETTINGS ==============
-    DrawerSection(
-      title: 'ACCOUNT',
-      sectionIcon: CupertinoIcons.person_fill,
-      items: [
         DrawerItem(
-          label: 'Profile Settings',
-          icon: CupertinoIcons.person,
-          route: '/profile',
-        ),
-        DrawerItem(
-          label: 'Preferences',
-          icon: CupertinoIcons.slider_horizontal_3,
-          route: '/preferences',
+          label: 'Settings',
+          icon: CupertinoIcons.settings,
+          route: '/settings',
         ),
       ],
     ),
   ];
 
   /// Check if a route is currently active
-  bool _isActive(String itemRoute) {
-    return currentRoute.startsWith(itemRoute);
-  }
+  bool _isActive(String itemRoute) => currentRoute == itemRoute;
 
   @override
   Widget build(BuildContext context) {

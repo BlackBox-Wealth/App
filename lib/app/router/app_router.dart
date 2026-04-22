@@ -7,7 +7,7 @@ import 'package:secure_wealth_guardian/features/markets/markets_screens.dart';
 import 'package:secure_wealth_guardian/features/user_engagement/onboarding/presentation/providers/onboarding_providers.dart';
 import 'package:secure_wealth_guardian/app/navigation/main_shell.dart';
 import 'package:secure_wealth_guardian/features/main_functionality/cards/cards_screen.dart';
-import 'package:secure_wealth_guardian/features/main_interface/dashboard/dashboard_screen_new.dart';
+import 'package:secure_wealth_guardian/features/main_interface/dashboard/dashboard_screen.dart';
 import 'package:secure_wealth_guardian/features/stocks/screens/stocks_screen_new.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/presentation/screens/habits_dashboard_screen.dart';
 import 'package:secure_wealth_guardian/features/habits_trends/presentation/screens/spending_trends_screen.dart';
@@ -184,10 +184,8 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           // ============== HOME TAB ==============
           GoRoute(
             path: MainRoutes.home,
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: DashboardScreenNew(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: DashboardScreen()),
           ),
 
           // ============== ACCOUNTS TAB ==============
