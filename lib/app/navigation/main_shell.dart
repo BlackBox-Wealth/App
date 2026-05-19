@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:WealthVault/app/di/providers.dart';
 import 'package:WealthVault/app/navigation/widgets/app_drawer.dart';
 import 'package:WealthVault/app/navigation/widgets/bottom_nav.dart';
 import 'package:WealthVault/app/router/app_constants.dart';
@@ -37,7 +39,7 @@ const Map<String, String> routeTitleMap = {
 /// - Bottom Navigation Bar (persistent tab navigation)
 /// - Screen content (body)
 
-class MainShell extends StatefulWidget {
+class MainShell extends ConsumerStatefulWidget {
   /// Child widget from ShellRoute - the current screen content
   final Widget child;
 
@@ -47,10 +49,10 @@ class MainShell extends StatefulWidget {
   const MainShell({required this.child, required this.currentLocation});
 
   @override
-  State<MainShell> createState() => _MainShellState();
+  ConsumerState<MainShell> createState() => _MainShellState();
 }
 
-class _MainShellState extends State<MainShell> {
+class _MainShellState extends ConsumerState<MainShell> {
   /// Global key to manage Scaffold state (opening/closing drawer)
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool _fabExpanded = false;
@@ -105,42 +107,25 @@ class _MainShellState extends State<MainShell> {
           foregroundColor: Colors.white,
           systemOverlayStyle: SystemUiOverlayStyle.light,
           leading: IconButton(
-            icon: const Icon(Icons.menu, size: 28),
+            icon: const Icon(Icons.menu, size: 28, color: Colors.white),
             onPressed: _openDrawer,
             tooltip: 'Open Navigation Menu',
           ),
           actions: [
-            // Notification icon
-            Center(
-              child: Stack(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.notifications_outlined, size: 24),
-                    onPressed: () => context.push(NotificationsRoutes.notifications),
-                    tooltip: 'Notifications',
-                  ),
-                  // Notification badge
-                  Positioned(
-                    right: 10,
-                    top: 10,
-                    child: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: const BoxDecoration(
-                        color: Colors.red,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            // Notification icon with unread badge
+            _NotificationBell(
+              onTap: () => context.push(NotificationsRoutes.notifications),
             ),
 
             // Information icon
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: IconButton(
-                icon: const Icon(Icons.info_outline, size: 24),
+                icon: const Icon(
+                  Icons.info_outline,
+                  size: 24,
+                  color: Colors.white,
+                ),
                 onPressed: () => showAboutDialog(
                   context: context,
                   applicationName: 'WealthVault Guardian',
@@ -180,7 +165,9 @@ class _MainShellState extends State<MainShell> {
         bottomNavigationBar: BottomNavigationWidget(
           currentRoute: widget.currentLocation,
           onTabChanged: (index, route) {
-            print('🧭 Navigation: Going to $route from ${widget.currentLocation}');
+            print(
+              '🧭 Navigation: Going to $route from ${widget.currentLocation}',
+            );
             context.go(route);
           },
         ),
@@ -278,7 +265,7 @@ class _FabOption extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: color,
+                color: Colors.white,
               ),
             ),
           ),
@@ -293,6 +280,49 @@ class _FabOption extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+// ============== NOTIFICATION BELL WITH BADGE ==============
+
+class _NotificationBell extends ConsumerWidget {
+  final VoidCallback onTap;
+  const _NotificationBell({required this.onTap});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final countAsync = ref.watch(notificationsUnreadCountProvider);
+
+    final count = countAsync.maybeWhen(
+      data: (d) => d is int ? d : int.tryParse(d?.toString() ?? '') ?? 0,
+      orElse: () => 0,
+    );
+
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        IconButton(
+          icon: const Icon(Icons.notifications_outlined, size: 24, color: Colors.white),
+          onPressed: onTap,
+          tooltip: 'Notifications',
+        ),
+        if (count > 0)
+          Positioned(
+            right: 8,
+            top: 8,
+            child: Container(
+              padding: const EdgeInsets.all(3),
+              decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle),
+              constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+              child: Text(
+                count > 99 ? '99+' : '$count',
+                style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

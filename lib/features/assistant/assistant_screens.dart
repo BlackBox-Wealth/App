@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:WealthVault/app/di/providers.dart';
 import 'package:WealthVault/app/theme/app_theme.dart';
 import 'package:WealthVault/core/constants/ui_constants.dart';
 
@@ -420,60 +421,51 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     super.dispose();
   }
 
-  void _sendMessage(String text) {
+  Future<void> _sendMessage(String text) async {
     if (text.trim().isEmpty) return;
 
     setState(() {
-      // Add user message
-      messages.add(
-        ChatMessageModel(
-          id: DateTime.now().toString(),
-          content: text,
-          isUser: true,
-          timestamp: DateTime.now(),
-        ),
-      );
+      messages.add(ChatMessageModel(
+        id: DateTime.now().toString(),
+        content: text,
+        isUser: true,
+        timestamp: DateTime.now(),
+      ));
       _messageController.clear();
       _showInitialSuggestions = false;
       _isLoading = true;
     });
-
     _scrollToBottom();
 
-    // Simulate AI response delay
-    Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) {
-        setState(() {
-          messages.add(
-            ChatMessageModel(
-              id: DateTime.now().toString(),
-              content: _getAiResponse(text),
-              isUser: false,
-              timestamp: DateTime.now(),
-              category: 'response',
-            ),
-          );
-          _isLoading = false;
-        });
-        _scrollToBottom();
-      }
-    });
-  }
-
-  String _getAiResponse(String userMessage) {
-    final lowerCase = userMessage.toLowerCase();
-
-    if (lowerCase.contains('invest')) {
-      return 'Great question! To help you build a strong investment portfolio:\n\n💡 Diversify across stocks, bonds, and mutual funds\n📊 Start with SIPs for long-term growth\n🎯 Set clear investment goals\n⏰ Review your portfolio quarterly\n\nWould you like specific investment recommendations?';
-    } else if (lowerCase.contains('budget') || lowerCase.contains('spending')) {
-      return 'Let\'s optimize your budget! 📊\n\n💰 Track your monthly expenses\n🎯 Use the 50-30-20 rule (needs, wants, savings)\n📈 Set spending limits per category\n🔄 Review quarterly to adjust\n\nYour current monthly savings rate is 28%. Keep it up! 🚀';
-    } else if (lowerCase.contains('tax') || lowerCase.contains('tax')) {
-      return 'Tax planning is crucial! 📋\n\n💡 Maximize tax-saving investments\n📘 Use 80C deductions (up to ₹1.5L annually)\n💼 Consider NPS for additional tax benefits\n📊 Review your tax bracket\n\nWould you like help with tax-efficient investing?';
-    } else if (lowerCase.contains('goal') || lowerCase.contains('save')) {
-      return 'Setting goals is the first step to wealth! 🎯\n\n📌 Define clear financial goals\n💵 Calculate required monthly savings\n📈 Use FDs for safety, stocks for growth\n⏰ Review progress monthly\n\nYour current goal completion: 68% 🎉';
-    } else {
-      return 'That\'s a great question! 🤔\n\nBased on your portfolio and financial goals, here\'s what I recommend:\n\n✅ Maintain emergency fund (6 months)\n✅ Invest in diversified portfolio\n✅ Review quarterly\n✅ Stay disciplined with your plan\n\nWould you like more specific advice?';
+    try {
+      final ml = ref.read(mlRemoteDatasourceProvider);
+      final response = await ml.chatbot(message: text);
+      if (!mounted) return;
+      final reply = response is String ? response : response.toString();
+      setState(() {
+        messages.add(ChatMessageModel(
+          id: DateTime.now().toString(),
+          content: reply,
+          isUser: false,
+          timestamp: DateTime.now(),
+          category: 'response',
+        ));
+        _isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        messages.add(ChatMessageModel(
+          id: DateTime.now().toString(),
+          content: 'Sorry, I couldn\'t process your request. Please try again.',
+          isUser: false,
+          timestamp: DateTime.now(),
+          category: 'error',
+        ));
+        _isLoading = false;
+      });
     }
+    _scrollToBottom();
   }
 
   void _scrollToBottom() {
@@ -660,9 +652,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         maxLines: null,
                         onChanged: (value) => setState(() {}),
                         onSubmitted: (value) {
-                          if (!_isLoading) {
-                            _sendMessage(value);
-                          }
+                          if (!_isLoading) _sendMessage(value);
                         },
                       ),
                     ),

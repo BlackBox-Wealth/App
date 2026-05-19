@@ -98,11 +98,8 @@ class AccountsListNotifier extends AsyncNotifier<List<Account>> {
     );
 
     result.fold(
-      (failure) {
-        // Keep current state on error
-      },
+      (failure) {},
       (account) {
-        // Add linked account to list
         final current = state.maybeWhen(
           data: (accounts) => accounts,
           orElse: () => <Account>[],
@@ -111,6 +108,64 @@ class AccountsListNotifier extends AsyncNotifier<List<Account>> {
       },
     );
 
+    return result;
+  }
+
+  /// Delete an account
+  Future<Either<Failure, void>> deleteAccount(String accountId) async {
+    final result = await _accountsRepository.deleteAccount(accountId);
+    result.fold(
+      (failure) {},
+      (_) {
+        final current = state.maybeWhen(
+          data: (accounts) => accounts,
+          orElse: () => <Account>[],
+        );
+        state = AsyncValue.data(
+          current.where((a) => a.id != accountId).toList(),
+        );
+      },
+    );
+    return result;
+  }
+
+  /// Freeze an account
+  Future<Either<Failure, String>> freezeAccount(String accountId) async {
+    final result = await _accountsRepository.freezeAccount(accountId);
+    result.fold(
+      (failure) {},
+      (_) {
+        final current = state.maybeWhen(
+          data: (accounts) => accounts,
+          orElse: () => <Account>[],
+        );
+        state = AsyncValue.data(
+          current
+              .map((a) => a.id == accountId ? a.copyWith(status: 'frozen') : a)
+              .toList(),
+        );
+      },
+    );
+    return result;
+  }
+
+  /// Unfreeze an account
+  Future<Either<Failure, String>> unfreezeAccount(String accountId) async {
+    final result = await _accountsRepository.unfreezeAccount(accountId);
+    result.fold(
+      (failure) {},
+      (_) {
+        final current = state.maybeWhen(
+          data: (accounts) => accounts,
+          orElse: () => <Account>[],
+        );
+        state = AsyncValue.data(
+          current
+              .map((a) => a.id == accountId ? a.copyWith(status: 'active') : a)
+              .toList(),
+        );
+      },
+    );
     return result;
   }
 }

@@ -1,37 +1,36 @@
 import '../../../../../core/network/http_client.dart';
 import '../models/payment_model.dart';
 
-/// Abstract interface for payments remote data source
 abstract class PaymentsRemoteDataSource {
-  /// Initiate payment and send OTP
   Future<PaymentInitiationModel> initiatePayment({
-    required String accountId,
-    required String recipientBank,
-    required String recipientAccount,
-    required String recipientName,
+    required String fromAccountId,
+    String? toAccountNumber,
+    String? toVpa,
     required double amount,
-    required String description,
+    String description,
+    String otpChannel,
   });
 
-  /// Verify OTP and complete payment
   Future<PaymentModel> verifyPayment({
-    required String requestId,
+    required String paymentId,
     required String otp,
   });
 
-  /// Get payments list/history
-  Future<List<PaymentModel>> getPayments({
-    String? accountId,
-    String? status,
-    DateTime? startDate,
-    DateTime? endDate,
+  Future<String> resendPaymentOtp({
+    required String paymentId,
+    String otpChannel,
   });
 
-  /// Get single payment by ID
+  Future<List<PaymentModel>> getPayments();
+
   Future<PaymentModel> getPayment(String paymentId);
+
+  Future<PaymentQrModel> generatePaymentQr({
+    required double amount,
+    String? description,
+  });
 }
 
-/// Implementation of payments remote data source
 class PaymentsRemoteDataSourceImpl implements PaymentsRemoteDataSource {
   final HttpClient _httpClient;
 
@@ -39,22 +38,22 @@ class PaymentsRemoteDataSourceImpl implements PaymentsRemoteDataSource {
 
   @override
   Future<PaymentInitiationModel> initiatePayment({
-    required String accountId,
-    required String recipientBank,
-    required String recipientAccount,
-    required String recipientName,
+    required String fromAccountId,
+    String? toAccountNumber,
+    String? toVpa,
     required double amount,
-    required String description,
+    String description = '',
+    String otpChannel = 'email',
   }) async {
     return await _httpClient.post(
       '/payments/initiate',
       data: {
-        'account_id': accountId,
-        'recipient_bank': recipientBank,
-        'recipient_account': recipientAccount,
-        'recipient_name': recipientName,
+        'from_account_id': fromAccountId,
+        'to_account_number': toAccountNumber,
+        'to_vpa': toVpa,
         'amount': amount,
         'description': description,
+        'otp_channel': otpChannel,
       },
       fromJson: (data) => PaymentInitiationModel.fromJson(data),
     );
@@ -62,38 +61,37 @@ class PaymentsRemoteDataSourceImpl implements PaymentsRemoteDataSource {
 
   @override
   Future<PaymentModel> verifyPayment({
-    required String requestId,
+    required String paymentId,
     required String otp,
   }) async {
     return await _httpClient.post(
       '/payments/verify',
-      data: {'request_id': requestId, 'otp': otp},
+      data: {'payment_id': paymentId, 'otp': otp},
       fromJson: (data) => PaymentModel.fromJson(data),
     );
   }
 
   @override
-  Future<List<PaymentModel>> getPayments({
-    String? accountId,
-    String? status,
-    DateTime? startDate,
-    DateTime? endDate,
+  Future<String> resendPaymentOtp({
+    required String paymentId,
+    String otpChannel = 'email',
   }) async {
-    final queryParams = <String, dynamic>{};
-    if (accountId != null) queryParams['account_id'] = accountId;
-    if (status != null) queryParams['status'] = status;
-    if (startDate != null)
-      queryParams['start_date'] = startDate.toIso8601String();
-    if (endDate != null) queryParams['end_date'] = endDate.toIso8601String();
+    return await _httpClient.post(
+      '/payments/$paymentId/resend',
+      queryParameters: {'otp_channel': otpChannel},
+      fromJson: (data) => data.toString(),
+    );
+  }
 
+  @override
+  Future<List<PaymentModel>> getPayments() async {
     return await _httpClient.get(
       '/payments/',
-      queryParameters: queryParams,
       fromJson: (data) {
         if (data is List) {
           return data.map((json) => PaymentModel.fromJson(json)).toList();
         }
-        return [];
+        return <PaymentModel>[];
       },
     );
   }
@@ -103,6 +101,21 @@ class PaymentsRemoteDataSourceImpl implements PaymentsRemoteDataSource {
     return await _httpClient.get(
       '/payments/$paymentId',
       fromJson: (data) => PaymentModel.fromJson(data),
+    );
+  }
+
+  @override
+  Future<PaymentQrModel> generatePaymentQr({
+    required double amount,
+    String? description,
+  }) async {
+    return await _httpClient.get(
+      '/payments/qr/generate',
+      queryParameters: {
+        'amount': amount,
+        'description': description,
+      },
+      fromJson: (data) => PaymentQrModel.fromJson(data),
     );
   }
 }

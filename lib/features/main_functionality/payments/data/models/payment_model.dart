@@ -10,18 +10,29 @@ abstract class PaymentInitiationModel with _$PaymentInitiationModel {
   const PaymentInitiationModel._();
 
   const factory PaymentInitiationModel({
-    @JsonKey(name: 'request_id') required String requestId,
-    @JsonKey(name: 'account_id') required String accountId,
-    @JsonKey(name: 'recipient_bank') required String recipientBank,
-    @JsonKey(name: 'recipient_account') required String recipientAccount,
+    @JsonKey(name: 'payment_id') required String paymentId,
+    @JsonKey(name: 'from_account_id') required String fromAccountId,
+    @JsonKey(name: 'to_account_number') String? toAccountNumber,
+    @JsonKey(name: 'to_vpa') String? toVpa,
     required double amount,
-    required String description,
-    required String status,
-    @JsonKey(name: 'created_at') required DateTime createdAt,
+    @Default('') String description,
+    @JsonKey(name: 'otp_channel') @Default('email') String otpChannel,
+    @Default('otp_pending') String status,
   }) = _PaymentInitiationModel;
 
   factory PaymentInitiationModel.fromJson(Map<String, dynamic> json) =>
       _$PaymentInitiationModelFromJson(json);
+
+  PaymentInitiation toDomainEntity() => PaymentInitiation(
+    paymentId: paymentId,
+    fromAccountId: fromAccountId,
+    toAccountNumber: toAccountNumber,
+    toVpa: toVpa,
+    amount: amount,
+    description: description,
+    otpChannel: otpChannel,
+    status: status,
+  );
 }
 
 @freezed
@@ -30,88 +41,50 @@ abstract class PaymentModel with _$PaymentModel {
 
   const factory PaymentModel({
     required String id,
-    @JsonKey(name: 'account_id') required String accountId,
-    @JsonKey(name: 'request_id') required String requestId,
-    @JsonKey(name: 'recipient_bank') required String recipientBank,
-    @JsonKey(name: 'recipient_account') required String recipientAccount,
-    @JsonKey(name: 'recipient_name') required String recipientName,
+    @JsonKey(name: 'from_account_id') required String fromAccountId,
+    @JsonKey(name: 'to_account_number') String? toAccountNumber,
+    @JsonKey(name: 'to_vpa') String? toVpa,
     required double amount,
-    required String description,
-    required String status,
+    @Default('') String description,
+    @Default('pending') String status,
     @JsonKey(name: 'failure_reason') String? failureReason,
-    @JsonKey(name: 'created_at') required DateTime createdAt,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
     @JsonKey(name: 'completed_at') DateTime? completedAt,
   }) = _PaymentModel;
 
   factory PaymentModel.fromJson(Map<String, dynamic> json) =>
       _$PaymentModelFromJson(json);
+
+  Payment toDomainEntity() => Payment(
+    id: id,
+    fromAccountId: fromAccountId,
+    toAccountNumber: toAccountNumber,
+    toVpa: toVpa,
+    amount: amount,
+    description: description,
+    status: status,
+    failureReason: failureReason,
+    createdAt: createdAt,
+    completedAt: completedAt,
+  );
 }
 
-// Mappers
-extension PaymentInitiationModelMapper on PaymentInitiationModel {
-  PaymentInitiation toDomainEntity() {
-    return PaymentInitiation(
-      requestId: requestId,
-      accountId: accountId,
-      recipientBank: recipientBank,
-      recipientAccount: recipientAccount,
-      amount: amount.toDouble(),
-      description: description,
-      status: status,
-      createdAt: createdAt,
-    );
-  }
-}
+@freezed
+abstract class PaymentQrModel with _$PaymentQrModel {
+  const PaymentQrModel._();
 
-extension PaymentInitiationDomainMapper on PaymentInitiation {
-  PaymentInitiationModel toModel() {
-    return PaymentInitiationModel(
-      requestId: requestId,
-      accountId: accountId,
-      recipientBank: recipientBank,
-      recipientAccount: recipientAccount,
-      amount: amount,
-      description: description,
-      status: status,
-      createdAt: createdAt,
-    );
-  }
-}
+  const factory PaymentQrModel({
+    @JsonKey(name: 'qr_data') required String qrData,
+    required double amount,
+    String? description,
+  }) = _PaymentQrModel;
 
-extension PaymentModelMapper on PaymentModel {
-  Payment toDomainEntity() {
-    return Payment(
-      id: id,
-      accountId: accountId,
-      requestId: requestId,
-      recipientBank: recipientBank,
-      recipientAccount: recipientAccount,
-      recipientName: recipientName,
-      amount: amount.toDouble(),
-      description: description,
-      status: status,
-      failureReason: failureReason,
-      createdAt: createdAt,
-      completedAt: completedAt,
-    );
-  }
-}
+  factory PaymentQrModel.fromJson(Map<String, dynamic> json) =>
+      _$PaymentQrModelFromJson(json);
 
-extension PaymentDomainMapper on Payment {
-  PaymentModel toModel() {
-    return PaymentModel(
-      id: id,
-      accountId: accountId,
-      requestId: requestId,
-      recipientBank: recipientBank,
-      recipientAccount: recipientAccount,
-      recipientName: recipientName,
-      amount: amount,
-      description: description,
-      status: status,
-      failureReason: failureReason,
-      createdAt: createdAt,
-      completedAt: completedAt,
-    );
-  }
+  PaymentQr toDomainEntity() => PaymentQr(
+    qrData: qrData,
+    amount: amount,
+    description: description,
+  );
 }

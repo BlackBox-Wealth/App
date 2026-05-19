@@ -7,188 +7,134 @@ import 'package:WealthVault/features/main_functionality/payments/data/repositori
 import '../../domain/entities/payment.dart';
 import '../../domain/repositories/payments_repository.dart';
 
-// HTTP Client provider (shared)
-final httpClientProvider = Provider<HttpClient>((ref) {
-  return HttpClient();
-});
+final httpClientProvider = Provider<HttpClient>((ref) => HttpClient());
 
-// Payments Remote Data Source provider
-final paymentsRemoteDataSourceProvider = Provider<PaymentsRemoteDataSource>((
-  ref,
-) {
-  final httpClient = ref.watch(httpClientProvider);
-  return PaymentsRemoteDataSourceImpl(httpClient);
-});
+final paymentsRemoteDataSourceProvider = Provider<PaymentsRemoteDataSource>(
+  (ref) => PaymentsRemoteDataSourceImpl(ref.watch(httpClientProvider)),
+);
 
-// Payments Repository provider
-final paymentsRepositoryProvider = Provider<PaymentsRepository>((ref) {
-  final remoteDataSource = ref.watch(paymentsRemoteDataSourceProvider);
-  return PaymentsRepositoryImpl(remoteDataSource: remoteDataSource);
-});
+final paymentsRepositoryProvider = Provider<PaymentsRepository>(
+  (ref) => PaymentsRepositoryImpl(
+    remoteDataSource: ref.watch(paymentsRemoteDataSourceProvider),
+  ),
+);
 
-/// State notifier for managing payment initiation
+// ── Initiate Payment ──────────────────────────────────────────────────────────
+
 class PaymentInitiationNotifier extends AsyncNotifier<PaymentInitiation?> {
-  late PaymentsRepository _paymentsRepository;
-
   @override
-  Future<PaymentInitiation?> build() async {
-    _paymentsRepository = ref.watch(paymentsRepositoryProvider);
-    return null;
-  }
+  Future<PaymentInitiation?> build() async => null;
 
-  /// Initiate a new payment
   Future<Either<Failure, PaymentInitiation>> initiatePayment({
-    required String accountId,
-    required String recipientBank,
-    required String recipientAccount,
-    required String recipientName,
+    required String fromAccountId,
+    String? toAccountNumber,
+    String? toVpa,
     required double amount,
-    required String description,
+    String description = '',
+    String otpChannel = 'email',
   }) async {
-    final result = await _paymentsRepository.initiatePayment(
-      accountId: accountId,
-      recipientBank: recipientBank,
-      recipientAccount: recipientAccount,
-      recipientName: recipientName,
+    state = const AsyncValue.loading();
+    final result = await ref.read(paymentsRepositoryProvider).initiatePayment(
+      fromAccountId: fromAccountId,
+      toAccountNumber: toAccountNumber,
+      toVpa: toVpa,
       amount: amount,
       description: description,
+      otpChannel: otpChannel,
     );
-
-    result.fold(
-      (Failure failure) {
-        state = AsyncValue.error(AppException(failure), StackTrace.current);
-      },
-      (initiation) {
-        state = AsyncValue.data(initiation);
-      },
+    state = result.fold(
+      (f) => AsyncValue.error(AppException(f), StackTrace.current),
+      (v) => AsyncValue.data(v),
     );
-
     return result;
   }
 }
 
-/// Provider for payment initiation
 final paymentInitiationProvider =
     AsyncNotifierProvider<PaymentInitiationNotifier, PaymentInitiation?>(
-      () => PaymentInitiationNotifier(),
+      PaymentInitiationNotifier.new,
     );
 
-/// State notifier for managing payment verification
+// ── Verify Payment ────────────────────────────────────────────────────────────
+
 class PaymentVerificationNotifier extends AsyncNotifier<Payment?> {
-  late PaymentsRepository _paymentsRepository;
-
   @override
-  Future<Payment?> build() async {
-    _paymentsRepository = ref.watch(paymentsRepositoryProvider);
-    return null;
-  }
+  Future<Payment?> build() async => null;
 
-  /// Verify payment with OTP
   Future<Either<Failure, Payment>> verifyPayment({
-    required String requestId,
+    required String paymentId,
     required String otp,
   }) async {
     state = const AsyncValue.loading();
-
-    final result = await _paymentsRepository.verifyPayment(
-      requestId: requestId,
+    final result = await ref.read(paymentsRepositoryProvider).verifyPayment(
+      paymentId: paymentId,
       otp: otp,
     );
-
-    result.fold(
-      (Failure failure) {
-        state = AsyncValue.error(AppException(failure), StackTrace.current);
-      },
-      (payment) {
-        state = AsyncValue.data(payment);
-      },
+    state = result.fold(
+      (f) => AsyncValue.error(AppException(f), StackTrace.current),
+      (v) => AsyncValue.data(v),
     );
-
     return result;
   }
+
+  Future<Either<Failure, String>> resendOtp({
+    required String paymentId,
+    String otpChannel = 'email',
+  }) async {
+    return ref.read(paymentsRepositoryProvider).resendPaymentOtp(
+      paymentId: paymentId,
+      otpChannel: otpChannel,
+    );
+  }
 }
 
-/// Provider for payment verification
 final paymentVerificationProvider =
     AsyncNotifierProvider<PaymentVerificationNotifier, Payment?>(
-      () => PaymentVerificationNotifier(),
+      PaymentVerificationNotifier.new,
     );
 
-/// State notifier for managing payments list
-class PaymentsListNotifier extends AsyncNotifier<List<Payment>> {
-  late PaymentsRepository _paymentsRepository;
+// ── Payments List ─────────────────────────────────────────────────────────────
 
+class PaymentsListNotifier extends AsyncNotifier<List<Payment>> {
   @override
   Future<List<Payment>> build() async {
-    _paymentsRepository = ref.watch(paymentsRepositoryProvider);
-    // Load payments on app start
-    final result = await _paymentsRepository.getPayments();
-    return result.fold((Failure failure) {
-      throw AppException(failure);
-    }, (payments) => payments);
+    final result = await ref.read(paymentsRepositoryProvider).getPayments();
+    return result.fold((f) => throw AppException(f), (v) => v);
   }
 
-  /// Refresh payments list
   Future<void> refresh() async {
     state = const AsyncValue.loading();
-    final result = await _paymentsRepository.getPayments();
+    final result = await ref.read(paymentsRepositoryProvider).getPayments();
     state = result.fold(
-      (Failure failure) =>
-          AsyncValue.error(AppException(failure), StackTrace.current),
-      (payments) => AsyncValue.data(payments),
-    );
-  }
-
-  /// Get payments with filters
-  Future<Either<Failure, List<Payment>>> getPayments({
-    String? accountId,
-    String? status,
-    DateTime? startDate,
-    DateTime? endDate,
-  }) async {
-    return await _paymentsRepository.getPayments(
-      accountId: accountId,
-      status: status,
-      startDate: startDate,
-      endDate: endDate,
+      (f) => AsyncValue.error(AppException(f), StackTrace.current),
+      AsyncValue.data,
     );
   }
 }
 
-/// Provider for payments list
 final paymentsListProvider =
     AsyncNotifierProvider<PaymentsListNotifier, List<Payment>>(
-      () => PaymentsListNotifier(),
+      PaymentsListNotifier.new,
     );
 
-/// State notifier for managing single payment
-class SinglePaymentNotifier extends AsyncNotifier<Payment?> {
-  final String paymentId;
-  late PaymentsRepository _paymentsRepository;
+// ── Single Payment ────────────────────────────────────────────────────────────
 
-  SinglePaymentNotifier(this.paymentId);
+final singlePaymentProvider = FutureProvider.autoDispose.family<Payment?, String>(
+  (ref, paymentId) async {
+    final result =
+        await ref.read(paymentsRepositoryProvider).getPayment(paymentId);
+    return result.fold((_) => null, (v) => v);
+  },
+);
 
-  @override
-  Future<Payment?> build() async {
-    _paymentsRepository = ref.watch(paymentsRepositoryProvider);
-    final result = await _paymentsRepository.getPayment(paymentId);
-    return result.fold((Failure failure) => null, (payment) => payment);
-  }
+// ── QR Code ───────────────────────────────────────────────────────────────────
 
-  /// Refresh payment details
-  Future<void> refresh() async {
-    state = const AsyncValue.loading();
-    final result = await _paymentsRepository.getPayment(paymentId);
-    state = result.fold(
-      (Failure failure) =>
-          AsyncValue.error(AppException(failure), StackTrace.current),
-      (payment) => AsyncValue.data(payment),
-    );
-  }
-}
-
-/// Provider for single payment by ID
-final singlePaymentProvider = AsyncNotifierProvider.autoDispose
-    .family<SinglePaymentNotifier, Payment?, String>(
-      (arg) => SinglePaymentNotifier(arg),
-    );
+final paymentQrProvider =
+    FutureProvider.autoDispose.family<PaymentQr?, ({double amount, String? description})>(
+  (ref, args) async {
+    final result = await ref
+        .read(paymentsRepositoryProvider)
+        .generatePaymentQr(amount: args.amount, description: args.description);
+    return result.fold((_) => null, (v) => v);
+  },
+);

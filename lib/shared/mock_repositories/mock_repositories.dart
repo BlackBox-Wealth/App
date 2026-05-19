@@ -84,8 +84,8 @@ class MockAuthRepository implements AuthRepository {
     id: uuid.v4(),
     phoneNumber: '+91 9876543210',
     email: 'user@WealthVaultbank.com',
-    fullName: 'Rajesh Kumar',
-    username: 'rajesh.kumar',
+    fullName: 'Nidhi Singh',
+    username: 'nidhisingh',
     avatar: 'https://via.placeholder.com/150',
     kycStatus: KycStatus(
       status: 'completed',

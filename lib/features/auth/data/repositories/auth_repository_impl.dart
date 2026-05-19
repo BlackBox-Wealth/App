@@ -1,7 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:WealthVault/core/errors/failures.dart';
-import 'package:WealthVault/core/utils/result.dart' hide Failure;
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_remote_datasource.dart';
@@ -19,6 +18,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required String password,
     required String fullName,
     required String phone,
+    required String captchaToken,
   }) async {
     try {
       final result = await remoteDataSource.register(
@@ -26,6 +26,7 @@ class AuthRepositoryImpl implements AuthRepository {
         password: password,
         fullName: fullName,
         phone: phone,
+        captchaToken: captchaToken,
       );
       return Right(result.toDomainEntity());
     } on DioException catch (e) {
@@ -95,6 +96,21 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, OtpResponse>> verifyEmailOtp({
+    required String email,
+    required String otp,
+  }) async {
+    try {
+      final result = await remoteDataSource.verifyEmailOtp(email: email, otp: otp);
+      return Right(result.toDomainEntity());
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
   Future<Either<Failure, AuthResponse>> completeRegistration({
     required String email,
     required String password,
@@ -102,6 +118,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required String phone,
     required String emailOtp,
     required String phoneOtp,
+    required String captchaToken,
   }) async {
     try {
       final result = await remoteDataSource.completeRegistration(
@@ -111,6 +128,7 @@ class AuthRepositoryImpl implements AuthRepository {
         phone: phone,
         emailOtp: emailOtp,
         phoneOtp: phoneOtp,
+        captchaToken: captchaToken,
       );
       return Right(result.toDomainEntity());
     } on DioException catch (e) {
@@ -124,11 +142,13 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, AuthResponse>> login({
     required String email,
     required String password,
+    required String captchaToken,
   }) async {
     try {
       final result = await remoteDataSource.login(
         email: email,
         password: password,
+        captchaToken: captchaToken,
       );
       return Right(result.toDomainEntity());
     } on DioException catch (e) {
@@ -191,6 +211,152 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final result = await remoteDataSource.verifyOtp(otp: otp);
       return Right(result.toDomainEntity());
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> reportUnauthorizedLogin() async {
+    try {
+      await remoteDataSource.reportUnauthorizedLogin();
+      return const Right(null);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateRecoveryInfo(
+    ProfileUpdateRequest request,
+  ) async {
+    try {
+      await remoteDataSource.updateRecoveryInfo(request.toJson());
+      return const Right(null);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> sendRecoveryOtp(
+    ProfileUpdateRequest request,
+  ) async {
+    try {
+      await remoteDataSource.sendRecoveryOtp(request.toJson());
+      return const Right(null);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> verifyAndUpdateRecoveryInfo({
+    String? recoveryEmail,
+    String? recoveryPhone,
+    String? emailOtp,
+    String? phoneOtp,
+  }) async {
+    try {
+      await remoteDataSource.verifyAndUpdateRecoveryInfo(
+        recoveryEmail: recoveryEmail,
+        recoveryPhone: recoveryPhone,
+        emailOtp: emailOtp,
+        phoneOtp: phoneOtp,
+      );
+      return const Right(null);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> requestPasswordReset({
+    required String email,
+  }) async {
+    try {
+      await remoteDataSource.requestPasswordReset(email: email);
+      return const Right(null);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> resetPassword({
+    required String email,
+    required String otp,
+    required String newPassword,
+  }) async {
+    try {
+      await remoteDataSource.resetPassword(
+        email: email,
+        otp: otp,
+        newPassword: newPassword,
+      );
+      return const Right(null);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateProfile(
+    ProfileUpdateRequest request,
+  ) async {
+    try {
+      await remoteDataSource.updateProfile(request.toJson());
+      return const Right(null);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<SessionInfo>>> getActiveSessions() async {
+    try {
+      final result = await remoteDataSource.getActiveSessions();
+      return Right(result);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> revokeAllSessions() async {
+    try {
+      await remoteDataSource.revokeAllSessions();
+      return const Right(null);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> revokeSession({required String sessionId}) async {
+    try {
+      await remoteDataSource.revokeSession(sessionId: sessionId);
+      return const Right(null);
     } on DioException catch (e) {
       return Left(_mapDioExceptionToFailure(e));
     } catch (e) {

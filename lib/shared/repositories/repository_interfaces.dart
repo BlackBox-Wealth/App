@@ -221,6 +221,29 @@ abstract class TaxRepository {
   Future<Either<Failure, String>> downloadTaxReport();
 }
 
+// ==================== Credit Repository ====================
+
+abstract class CreditRepository {
+  Future<Either<Failure, dynamic>> getCreditScore();
+}
+
+// ==================== Risk Repository ====================
+
+abstract class RiskRepository {
+  Future<Either<Failure, dynamic>> getRiskSummary();
+}
+
+// ==================== Agents Repository ====================
+
+abstract class AgentsRepository {
+  Future<Either<Failure, dynamic>> chatWithAdvisor(
+    Map<String, dynamic> request,
+  );
+  Future<Either<Failure, dynamic>> chatWithTeacher(
+    Map<String, dynamic> request,
+  );
+}
+
 // ==================== Security Repository ====================
 
 abstract class SecurityRepository {

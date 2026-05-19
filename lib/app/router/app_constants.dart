@@ -3,13 +3,19 @@
 abstract class AuthRoutes {
   static const String splash = '/splash';
   static const String login = '/login';
+  static const String register = '/register';
   static const String otpVerification = '/otp-verification';
   static const String mpinSetup = '/mpin-setup';
   static const String biometricSetup = '/biometric-setup';
+  static const String biometricLogin = '/biometric-login';
   static const String deviceVerification = '/device-verification';
   static const String forgotPassword = '/forgot-password';
   static const String forgotUsername = '/forgot-username';
   static const String captchaVerification = '/captcha-verification';
+  static const String phoneVerification = '/phone-verification';
+  static const String stepUpOtp = '/step-up-otp';
+  static const String recoveryInfo = '/recovery-info';
+  static const String manageProfile = '/manage-profile';
 }
 
 /// Onboarding routes (outside shell)
@@ -31,6 +37,8 @@ abstract class MainRoutes {
 /// Banking module routes
 abstract class BankingRoutes {
   static const String transactions = '/transactions';
+  static const String transactionDetail = '/transactions/detail';
+  static const String spendingAnalysis = '/transactions/spending';
   static const String cards = '/cards';
   static const String deposits = '/deposits';
 }
@@ -80,6 +88,39 @@ abstract class PortfolioRoutes {
   static const String sips = '/portfolio/sips';
 }
 
+/// Assets module routes
+abstract class AssetsRoutes {
+  static const String assets = '/assets';
+  static const String addAsset = '/assets/add';
+}
+
+/// Budgets module routes
+abstract class BudgetsRoutes {
+  static const String budgets = '/budgets';
+  static const String setBudget = '/budgets/set';
+}
+
+/// Credit module routes
+abstract class CreditRoutes {
+  static const String creditScore = '/credit-score';
+}
+
+/// Tax module routes
+abstract class TaxRoutes {
+  static const String taxSummary = '/tax-summary';
+}
+
+/// Risk module routes
+abstract class RiskRoutes {
+  static const String riskSummary = '/risk-summary';
+}
+
+/// Agents module routes
+abstract class AgentsRoutes {
+  static const String advisor = '/agents/advisor';
+  static const String teacher = '/agents/teacher';
+}
+
 /// Goals module routes
 abstract class GoalsRoutes {
   static const String goals = '/goals';
@@ -103,8 +144,30 @@ abstract class NotificationsRoutes {
   static const String notifications = '/notifications';
 }
 
+/// KYC / AA module routes
+abstract class KycRoutes {
+  static const String kycStatus = '/kyc/status';
+  static const String kycUpload = '/kyc/upload';
+  static const String aaConsent = '/aa/consent';
+  static const String aaAccounts = '/aa/accounts';
+  static String aaTransactions(String accountId) =>
+      '/aa/accounts/$accountId/transactions';
+}
+
+/// Loans module routes
+abstract class LoansRoutes {
+  static const String loans = '/loans';
+  static const String applyLoan = '/loans/apply';
+  static String loanDetail(String id) => '/loans/$id';
+}
+
 /// AI Features routes
 abstract class AIRoutes {
   static const String agentic = '/agentic';
   static const String rag = '/rag';
+}
+
+/// Family module routes
+abstract class FamilyRoutes {
+  static const String family = '/family';
 }

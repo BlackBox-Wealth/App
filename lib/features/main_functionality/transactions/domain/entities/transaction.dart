@@ -9,6 +9,7 @@ class Transaction {
   final String description;
   final String status; // 'completed', 'pending', 'failed'
   final double riskScore;
+  final String? budgetAlert;
   final DateTime createdAt;
   final String? toAccountId;
 
@@ -22,6 +23,7 @@ class Transaction {
     required this.description,
     required this.status,
     required this.riskScore,
+    this.budgetAlert,
     required this.createdAt,
     this.toAccountId,
   });
@@ -36,6 +38,7 @@ class Transaction {
     String? description,
     String? status,
     double? riskScore,
+    String? budgetAlert,
     DateTime? createdAt,
     String? toAccountId,
   }) {
@@ -49,6 +52,7 @@ class Transaction {
       description: description ?? this.description,
       status: status ?? this.status,
       riskScore: riskScore ?? this.riskScore,
+      budgetAlert: budgetAlert ?? this.budgetAlert,
       createdAt: createdAt ?? this.createdAt,
       toAccountId: toAccountId ?? this.toAccountId,
     );
@@ -75,6 +79,7 @@ class Transaction {
           description == other.description &&
           status == other.status &&
           riskScore == other.riskScore &&
+          budgetAlert == other.budgetAlert &&
           createdAt == other.createdAt &&
           toAccountId == other.toAccountId;
 
@@ -89,6 +94,7 @@ class Transaction {
       description.hashCode ^
       status.hashCode ^
       riskScore.hashCode ^
+      budgetAlert.hashCode ^
       createdAt.hashCode ^
       toAccountId.hashCode;
 }

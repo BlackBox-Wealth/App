@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dartz/dartz.dart';
 import 'package:WealthVault/core/errors/failures.dart';
 import 'package:WealthVault/core/network/http_client.dart';
-import 'package:WealthVault/core/utils/result.dart' hide Failure;
 import 'package:WealthVault/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:WealthVault/features/auth/data/repositories/auth_repository_impl.dart';
 import '../../domain/entities/user.dart';
@@ -46,12 +45,14 @@ class AuthNotifier extends AsyncNotifier<User?> {
     required String password,
     required String fullName,
     required String phone,
+    required String captchaToken,
   }) async {
     final result = await _authRepository.register(
       email: email,
       password: password,
       fullName: fullName,
       phone: phone,
+      captchaToken: captchaToken,
     );
 
     result.fold(
@@ -68,17 +69,17 @@ class AuthNotifier extends AsyncNotifier<User?> {
   Future<Either<Failure, AuthResponse>> login({
     required String email,
     required String password,
+    required String captchaToken,
   }) async {
     final result = await _authRepository.login(
       email: email,
       password: password,
+      captchaToken: captchaToken,
     );
 
     result.fold(
       (failure) => state = AsyncValue.error(failure, StackTrace.current),
-      (authResponse) {
-        state = AsyncValue.data(authResponse.user);
-      },
+      (authResponse) => state = AsyncValue.data(authResponse.user),
     );
 
     return result;
@@ -120,6 +121,14 @@ class AuthNotifier extends AsyncNotifier<User?> {
     return await _authRepository.sendEmailOtp(email: email);
   }
 
+  /// Verify email OTP during registration
+  Future<Either<Failure, OtpResponse>> verifyEmailOtp({
+    required String email,
+    required String otp,
+  }) async {
+    return await _authRepository.verifyEmailOtp(email: email, otp: otp);
+  }
+
   /// Send phone OTP for registration
   Future<Either<Failure, OtpResponse>> sendPhoneOtpForRegistration({
     required String phone,
@@ -135,6 +144,7 @@ class AuthNotifier extends AsyncNotifier<User?> {
     required String phone,
     required String emailOtp,
     required String phoneOtp,
+    required String captchaToken,
   }) async {
     final result = await _authRepository.completeRegistration(
       email: email,
@@ -143,13 +153,12 @@ class AuthNotifier extends AsyncNotifier<User?> {
       phone: phone,
       emailOtp: emailOtp,
       phoneOtp: phoneOtp,
+      captchaToken: captchaToken,
     );
 
     result.fold(
       (failure) => state = AsyncValue.error(failure, StackTrace.current),
-      (authResponse) {
-        state = AsyncValue.data(authResponse.user);
-      },
+      (authResponse) => state = AsyncValue.data(authResponse.user),
     );
 
     return result;
@@ -178,6 +187,81 @@ class AuthNotifier extends AsyncNotifier<User?> {
   Future<Either<Failure, OtpResponse>> verifyOtp({required String otp}) async {
     return await _authRepository.verifyOtp(otp: otp);
   }
+
+  /// Report unauthorized login — clears state and flags for review
+  Future<Either<Failure, void>> reportUnauthorizedLogin() async {
+    final result = await _authRepository.reportUnauthorizedLogin();
+    result.fold(
+      (f) => null,
+      (_) => state = const AsyncValue.data(null),
+    );
+    return result;
+  }
+
+  /// Update recovery info
+  Future<Either<Failure, void>> updateRecoveryInfo(
+    ProfileUpdateRequest request,
+  ) async {
+    return await _authRepository.updateRecoveryInfo(request);
+  }
+
+  /// Send OTP to recovery contacts
+  Future<Either<Failure, void>> sendRecoveryOtp(
+    ProfileUpdateRequest request,
+  ) async {
+    return await _authRepository.sendRecoveryOtp(request);
+  }
+
+  /// Verify OTPs and update recovery info
+  Future<Either<Failure, void>> verifyAndUpdateRecoveryInfo({
+    String? recoveryEmail,
+    String? recoveryPhone,
+    String? emailOtp,
+    String? phoneOtp,
+  }) async {
+    return await _authRepository.verifyAndUpdateRecoveryInfo(
+      recoveryEmail: recoveryEmail,
+      recoveryPhone: recoveryPhone,
+      emailOtp: emailOtp,
+      phoneOtp: phoneOtp,
+    );
+  }
+
+  /// Request password reset — sends OTP to recovery email/phone
+  Future<Either<Failure, void>> requestPasswordReset({
+    required String email,
+  }) async {
+    return await _authRepository.requestPasswordReset(email: email);
+  }
+
+  /// Reset password with OTP
+  Future<Either<Failure, void>> resetPassword({
+    required String email,
+    required String otp,
+    required String newPassword,
+  }) async {
+    return await _authRepository.resetPassword(
+      email: email,
+      otp: otp,
+      newPassword: newPassword,
+    );
+  }
+
+  /// Update non-sensitive profile information
+  Future<Either<Failure, void>> updateProfile(
+    ProfileUpdateRequest request,
+  ) async {
+    final result = await _authRepository.updateProfile(request);
+    // Refresh user state on success
+    result.fold(
+      (f) => null,
+      (_) async {
+        final userResult = await _authRepository.getCurrentUser();
+        userResult.fold((f) => null, (user) => state = AsyncValue.data(user));
+      },
+    );
+    return result;
+  }
 }
 
 /// Provider for auth notifier
@@ -196,3 +280,42 @@ final currentUserProvider = Provider<User?>((ref) {
   final authState = ref.watch(authProvider);
   return authState.maybeWhen(data: (user) => user, orElse: () => null);
 });
+
+/// Sessions notifier — manages active sessions state
+class SessionsNotifier extends AsyncNotifier<List<SessionInfo>> {
+  late AuthRepository _authRepository;
+
+  @override
+  Future<List<SessionInfo>> build() async {
+    _authRepository = ref.watch(authRepositoryProvider);
+    final result = await _authRepository.getActiveSessions();
+    return result.fold((_) => [], (sessions) => sessions);
+  }
+
+  Future<Either<Failure, void>> revokeSession(String sessionId) async {
+    final result = await _authRepository.revokeSession(sessionId: sessionId);
+    result.fold(
+      (f) => null,
+      (_) => state = AsyncValue.data(
+        state.value?.where((s) => s.sessionId != sessionId).toList() ?? [],
+      ),
+    );
+    return result;
+  }
+
+  Future<Either<Failure, void>> revokeAllSessions() async {
+    final result = await _authRepository.revokeAllSessions();
+    result.fold(
+      (f) => null,
+      (_) => state = AsyncValue.data(
+        state.value?.where((s) => s.isCurrent).toList() ?? [],
+      ),
+    );
+    return result;
+  }
+}
+
+/// Provider for sessions notifier
+final sessionsProvider = AsyncNotifierProvider<SessionsNotifier, List<SessionInfo>>(
+  () => SessionsNotifier(),
+);

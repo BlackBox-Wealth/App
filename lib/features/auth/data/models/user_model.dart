@@ -16,6 +16,13 @@ abstract class UserModel with _$UserModel {
     required bool is_active,
     required DateTime created_at,
     String? avatar_url,
+    String? recovery_email,
+    String? recovery_phone,
+    bool? is_first_time_investor,
+    bool? is_new_user,
+    String? language,
+    String? theme_mode,
+    Map<String, dynamic>? accessibility,
   }) = _UserModel;
 
   const UserModel._();
@@ -36,6 +43,13 @@ extension UserModelMapper on UserModel {
       isActive: is_active,
       createdAt: created_at,
       avatarUrl: avatar_url,
+      recoveryEmail: recovery_email,
+      recoveryPhone: recovery_phone,
+      isFirstTimeInvestor: is_first_time_investor,
+      isNewUser: is_new_user,
+      language: language,
+      themeMode: theme_mode,
+      accessibility: accessibility,
     );
   }
 }
@@ -52,6 +66,13 @@ extension UserDomainMapper on User {
       is_active: isActive,
       created_at: createdAt,
       avatar_url: avatarUrl,
+      recovery_email: recoveryEmail,
+      recovery_phone: recoveryPhone,
+      is_first_time_investor: isFirstTimeInvestor,
+      is_new_user: isNewUser,
+      language: language,
+      theme_mode: themeMode,
+      accessibility: accessibility,
     );
   }
 }

@@ -72,6 +72,16 @@ class AppNavigationDrawer extends StatelessWidget {
           icon: CupertinoIcons.money_dollar,
           route: '/accounts/deposits',
         ),
+        DrawerItem(
+          label: 'Loans',
+          icon: CupertinoIcons.doc_text_fill,
+          route: '/loans',
+        ),
+        DrawerItem(
+          label: 'Family',
+          icon: CupertinoIcons.person_2_fill,
+          route: '/family',
+        ),
       ],
     ),
 
@@ -104,9 +114,32 @@ class AppNavigationDrawer extends StatelessWidget {
           route: '/insights/assistant',
         ),
         DrawerItem(
+          label: 'Wealth Advisor',
+          icon: CupertinoIcons.person_crop_circle_badge_checkmark,
+          route: '/agents/advisor',
+        ),
+        DrawerItem(
+          label: 'Wealth Teacher',
+          icon: CupertinoIcons.book_circle,
+          route: '/agents/teacher',
+        ),
+        DrawerItem(
           label: 'Insights',
           icon: CupertinoIcons.lightbulb,
           route: '/insights',
+        ),
+      ],
+    ),
+
+    // ============== RISK & COMPLIANCE ==============
+    DrawerSection(
+      title: 'RISK & COMPLIANCE',
+      sectionIcon: CupertinoIcons.shield_fill,
+      items: [
+        DrawerItem(
+          label: 'Risk Summary',
+          icon: CupertinoIcons.exclamationmark_shield,
+          route: '/risk-summary',
         ),
       ],
     ),
@@ -240,7 +273,7 @@ class AppNavigationDrawer extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'Ajay Kumar',
+                        'Nidhi Singh',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 22,
@@ -250,7 +283,7 @@ class AppNavigationDrawer extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        'ajay.kumar@securewealth.com',
+                        'user@WealthVaultbank.com',
                         style: TextStyle(
                           color: Colors.white.withOpacity(0.5),
                           fontSize: 12,

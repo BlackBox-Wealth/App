@@ -149,6 +149,33 @@ class HttpClient {
     }
   }
 
+  /// PATCH request
+  Future<T> patch<T>(
+    String endpoint, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+    required T Function(dynamic) fromJson,
+  }) async {
+    try {
+      final response = await _dio.patch(
+        endpoint,
+        data: data,
+        queryParameters: queryParameters,
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return fromJson(response.data);
+      } else {
+        throw ServerFailure(
+          message: response.statusMessage ?? 'Unknown error',
+          statusCode: response.statusCode,
+        );
+      }
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+  }
+
   /// DELETE request
   Future<T> delete<T>(
     String endpoint, {

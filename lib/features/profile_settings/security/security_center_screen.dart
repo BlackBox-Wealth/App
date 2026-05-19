@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:WealthVault/app/di/providers.dart';
+import 'package:WealthVault/app/router/app_constants.dart';
 import 'package:WealthVault/app/theme/app_theme.dart';
 import 'package:WealthVault/core/widgets/common_widgets.dart';
+import 'package:WealthVault/features/auth/presentation/providers/auth_provider.dart' show authProvider;
 
 /// Security Center Screen - Main hub for security and fraud prevention
 class SecurityCenterScreen extends ConsumerWidget {
@@ -13,6 +16,7 @@ class SecurityCenterScreen extends ConsumerWidget {
     final securityScoreAsync = ref.watch(securityScoreProvider);
     final trustedDevicesAsync = ref.watch(trustedDevicesProvider);
     final securityEventsAsync = ref.watch(securityEventsProvider);
+    final sessionsAsync = ref.watch(sessionsProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Security Center'), elevation: 0),
@@ -21,6 +25,7 @@ class SecurityCenterScreen extends ConsumerWidget {
           ref.refresh(securityScoreProvider);
           ref.refresh(trustedDevicesProvider);
           ref.refresh(securityEventsProvider);
+          ref.refresh(sessionsProvider);
         },
         child: CustomScrollView(
           slivers: [
@@ -44,7 +49,55 @@ class SecurityCenterScreen extends ConsumerWidget {
               ),
             ),
 
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 16)),
+
+            // This wasn't me banner
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: AppTheme.dangerColor.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: AppTheme.dangerColor.withValues(alpha: 0.3)),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.gpp_bad_outlined, color: AppTheme.dangerColor),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Suspicious login?',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.dangerColor,
+                              ),
+                            ),
+                            Text(
+                              'Tap below if you didn\'t authorise a recent login.',
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: AppTheme.dangerColor,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => _showReportUnauthorizedDialog(context, ref),
+                        style: TextButton.styleFrom(foregroundColor: AppTheme.dangerColor),
+                        child: const Text('This wasn\'t me'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            const SliverToBoxAdapter(child: SizedBox(height: 8)),
 
             // Trusted Devices Section
             SliverToBoxAdapter(
@@ -88,6 +141,70 @@ class SecurityCenterScreen extends ConsumerWidget {
                             child: _buildDeviceCard(context, device, index),
                           );
                         }, childCount: devices.length),
+                      ),
+              ),
+            ),
+
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+
+            // Active Sessions Section
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Active Sessions',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    sessionsAsync.maybeWhen(
+                      data: (sessions) => sessions.length > 1
+                          ? TextButton(
+                              onPressed: () => _showRevokeAllDialog(context, ref),
+                              child: const Text(
+                                'Revoke All',
+                                style: TextStyle(color: AppTheme.dangerColor),
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                      orElse: () => const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            const SliverToBoxAdapter(child: SizedBox(height: 12)),
+
+            sessionsAsync.when(
+              loading: () => const SliverToBoxAdapter(
+                child: SizedBox(height: 100, child: LoadingWidget()),
+              ),
+              error: (err, stack) => const SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 100,
+                  child: ErrorMessageWidget(message: 'Failed to load sessions'),
+                ),
+              ),
+              data: (sessions) => SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                sliver: sessions.isEmpty
+                    ? SliverToBoxAdapter(
+                        child: EmptyStateWidget(
+                          title: 'No Active Sessions',
+                          subtitle: 'Your active login sessions will appear here',
+                          icon: Icons.devices_outlined,
+                        ),
+                      )
+                    : SliverList(
+                        delegate: SliverChildBuilderDelegate(
+                          (context, index) => Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: _buildSessionCard(context, ref, sessions[index]),
+                          ),
+                          childCount: sessions.length,
+                        ),
                       ),
               ),
             ),
@@ -159,13 +276,31 @@ class SecurityCenterScreen extends ConsumerWidget {
           context,
           Icons.lock_reset_outlined,
           'Change Password',
-          () {},
+          () => context.push(AuthRoutes.forgotPassword),
+        ),
+        _buildQuickActionCard(
+          context,
+          Icons.phone_android_outlined,
+          'Verify Phone',
+          () => context.push(AuthRoutes.phoneVerification),
+        ),
+        _buildQuickActionCard(
+          context,
+          Icons.health_and_safety_outlined,
+          'Recovery Info',
+          () => context.push(AuthRoutes.recoveryInfo),
         ),
         _buildQuickActionCard(
           context,
           Icons.devices_other_outlined,
           'Manage Devices',
           () {},
+        ),
+        _buildQuickActionCard(
+          context,
+          Icons.verified_user_outlined,
+          'Step-Up OTP',
+          () => context.push(AuthRoutes.stepUpOtp),
         ),
       ],
     );
@@ -357,6 +492,140 @@ class SecurityCenterScreen extends ConsumerWidget {
     );
   }
 
+  Widget _buildSessionCard(BuildContext context, WidgetRef ref, dynamic session) {
+    final isCurrent = session.isCurrent as bool? ?? false;
+    return WealthVaultCard(
+      backgroundColor: isCurrent ? AppTheme.successColor.withOpacity(0.05) : null,
+      borderColor: isCurrent ? AppTheme.successColor : null,
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: AppTheme.primaryColor.withOpacity(0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              session.deviceInfo.deviceType == 'mobile'
+                  ? Icons.smartphone_outlined
+                  : Icons.computer_outlined,
+              color: AppTheme.primaryColor,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      '${session.deviceInfo.browser ?? 'Unknown'} on ${session.deviceInfo.os ?? 'Unknown'}',
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
+                    if (isCurrent) ...[
+                      const SizedBox(width: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: AppTheme.successColor,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: const Text(
+                          'Current',
+                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${session.ipAddress ?? 'Unknown IP'} • Last active: ${session.lastActive ?? 'N/A'}',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppTheme.grey600),
+                ),
+              ],
+            ),
+          ),
+          if (!isCurrent)
+            IconButton(
+              icon: const Icon(Icons.logout, color: AppTheme.dangerColor, size: 20),
+              tooltip: 'Revoke session',
+              onPressed: () => _showRevokeSessionDialog(context, ref, session.sessionId as String),
+            ),
+        ],
+      ),
+    );
+  }
+
+  void _showRevokeSessionDialog(BuildContext context, WidgetRef ref, String sessionId) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Revoke Session'),
+        content: const Text('This will log out the selected session. Continue?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('CANCEL'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.pop(dialogContext);
+              final result = await ref.read(sessionsProvider.notifier).revokeSession(sessionId);
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      result.isRight() ? 'Session revoked' : 'Failed to revoke session',
+                    ),
+                  ),
+                );
+              }
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: AppTheme.dangerColor),
+            child: const Text('REVOKE'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showRevokeAllDialog(BuildContext context, WidgetRef ref) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Revoke All Sessions'),
+        content: const Text('This will log out all other active sessions. Your current session will remain active.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('CANCEL'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.pop(dialogContext);
+              final result = await ref.read(sessionsProvider.notifier).revokeAllSessions();
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      result.isRight() ? 'All other sessions revoked' : 'Failed to revoke sessions',
+                    ),
+                  ),
+                );
+              }
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: AppTheme.dangerColor),
+            child: const Text('REVOKE ALL'),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showRemoveDeviceDialog(BuildContext context, dynamic device) {
     showDialog(
       context: context,
@@ -381,6 +650,42 @@ class SecurityCenterScreen extends ConsumerWidget {
               backgroundColor: AppTheme.dangerColor,
             ),
             child: const Text('REMOVE'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showReportUnauthorizedDialog(BuildContext context, WidgetRef ref) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.warning_amber_rounded, color: AppTheme.dangerColor),
+            SizedBox(width: 8),
+            Text('Report Unauthorized Login'),
+          ],
+        ),
+        content: const Text(
+          'This will log you out and flag your account for security review. Continue?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('CANCEL'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.pop(dialogContext);
+              // POST /auth/security/report
+              await ref.read(authProvider.notifier).reportUnauthorizedLogin();
+              if (context.mounted) context.go(AuthRoutes.login);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.dangerColor,
+            ),
+            child: const Text('REPORT & LOGOUT'),
           ),
         ],
       ),

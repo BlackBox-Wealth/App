@@ -24,6 +24,15 @@ abstract class AccountsRemoteDataSource {
     required String ifscCode,
     required String accountHolderName,
   });
+
+  /// Delete an account
+  Future<void> deleteAccount(String accountId);
+
+  /// Freeze an account
+  Future<String> freezeAccount(String accountId);
+
+  /// Unfreeze an account
+  Future<String> unfreezeAccount(String accountId);
 }
 
 /// Implementation of accounts remote data source
@@ -88,6 +97,30 @@ class AccountsRemoteDataSourceImpl implements AccountsRemoteDataSource {
         'account_holder_name': accountHolderName,
       },
       fromJson: (data) => AccountModel.fromJson(data),
+    );
+  }
+
+  @override
+  Future<void> deleteAccount(String accountId) async {
+    await _httpClient.delete(
+      '/accounts/$accountId',
+      fromJson: (_) {},
+    );
+  }
+
+  @override
+  Future<String> freezeAccount(String accountId) async {
+    return await _httpClient.put(
+      '/accounts/$accountId/freeze',
+      fromJson: (data) => data.toString(),
+    );
+  }
+
+  @override
+  Future<String> unfreezeAccount(String accountId) async {
+    return await _httpClient.put(
+      '/accounts/$accountId/unfreeze',
+      fromJson: (data) => data.toString(),
     );
   }
 }

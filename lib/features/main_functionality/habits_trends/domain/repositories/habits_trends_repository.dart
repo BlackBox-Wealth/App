@@ -5,8 +5,6 @@ import 'package:WealthVault/features/main_functionality/habits_trends/domain/ent
 import 'package:WealthVault/features/main_functionality/habits_trends/domain/entities/savings_habit.dart';
 import 'package:WealthVault/features/main_functionality/habits_trends/domain/entities/spending_habit.dart';
 import 'package:WealthVault/features/main_functionality/habits_trends/domain/entities/trend_data_point.dart';
-import 'package:WealthVault/shared/repositories/repository_interfaces.dart'
-    hide Either;
 
 /// Abstract repository interface for habits and trends
 abstract class HabitsTrendsRepository {

@@ -8,16 +8,17 @@ part 'transaction_model.g.dart';
 abstract class TransactionModel with _$TransactionModel {
   const factory TransactionModel({
     required String id,
-    required String account_id,
-    required String user_id,
+    required String accountId,
+    required String userId,
     required double amount,
-    required String transaction_type,
+    required String transactionType,
     required String category,
     required String description,
     required String status,
-    required double risk_score,
-    required DateTime created_at,
-    String? to_account_id,
+    required double riskScore,
+    String? budgetAlert,
+    required DateTime createdAt,
+    String? toAccountId,
   }) = _TransactionModel;
 
   const TransactionModel._();
@@ -29,8 +30,8 @@ abstract class TransactionModel with _$TransactionModel {
 @freezed
 abstract class SpendingAnalysisModel with _$SpendingAnalysisModel {
   const factory SpendingAnalysisModel({
-    required int period_months,
-    required double total_spent,
+    required int periodMonths,
+    required double totalSpent,
     required List<CategorySpendingModel> categories,
   }) = _SpendingAnalysisModel;
 
@@ -56,61 +57,37 @@ abstract class CategorySpendingModel with _$CategorySpendingModel {
       _$CategorySpendingModelFromJson(json);
 }
 
-// Mappers
 extension TransactionModelMapper on TransactionModel {
-  Transaction toDomainEntity() {
-    return Transaction(
-      id: id,
-      accountId: account_id,
-      userId: user_id,
-      amount: amount.toDouble(),
-      transactionType: transaction_type,
-      category: category,
-      description: description,
-      status: status,
-      riskScore: risk_score,
-      createdAt: created_at,
-      toAccountId: to_account_id,
-    );
-  }
-}
-
-extension TransactionDomainMapper on Transaction {
-  TransactionModel toModel() {
-    return TransactionModel(
-      id: id,
-      account_id: accountId,
-      user_id: userId,
-      amount: amount,
-      transaction_type: transactionType,
-      category: category,
-      description: description,
-      status: status,
-      risk_score: riskScore,
-      created_at: createdAt,
-      to_account_id: toAccountId,
-    );
-  }
+  Transaction toDomainEntity() => Transaction(
+        id: id,
+        accountId: accountId,
+        userId: userId,
+        amount: amount,
+        transactionType: transactionType,
+        category: category,
+        description: description,
+        status: status,
+        riskScore: riskScore,
+        budgetAlert: budgetAlert,
+        createdAt: createdAt,
+        toAccountId: toAccountId,
+      );
 }
 
 extension SpendingAnalysisModelMapper on SpendingAnalysisModel {
-  SpendingAnalysis toDomainEntity() {
-    return SpendingAnalysis(
-      periodMonths: period_months,
-      totalSpent: total_spent,
-      categories: categories.map((cat) => cat.toDomainEntity()).toList(),
-    );
-  }
+  SpendingAnalysis toDomainEntity() => SpendingAnalysis(
+        periodMonths: periodMonths,
+        totalSpent: totalSpent,
+        categories: categories.map((c) => c.toDomainEntity()).toList(),
+      );
 }
 
 extension CategorySpendingModelMapper on CategorySpendingModel {
-  CategorySpending toDomainEntity() {
-    return CategorySpending(
-      category: category,
-      total: total,
-      count: count,
-      average: average,
-      percentage: percentage,
-    );
-  }
+  CategorySpending toDomainEntity() => CategorySpending(
+        category: category,
+        total: total,
+        count: count,
+        average: average,
+        percentage: percentage,
+      );
 }

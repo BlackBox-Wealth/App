@@ -1,36 +1,29 @@
 import '../../../../../core/network/http_client.dart';
 import '../models/transaction_model.dart';
 
-/// Abstract interface for transactions remote data source
 abstract class TransactionsRemoteDataSource {
-  /// Create a transaction (transfer/payment)
   Future<TransactionModel> createTransaction({
-    required String fromAccountId,
-    required String toAccountId,
+    required String accountId,
     required double amount,
-    required String description,
+    required String transactionType,
     required String category,
+    required String description,
+    String? toAccountId,
   });
 
-  /// Get transactions list with filters
   Future<List<TransactionModel>> getTransactions({
     String? accountId,
     String? category,
-    String? status,
-    DateTime? startDate,
-    DateTime? endDate,
+    int? days,
+    int limit,
+    int skip,
   });
 
-  /// Get spending analysis by category
-  Future<SpendingAnalysisModel> getSpendingAnalysis({
-    required int periodMonths,
-  });
+  Future<SpendingAnalysisModel> getSpendingAnalysis({int months});
 
-  /// Get single transaction by ID
   Future<TransactionModel> getTransaction(String transactionId);
 }
 
-/// Implementation of transactions remote data source
 class TransactionsRemoteDataSourceImpl implements TransactionsRemoteDataSource {
   final HttpClient _httpClient;
 
@@ -38,21 +31,25 @@ class TransactionsRemoteDataSourceImpl implements TransactionsRemoteDataSource {
 
   @override
   Future<TransactionModel> createTransaction({
-    required String fromAccountId,
-    required String toAccountId,
+    required String accountId,
     required double amount,
-    required String description,
+    required String transactionType,
     required String category,
+    required String description,
+    String? toAccountId,
   }) async {
+    final data = <String, dynamic>{
+      'account_id': accountId,
+      'amount': amount,
+      'transaction_type': transactionType,
+      'category': category,
+      'description': description,
+    };
+    if (toAccountId != null) data['to_account_id'] = toAccountId;
+
     return await _httpClient.post(
       '/transactions/',
-      data: {
-        'from_account_id': fromAccountId,
-        'to_account_id': toAccountId,
-        'amount': amount,
-        'description': description,
-        'category': category,
-      },
+      data: data,
       fromJson: (data) => TransactionModel.fromJson(data),
     );
   }
@@ -61,17 +58,14 @@ class TransactionsRemoteDataSourceImpl implements TransactionsRemoteDataSource {
   Future<List<TransactionModel>> getTransactions({
     String? accountId,
     String? category,
-    String? status,
-    DateTime? startDate,
-    DateTime? endDate,
+    int? days,
+    int limit = 50,
+    int skip = 0,
   }) async {
-    final queryParams = <String, dynamic>{};
+    final queryParams = <String, dynamic>{'limit': limit, 'skip': skip};
     if (accountId != null) queryParams['account_id'] = accountId;
     if (category != null) queryParams['category'] = category;
-    if (status != null) queryParams['status'] = status;
-    if (startDate != null)
-      queryParams['start_date'] = startDate.toIso8601String();
-    if (endDate != null) queryParams['end_date'] = endDate.toIso8601String();
+    if (days != null) queryParams['days'] = days;
 
     return await _httpClient.get(
       '/transactions/',
@@ -80,18 +74,16 @@ class TransactionsRemoteDataSourceImpl implements TransactionsRemoteDataSource {
         if (data is List) {
           return data.map((json) => TransactionModel.fromJson(json)).toList();
         }
-        return [];
+        return <TransactionModel>[];
       },
     );
   }
 
   @override
-  Future<SpendingAnalysisModel> getSpendingAnalysis({
-    required int periodMonths,
-  }) async {
+  Future<SpendingAnalysisModel> getSpendingAnalysis({int months = 3}) async {
     return await _httpClient.get(
       '/transactions/spending-analysis',
-      queryParameters: {'period_months': periodMonths},
+      queryParameters: {'months': months},
       fromJson: (data) => SpendingAnalysisModel.fromJson(data),
     );
   }

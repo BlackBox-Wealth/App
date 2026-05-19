@@ -25,4 +25,13 @@ abstract class AccountsRepository {
     required String ifscCode,
     required String accountHolderName,
   });
+
+  /// Delete an account
+  Future<Either<Failure, void>> deleteAccount(String accountId);
+
+  /// Freeze an account
+  Future<Either<Failure, String>> freezeAccount(String accountId);
+
+  /// Unfreeze an account
+  Future<Either<Failure, String>> unfreezeAccount(String accountId);
 }

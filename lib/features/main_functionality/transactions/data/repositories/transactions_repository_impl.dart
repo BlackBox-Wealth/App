@@ -1,12 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:WealthVault/core/errors/failures.dart';
-import 'package:WealthVault/features/main_functionality/transactions/data/models/transaction_model.dart';
+import '../models/transaction_model.dart';
 import '../../domain/entities/transaction.dart';
 import '../../domain/repositories/transactions_repository.dart';
 import '../datasources/transactions_remote_datasource.dart';
 
-/// Implementation of transactions repository
 class TransactionsRepositoryImpl implements TransactionsRepository {
   final TransactionsRemoteDataSource remoteDataSource;
 
@@ -14,23 +13,25 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
 
   @override
   Future<Either<Failure, Transaction>> createTransaction({
-    required String fromAccountId,
-    required String toAccountId,
+    required String accountId,
     required double amount,
-    required String description,
+    required String transactionType,
     required String category,
+    required String description,
+    String? toAccountId,
   }) async {
     try {
       final result = await remoteDataSource.createTransaction(
-        fromAccountId: fromAccountId,
-        toAccountId: toAccountId,
+        accountId: accountId,
         amount: amount,
-        description: description,
+        transactionType: transactionType,
         category: category,
+        description: description,
+        toAccountId: toAccountId,
       );
       return Right(result.toDomainEntity());
     } on DioException catch (e) {
-      return Left(_mapDioExceptionToFailure(e));
+      return Left(_mapError(e));
     } catch (e) {
       return Left(ServerFailure(message: e.toString(), originalError: e));
     }
@@ -40,21 +41,21 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
   Future<Either<Failure, List<Transaction>>> getTransactions({
     String? accountId,
     String? category,
-    String? status,
-    DateTime? startDate,
-    DateTime? endDate,
+    int? days,
+    int limit = 50,
+    int skip = 0,
   }) async {
     try {
       final result = await remoteDataSource.getTransactions(
         accountId: accountId,
         category: category,
-        status: status,
-        startDate: startDate,
-        endDate: endDate,
+        days: days,
+        limit: limit,
+        skip: skip,
       );
-      return Right(result.map((model) => model.toDomainEntity()).toList());
+      return Right(result.map((m) => m.toDomainEntity()).toList());
     } on DioException catch (e) {
-      return Left(_mapDioExceptionToFailure(e));
+      return Left(_mapError(e));
     } catch (e) {
       return Left(ServerFailure(message: e.toString(), originalError: e));
     }
@@ -62,15 +63,13 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
 
   @override
   Future<Either<Failure, SpendingAnalysis>> getSpendingAnalysis({
-    required int periodMonths,
+    int months = 3,
   }) async {
     try {
-      final result = await remoteDataSource.getSpendingAnalysis(
-        periodMonths: periodMonths,
-      );
+      final result = await remoteDataSource.getSpendingAnalysis(months: months);
       return Right(result.toDomainEntity());
     } on DioException catch (e) {
-      return Left(_mapDioExceptionToFailure(e));
+      return Left(_mapError(e));
     } catch (e) {
       return Left(ServerFailure(message: e.toString(), originalError: e));
     }
@@ -84,14 +83,13 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
       final result = await remoteDataSource.getTransaction(transactionId);
       return Right(result.toDomainEntity());
     } on DioException catch (e) {
-      return Left(_mapDioExceptionToFailure(e));
+      return Left(_mapError(e));
     } catch (e) {
       return Left(ServerFailure(message: e.toString(), originalError: e));
     }
   }
 
-  /// Map DioException to Failure
-  Failure _mapDioExceptionToFailure(DioException e) {
+  Failure _mapError(DioException e) {
     if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.receiveTimeout ||
         e.type == DioExceptionType.sendTimeout) {
@@ -101,33 +99,27 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
         originalError: e,
       );
     }
-
     if (e.response?.statusCode == 401) {
       return AuthenticationFailure(
         message: e.response?.data['message'] ?? 'Authentication failed',
-        code: 'AUTH_FAILED',
         originalError: e,
       );
     }
-
     if (e.response?.statusCode == 403) {
       return AuthorizationFailure(
         message: e.response?.data['message'] ?? 'Authorization denied',
-        code: 'AUTHZ_DENIED',
         originalError: e,
       );
     }
-
     if (e.response?.statusCode != null) {
       return ServerFailure(
         message:
             e.response?.data['message'] ??
             'Server error: ${e.response?.statusCode}',
-        code: '${e.response?.statusCode}',
+        statusCode: e.response?.statusCode,
         originalError: e,
       );
     }
-
     return NetworkFailure(
       message: e.message ?? 'Network error',
       originalError: e,

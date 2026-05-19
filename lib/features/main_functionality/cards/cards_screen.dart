@@ -62,7 +62,7 @@ class _CardsScreenState extends State<CardsScreen> {
   static const _cards = [
     CardData(
       cardNumber: '4532 1234 5678 8934',
-      cardholderName: 'Sajibur Rahman',
+      cardholderName: 'Nidhi Singh',
       expiryDate: '09/28',
       cvv: '412',
       isDebit: true,
@@ -72,7 +72,7 @@ class _CardsScreenState extends State<CardsScreen> {
     ),
     CardData(
       cardNumber: '5412 7534 1290 2241',
-      cardholderName: 'Sajibur Rahman',
+      cardholderName: 'Nidhi Singh',
       expiryDate: '03/27',
       cvv: '891',
       isDebit: false,
@@ -82,7 +82,7 @@ class _CardsScreenState extends State<CardsScreen> {
     ),
     CardData(
       cardNumber: '3714 4963 5398 431',
-      cardholderName: 'Sajibur Rahman',
+      cardholderName: 'Nidhi Singh',
       expiryDate: '11/26',
       cvv: '234',
       isDebit: true,

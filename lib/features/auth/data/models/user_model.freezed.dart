@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserModel {
 
- String get id; String get email; String get full_name; String get phone; String get role; String get kyc_status; bool get is_active; DateTime get created_at; String? get avatar_url;
+ String get id; String get email; String get full_name; String get phone; String get role; String get kyc_status; bool get is_active; DateTime get created_at; String? get avatar_url; String? get recovery_email; String? get recovery_phone; bool? get is_first_time_investor; bool? get is_new_user; String? get language; String? get theme_mode; Map<String, dynamic>? get accessibility;
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $UserModelCopyWith<UserModel> get copyWith => _$UserModelCopyWithImpl<UserModel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.full_name, full_name) || other.full_name == full_name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.role, role) || other.role == role)&&(identical(other.kyc_status, kyc_status) || other.kyc_status == kyc_status)&&(identical(other.is_active, is_active) || other.is_active == is_active)&&(identical(other.created_at, created_at) || other.created_at == created_at)&&(identical(other.avatar_url, avatar_url) || other.avatar_url == avatar_url));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.full_name, full_name) || other.full_name == full_name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.role, role) || other.role == role)&&(identical(other.kyc_status, kyc_status) || other.kyc_status == kyc_status)&&(identical(other.is_active, is_active) || other.is_active == is_active)&&(identical(other.created_at, created_at) || other.created_at == created_at)&&(identical(other.avatar_url, avatar_url) || other.avatar_url == avatar_url)&&(identical(other.recovery_email, recovery_email) || other.recovery_email == recovery_email)&&(identical(other.recovery_phone, recovery_phone) || other.recovery_phone == recovery_phone)&&(identical(other.is_first_time_investor, is_first_time_investor) || other.is_first_time_investor == is_first_time_investor)&&(identical(other.is_new_user, is_new_user) || other.is_new_user == is_new_user)&&(identical(other.language, language) || other.language == language)&&(identical(other.theme_mode, theme_mode) || other.theme_mode == theme_mode)&&(identical(other.accessibility, accessibility) || other.accessibility == accessibility));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,email,full_name,phone,role,kyc_status,is_active,created_at,avatar_url);
+int get hashCode => Object.hash(runtimeType,id,email,full_name,phone,role,kyc_status,is_active,created_at,avatar_url,recovery_email,recovery_phone,is_first_time_investor,is_new_user,language,theme_mode,accessibility);
 
 @override
 String toString() {
-  return 'UserModel(id: $id, email: $email, full_name: $full_name, phone: $phone, role: $role, kyc_status: $kyc_status, is_active: $is_active, created_at: $created_at, avatar_url: $avatar_url)';
+  return 'UserModel(id: $id, email: $email, full_name: $full_name, phone: $phone, role: $role, kyc_status: $kyc_status, is_active: $is_active, created_at: $created_at, avatar_url: $avatar_url, recovery_email: $recovery_email, recovery_phone: $recovery_phone, is_first_time_investor: $is_first_time_investor, is_new_user: $is_new_user, language: $language, theme_mode: $theme_mode, accessibility: $accessibility)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $UserModelCopyWith<$Res>  {
   factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) _then) = _$UserModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String email, String full_name, String phone, String role, String kyc_status, bool is_active, DateTime created_at, String? avatar_url
+ String id, String email, String full_name, String phone, String role, String kyc_status, bool is_active, DateTime created_at, String? avatar_url, String? recovery_email, String? recovery_phone, bool? is_first_time_investor, bool? is_new_user, String? language, String? theme_mode, Map<String, dynamic>? accessibility
 });
 
 
@@ -65,7 +65,7 @@ class _$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = null,Object? full_name = null,Object? phone = null,Object? role = null,Object? kyc_status = null,Object? is_active = null,Object? created_at = null,Object? avatar_url = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = null,Object? full_name = null,Object? phone = null,Object? role = null,Object? kyc_status = null,Object? is_active = null,Object? created_at = null,Object? avatar_url = freezed,Object? recovery_email = freezed,Object? recovery_phone = freezed,Object? is_first_time_investor = freezed,Object? is_new_user = freezed,Object? language = freezed,Object? theme_mode = freezed,Object? accessibility = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -76,7 +76,14 @@ as String,kyc_status: null == kyc_status ? _self.kyc_status : kyc_status // igno
 as String,is_active: null == is_active ? _self.is_active : is_active // ignore: cast_nullable_to_non_nullable
 as bool,created_at: null == created_at ? _self.created_at : created_at // ignore: cast_nullable_to_non_nullable
 as DateTime,avatar_url: freezed == avatar_url ? _self.avatar_url : avatar_url // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,recovery_email: freezed == recovery_email ? _self.recovery_email : recovery_email // ignore: cast_nullable_to_non_nullable
+as String?,recovery_phone: freezed == recovery_phone ? _self.recovery_phone : recovery_phone // ignore: cast_nullable_to_non_nullable
+as String?,is_first_time_investor: freezed == is_first_time_investor ? _self.is_first_time_investor : is_first_time_investor // ignore: cast_nullable_to_non_nullable
+as bool?,is_new_user: freezed == is_new_user ? _self.is_new_user : is_new_user // ignore: cast_nullable_to_non_nullable
+as bool?,language: freezed == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as String?,theme_mode: freezed == theme_mode ? _self.theme_mode : theme_mode // ignore: cast_nullable_to_non_nullable
+as String?,accessibility: freezed == accessibility ? _self.accessibility : accessibility // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,
   ));
 }
 
@@ -161,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String email,  String full_name,  String phone,  String role,  String kyc_status,  bool is_active,  DateTime created_at,  String? avatar_url)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String email,  String full_name,  String phone,  String role,  String kyc_status,  bool is_active,  DateTime created_at,  String? avatar_url,  String? recovery_email,  String? recovery_phone,  bool? is_first_time_investor,  bool? is_new_user,  String? language,  String? theme_mode,  Map<String, dynamic>? accessibility)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.id,_that.email,_that.full_name,_that.phone,_that.role,_that.kyc_status,_that.is_active,_that.created_at,_that.avatar_url);case _:
+return $default(_that.id,_that.email,_that.full_name,_that.phone,_that.role,_that.kyc_status,_that.is_active,_that.created_at,_that.avatar_url,_that.recovery_email,_that.recovery_phone,_that.is_first_time_investor,_that.is_new_user,_that.language,_that.theme_mode,_that.accessibility);case _:
   return orElse();
 
 }
@@ -182,10 +189,10 @@ return $default(_that.id,_that.email,_that.full_name,_that.phone,_that.role,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String email,  String full_name,  String phone,  String role,  String kyc_status,  bool is_active,  DateTime created_at,  String? avatar_url)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String email,  String full_name,  String phone,  String role,  String kyc_status,  bool is_active,  DateTime created_at,  String? avatar_url,  String? recovery_email,  String? recovery_phone,  bool? is_first_time_investor,  bool? is_new_user,  String? language,  String? theme_mode,  Map<String, dynamic>? accessibility)  $default,) {final _that = this;
 switch (_that) {
 case _UserModel():
-return $default(_that.id,_that.email,_that.full_name,_that.phone,_that.role,_that.kyc_status,_that.is_active,_that.created_at,_that.avatar_url);case _:
+return $default(_that.id,_that.email,_that.full_name,_that.phone,_that.role,_that.kyc_status,_that.is_active,_that.created_at,_that.avatar_url,_that.recovery_email,_that.recovery_phone,_that.is_first_time_investor,_that.is_new_user,_that.language,_that.theme_mode,_that.accessibility);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +209,10 @@ return $default(_that.id,_that.email,_that.full_name,_that.phone,_that.role,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String email,  String full_name,  String phone,  String role,  String kyc_status,  bool is_active,  DateTime created_at,  String? avatar_url)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String email,  String full_name,  String phone,  String role,  String kyc_status,  bool is_active,  DateTime created_at,  String? avatar_url,  String? recovery_email,  String? recovery_phone,  bool? is_first_time_investor,  bool? is_new_user,  String? language,  String? theme_mode,  Map<String, dynamic>? accessibility)?  $default,) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.id,_that.email,_that.full_name,_that.phone,_that.role,_that.kyc_status,_that.is_active,_that.created_at,_that.avatar_url);case _:
+return $default(_that.id,_that.email,_that.full_name,_that.phone,_that.role,_that.kyc_status,_that.is_active,_that.created_at,_that.avatar_url,_that.recovery_email,_that.recovery_phone,_that.is_first_time_investor,_that.is_new_user,_that.language,_that.theme_mode,_that.accessibility);case _:
   return null;
 
 }
@@ -217,7 +224,7 @@ return $default(_that.id,_that.email,_that.full_name,_that.phone,_that.role,_tha
 @JsonSerializable()
 
 class _UserModel extends UserModel {
-  const _UserModel({required this.id, required this.email, required this.full_name, required this.phone, required this.role, required this.kyc_status, required this.is_active, required this.created_at, this.avatar_url}): super._();
+  const _UserModel({required this.id, required this.email, required this.full_name, required this.phone, required this.role, required this.kyc_status, required this.is_active, required this.created_at, this.avatar_url, this.recovery_email, this.recovery_phone, this.is_first_time_investor, this.is_new_user, this.language, this.theme_mode, this.accessibility}): super._();
   factory _UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 
 @override final  String id;
@@ -229,6 +236,13 @@ class _UserModel extends UserModel {
 @override final  bool is_active;
 @override final  DateTime created_at;
 @override final  String? avatar_url;
+@override final  String? recovery_email;
+@override final  String? recovery_phone;
+@override final  bool? is_first_time_investor;
+@override final  bool? is_new_user;
+@override final  String? language;
+@override final  String? theme_mode;
+@override final  Map<String, dynamic>? accessibility;
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
@@ -243,16 +257,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.full_name, full_name) || other.full_name == full_name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.role, role) || other.role == role)&&(identical(other.kyc_status, kyc_status) || other.kyc_status == kyc_status)&&(identical(other.is_active, is_active) || other.is_active == is_active)&&(identical(other.created_at, created_at) || other.created_at == created_at)&&(identical(other.avatar_url, avatar_url) || other.avatar_url == avatar_url));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.full_name, full_name) || other.full_name == full_name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.role, role) || other.role == role)&&(identical(other.kyc_status, kyc_status) || other.kyc_status == kyc_status)&&(identical(other.is_active, is_active) || other.is_active == is_active)&&(identical(other.created_at, created_at) || other.created_at == created_at)&&(identical(other.avatar_url, avatar_url) || other.avatar_url == avatar_url)&&(identical(other.recovery_email, recovery_email) || other.recovery_email == recovery_email)&&(identical(other.recovery_phone, recovery_phone) || other.recovery_phone == recovery_phone)&&(identical(other.is_first_time_investor, is_first_time_investor) || other.is_first_time_investor == is_first_time_investor)&&(identical(other.is_new_user, is_new_user) || other.is_new_user == is_new_user)&&(identical(other.language, language) || other.language == language)&&(identical(other.theme_mode, theme_mode) || other.theme_mode == theme_mode)&&(identical(other.accessibility, accessibility) || other.accessibility == accessibility));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,email,full_name,phone,role,kyc_status,is_active,created_at,avatar_url);
+int get hashCode => Object.hash(runtimeType,id,email,full_name,phone,role,kyc_status,is_active,created_at,avatar_url,recovery_email,recovery_phone,is_first_time_investor,is_new_user,language,theme_mode,accessibility);
 
 @override
 String toString() {
-  return 'UserModel(id: $id, email: $email, full_name: $full_name, phone: $phone, role: $role, kyc_status: $kyc_status, is_active: $is_active, created_at: $created_at, avatar_url: $avatar_url)';
+  return 'UserModel(id: $id, email: $email, full_name: $full_name, phone: $phone, role: $role, kyc_status: $kyc_status, is_active: $is_active, created_at: $created_at, avatar_url: $avatar_url, recovery_email: $recovery_email, recovery_phone: $recovery_phone, is_first_time_investor: $is_first_time_investor, is_new_user: $is_new_user, language: $language, theme_mode: $theme_mode, accessibility: $accessibility)';
 }
 
 
@@ -263,7 +277,7 @@ abstract mixin class _$UserModelCopyWith<$Res> implements $UserModelCopyWith<$Re
   factory _$UserModelCopyWith(_UserModel value, $Res Function(_UserModel) _then) = __$UserModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String email, String full_name, String phone, String role, String kyc_status, bool is_active, DateTime created_at, String? avatar_url
+ String id, String email, String full_name, String phone, String role, String kyc_status, bool is_active, DateTime created_at, String? avatar_url, String? recovery_email, String? recovery_phone, bool? is_first_time_investor, bool? is_new_user, String? language, String? theme_mode, Map<String, dynamic>? accessibility
 });
 
 
@@ -280,7 +294,7 @@ class __$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = null,Object? full_name = null,Object? phone = null,Object? role = null,Object? kyc_status = null,Object? is_active = null,Object? created_at = null,Object? avatar_url = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = null,Object? full_name = null,Object? phone = null,Object? role = null,Object? kyc_status = null,Object? is_active = null,Object? created_at = null,Object? avatar_url = freezed,Object? recovery_email = freezed,Object? recovery_phone = freezed,Object? is_first_time_investor = freezed,Object? is_new_user = freezed,Object? language = freezed,Object? theme_mode = freezed,Object? accessibility = freezed,}) {
   return _then(_UserModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -291,7 +305,14 @@ as String,kyc_status: null == kyc_status ? _self.kyc_status : kyc_status // igno
 as String,is_active: null == is_active ? _self.is_active : is_active // ignore: cast_nullable_to_non_nullable
 as bool,created_at: null == created_at ? _self.created_at : created_at // ignore: cast_nullable_to_non_nullable
 as DateTime,avatar_url: freezed == avatar_url ? _self.avatar_url : avatar_url // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,recovery_email: freezed == recovery_email ? _self.recovery_email : recovery_email // ignore: cast_nullable_to_non_nullable
+as String?,recovery_phone: freezed == recovery_phone ? _self.recovery_phone : recovery_phone // ignore: cast_nullable_to_non_nullable
+as String?,is_first_time_investor: freezed == is_first_time_investor ? _self.is_first_time_investor : is_first_time_investor // ignore: cast_nullable_to_non_nullable
+as bool?,is_new_user: freezed == is_new_user ? _self.is_new_user : is_new_user // ignore: cast_nullable_to_non_nullable
+as bool?,language: freezed == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as String?,theme_mode: freezed == theme_mode ? _self.theme_mode : theme_mode // ignore: cast_nullable_to_non_nullable
+as String?,accessibility: freezed == accessibility ? _self.accessibility : accessibility // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,
   ));
 }
 

@@ -2,31 +2,25 @@ import 'package:dartz/dartz.dart';
 import 'package:WealthVault/core/errors/failures.dart';
 import '../entities/transaction.dart';
 
-/// Abstract repository for transactions operations
 abstract class TransactionsRepository {
-  /// Create a transaction (transfer/payment)
   Future<Either<Failure, Transaction>> createTransaction({
-    required String fromAccountId,
-    required String toAccountId,
+    required String accountId,
     required double amount,
-    required String description,
+    required String transactionType,
     required String category,
+    required String description,
+    String? toAccountId,
   });
 
-  /// Get transactions list with filters
   Future<Either<Failure, List<Transaction>>> getTransactions({
     String? accountId,
     String? category,
-    String? status,
-    DateTime? startDate,
-    DateTime? endDate,
+    int? days,
+    int limit,
+    int skip,
   });
 
-  /// Get spending analysis by category
-  Future<Either<Failure, SpendingAnalysis>> getSpendingAnalysis({
-    required int periodMonths,
-  });
+  Future<Either<Failure, SpendingAnalysis>> getSpendingAnalysis({int months});
 
-  /// Get single transaction by ID
   Future<Either<Failure, Transaction>> getTransaction(String transactionId);
 }

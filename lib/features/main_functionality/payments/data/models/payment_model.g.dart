@@ -9,59 +9,70 @@ part of 'payment_model.dart';
 _PaymentInitiationModel _$PaymentInitiationModelFromJson(
   Map<String, dynamic> json,
 ) => _PaymentInitiationModel(
-  requestId: json['request_id'] as String,
-  accountId: json['account_id'] as String,
-  recipientBank: json['recipient_bank'] as String,
-  recipientAccount: json['recipient_account'] as String,
+  paymentId: json['payment_id'] as String,
+  fromAccountId: json['from_account_id'] as String,
+  toAccountNumber: json['to_account_number'] as String?,
+  toVpa: json['to_vpa'] as String?,
   amount: (json['amount'] as num).toDouble(),
-  description: json['description'] as String,
-  status: json['status'] as String,
-  createdAt: DateTime.parse(json['created_at'] as String),
+  description: json['description'] as String? ?? '',
+  otpChannel: json['otp_channel'] as String? ?? 'email',
+  status: json['status'] as String? ?? 'otp_pending',
 );
 
 Map<String, dynamic> _$PaymentInitiationModelToJson(
   _PaymentInitiationModel instance,
 ) => <String, dynamic>{
-  'request_id': instance.requestId,
-  'account_id': instance.accountId,
-  'recipient_bank': instance.recipientBank,
-  'recipient_account': instance.recipientAccount,
+  'payment_id': instance.paymentId,
+  'from_account_id': instance.fromAccountId,
+  'to_account_number': instance.toAccountNumber,
+  'to_vpa': instance.toVpa,
   'amount': instance.amount,
   'description': instance.description,
+  'otp_channel': instance.otpChannel,
   'status': instance.status,
-  'created_at': instance.createdAt.toIso8601String(),
 };
 
-_PaymentModel _$PaymentModelFromJson(Map<String, dynamic> json) =>
-    _PaymentModel(
-      id: json['id'] as String,
-      accountId: json['account_id'] as String,
-      requestId: json['request_id'] as String,
-      recipientBank: json['recipient_bank'] as String,
-      recipientAccount: json['recipient_account'] as String,
-      recipientName: json['recipient_name'] as String,
-      amount: (json['amount'] as num).toDouble(),
-      description: json['description'] as String,
-      status: json['status'] as String,
-      failureReason: json['failure_reason'] as String?,
-      createdAt: DateTime.parse(json['created_at'] as String),
-      completedAt: json['completed_at'] == null
-          ? null
-          : DateTime.parse(json['completed_at'] as String),
-    );
+_PaymentModel _$PaymentModelFromJson(Map<String, dynamic> json) => _PaymentModel(
+  id: json['id'] as String,
+  fromAccountId: json['from_account_id'] as String,
+  toAccountNumber: json['to_account_number'] as String?,
+  toVpa: json['to_vpa'] as String?,
+  amount: (json['amount'] as num).toDouble(),
+  description: json['description'] as String? ?? '',
+  status: json['status'] as String? ?? 'pending',
+  failureReason: json['failure_reason'] as String?,
+  createdAt: json['created_at'] == null
+      ? null
+      : DateTime.parse(json['created_at'] as String),
+  completedAt: json['completed_at'] == null
+      ? null
+      : DateTime.parse(json['completed_at'] as String),
+);
 
 Map<String, dynamic> _$PaymentModelToJson(_PaymentModel instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'account_id': instance.accountId,
-      'request_id': instance.requestId,
-      'recipient_bank': instance.recipientBank,
-      'recipient_account': instance.recipientAccount,
-      'recipient_name': instance.recipientName,
+      'from_account_id': instance.fromAccountId,
+      'to_account_number': instance.toAccountNumber,
+      'to_vpa': instance.toVpa,
       'amount': instance.amount,
       'description': instance.description,
       'status': instance.status,
       'failure_reason': instance.failureReason,
-      'created_at': instance.createdAt.toIso8601String(),
+      'created_at': instance.createdAt?.toIso8601String(),
       'completed_at': instance.completedAt?.toIso8601String(),
+    };
+
+_PaymentQrModel _$PaymentQrModelFromJson(Map<String, dynamic> json) =>
+    _PaymentQrModel(
+      qrData: json['qr_data'] as String,
+      amount: (json['amount'] as num).toDouble(),
+      description: json['description'] as String?,
+    );
+
+Map<String, dynamic> _$PaymentQrModelToJson(_PaymentQrModel instance) =>
+    <String, dynamic>{
+      'qr_data': instance.qrData,
+      'amount': instance.amount,
+      'description': instance.description,
     };

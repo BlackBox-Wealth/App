@@ -16,6 +16,13 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
   is_active: json['is_active'] as bool,
   created_at: DateTime.parse(json['created_at'] as String),
   avatar_url: json['avatar_url'] as String?,
+  recovery_email: json['recovery_email'] as String?,
+  recovery_phone: json['recovery_phone'] as String?,
+  is_first_time_investor: json['is_first_time_investor'] as bool?,
+  is_new_user: json['is_new_user'] as bool?,
+  language: json['language'] as String?,
+  theme_mode: json['theme_mode'] as String?,
+  accessibility: json['accessibility'] as Map<String, dynamic>?,
 );
 
 Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
@@ -29,6 +36,13 @@ Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
       'is_active': instance.is_active,
       'created_at': instance.created_at.toIso8601String(),
       'avatar_url': instance.avatar_url,
+      'recovery_email': instance.recovery_email,
+      'recovery_phone': instance.recovery_phone,
+      'is_first_time_investor': instance.is_first_time_investor,
+      'is_new_user': instance.is_new_user,
+      'language': instance.language,
+      'theme_mode': instance.theme_mode,
+      'accessibility': instance.accessibility,
     };
 
 _AuthResponseModel _$AuthResponseModelFromJson(Map<String, dynamic> json) =>

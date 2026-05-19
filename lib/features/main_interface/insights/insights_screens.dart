@@ -1,7 +1,7 @@
 import 'dart:math' as math;
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:WealthVault/app/di/providers.dart';
 import 'package:WealthVault/app/theme/app_theme.dart';
 
 // ─── Models ───────────────────────────────────────────────────────────────────
@@ -150,7 +150,58 @@ class InsightsScreen extends ConsumerWidget {
 
 // ─── Insights Tab ─────────────────────────────────────────────────────────────
 
-class _InsightsTab extends StatelessWidget {
+class _InsightsTab extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final recommendationsAsync = ref.watch(mlRecommendationsProvider);
+    return recommendationsAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, __) => _InsightsTabContent(insights: _MockData.insights),
+      data: (raw) {
+        final insights = _parseInsights(raw);
+        return _InsightsTabContent(
+          insights: insights.isNotEmpty ? insights : _MockData.insights,
+        );
+      },
+    );
+  }
+
+  List<InsightModel> _parseInsights(dynamic raw) {
+    try {
+      if (raw is List) {
+        return raw.asMap().entries.map((e) {
+          final item = e.value;
+          if (item is Map) {
+            return InsightModel(
+              id: item['id']?.toString() ?? e.key.toString(),
+              title: item['title']?.toString() ?? item['recommendation']?.toString() ?? 'Insight',
+              description: item['description']?.toString() ?? item['details']?.toString() ?? '',
+              icon: item['icon']?.toString() ?? '💡',
+              impact: (item['impact'] as num?)?.toDouble() ?? 0.7,
+              category: item['category']?.toString() ?? 'Opportunity',
+              action: item['action']?.toString() ?? 'View Details',
+            );
+          }
+          return InsightModel(
+            id: e.key.toString(), title: item.toString(),
+            description: '', icon: '💡', impact: 0.7,
+            category: 'Opportunity', action: 'View Details',
+          );
+        }).toList();
+      }
+      if (raw is Map) {
+        final list = raw['recommendations'] ?? raw['insights'] ?? raw['data'];
+        if (list is List) return _parseInsights(list);
+      }
+    } catch (_) {}
+    return [];
+  }
+}
+
+class _InsightsTabContent extends StatelessWidget {
+  final List<InsightModel> insights;
+  const _InsightsTabContent({required this.insights});
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -159,7 +210,6 @@ class _InsightsTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // AI Banner
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -184,11 +234,11 @@ class _InsightsTab extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      const Text(
                         'AI-Powered Insights',
                         style: TextStyle(
                           color: Colors.white,
@@ -196,10 +246,10 @@ class _InsightsTab extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      SizedBox(height: 2),
+                      const SizedBox(height: 2),
                       Text(
-                        '5 personalised recommendations for you',
-                        style: TextStyle(color: Colors.white70, fontSize: 11),
+                        '${insights.length} personalised recommendations for you',
+                        style: const TextStyle(color: Colors.white70, fontSize: 11),
                       ),
                     ],
                   ),
@@ -217,7 +267,7 @@ class _InsightsTab extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          ..._MockData.insights.map((i) => _InsightCard(insight: i)),
+          ...insights.map((i) => _InsightCard(insight: i)),
         ],
       ),
     );
@@ -402,10 +452,60 @@ class _RingPainter extends CustomPainter {
 
 // ─── Trends Tab ───────────────────────────────────────────────────────────────
 
-class _TrendsTab extends StatelessWidget {
+class _TrendsTab extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final spendingAsync = ref.watch(mlSpendingInsightsProvider);
+    return spendingAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, __) => _TrendsTabContent(data: _MockData.spendingTrends, categories: _MockData.categories),
+      data: (raw) => _TrendsTabContent(
+        data: _parseTrends(raw),
+        categories: _parseCategories(raw),
+      ),
+    );
+  }
+
+  List<SpendingTrendModel> _parseTrends(dynamic raw) {
+    try {
+      List? list;
+      if (raw is Map) list = raw['monthly_spending'] ?? raw['trends'] ?? raw['spending_trends'];
+      if (raw is List) list = raw;
+      if (list != null) {
+        return list.map((e) => SpendingTrendModel(
+          month: e['month']?.toString() ?? '',
+          amount: (e['amount'] as num?)?.toDouble() ?? 0,
+        )).toList();
+      }
+    } catch (_) {}
+    return _MockData.spendingTrends;
+  }
+
+  List<(String, double, Color)> _parseCategories(dynamic raw) {
+    try {
+      List? list;
+      if (raw is Map) list = raw['categories'] ?? raw['category_breakdown'];
+      if (list != null) {
+        final colors = [Color(0xFF10B981), Color(0xFF0EA5E9), Color(0xFF8B5CF6),
+                        Color(0xFFF59E0B), Color(0xFFEF4444), Color(0xFF9CA3AF)];
+        return list.asMap().entries.map((e) => (
+          e.value['category']?.toString() ?? e.value['name']?.toString() ?? 'Other',
+          (e.value['percentage'] as num?)?.toDouble() ?? (e.value['amount'] as num?)?.toDouble() ?? 0.1,
+          colors[e.key % colors.length],
+        )).toList();
+      }
+    } catch (_) {}
+    return _MockData.categories;
+  }
+}
+
+class _TrendsTabContent extends StatelessWidget {
+  final List<SpendingTrendModel> data;
+  final List<(String, double, Color)> categories;
+  const _TrendsTabContent({required this.data, required this.categories});
+
   @override
   Widget build(BuildContext context) {
-    const data = _MockData.spendingTrends;
     final maxVal = data.fold<double>(0, (m, d) => d.amount > m ? d.amount : m);
 
     return SingleChildScrollView(
@@ -598,7 +698,7 @@ class _TrendsTab extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                ..._MockData.categories.map(
+                ...categories.map(
                   (c) => _CategoryRow(label: c.$1, pct: c.$2, color: c.$3),
                 ),
               ],
@@ -667,33 +767,54 @@ class _CategoryRow extends StatelessWidget {
 
 // ─── Health Tab ───────────────────────────────────────────────────────────────
 
-class _HealthTab extends StatelessWidget {
-  static const _scores = [
-    (
-      title: 'Overall Health',
-      score: 72,
-      desc: 'Good — savings rate above average',
-      color: Color(0xFF10B981),
-    ),
-    (
-      title: 'Emergency Fund',
-      score: 45,
-      desc: 'Moderate — covers 3.2 of 6 months',
-      color: Color(0xFFF59E0B),
-    ),
-    (
-      title: 'Investment Mix',
-      score: 58,
-      desc: 'Fair — consider more diversification',
-      color: Color(0xFF6366F1),
-    ),
-    (
-      title: 'Debt Health',
-      score: 88,
-      desc: 'Excellent — low debt-to-income ratio',
-      color: Color(0xFF0EA5E9),
-    ),
+class _HealthTab extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final accountAsync = ref.watch(mlAccountInsightsProvider);
+    return accountAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, __) => _HealthTabContent(scores: _defaultScores, summary: null),
+      data: (raw) => _HealthTabContent(
+        scores: _parseScores(raw),
+        summary: _parseSummary(raw),
+      ),
+    );
+  }
+
+  static const _defaultScores = [
+    (title: 'Overall Health', score: 72, desc: 'Good — savings rate above average', color: Color(0xFF10B981)),
+    (title: 'Emergency Fund', score: 45, desc: 'Moderate — covers 3.2 of 6 months', color: Color(0xFFF59E0B)),
+    (title: 'Investment Mix', score: 58, desc: 'Fair — consider more diversification', color: Color(0xFF6366F1)),
+    (title: 'Debt Health', score: 88, desc: 'Excellent — low debt-to-income ratio', color: Color(0xFF0EA5E9)),
   ];
+
+  List<({String title, int score, String desc, Color color})> _parseScores(dynamic raw) {
+    try {
+      List? list;
+      if (raw is Map) list = raw['scores'] ?? raw['health_scores'] ?? raw['breakdown'];
+      if (list != null) {
+        final colors = [Color(0xFF10B981), Color(0xFFF59E0B), Color(0xFF6366F1), Color(0xFF0EA5E9)];
+        return list.asMap().entries.map((e) => (
+          title: e.value['title']?.toString() ?? e.value['category']?.toString() ?? 'Score',
+          score: (e.value['score'] as num?)?.toInt() ?? 50,
+          desc: e.value['description']?.toString() ?? e.value['desc']?.toString() ?? '',
+          color: colors[e.key % colors.length],
+        )).toList();
+      }
+    } catch (_) {}
+    return _defaultScores;
+  }
+
+  String? _parseSummary(dynamic raw) {
+    if (raw is Map) return raw['summary']?.toString() ?? raw['next_steps']?.toString();
+    return null;
+  }
+}
+
+class _HealthTabContent extends StatelessWidget {
+  final List<({String title, int score, String desc, Color color})> scores;
+  final String? summary;
+  const _HealthTabContent({required this.scores, this.summary});
 
   @override
   Widget build(BuildContext context) {
@@ -791,7 +912,7 @@ class _HealthTab extends StatelessWidget {
           ),
           const SizedBox(height: 12),
 
-          ..._scores.map(
+          ...scores.map(
             (s) => _ScoreCard(
               title: s.title,
               score: s.score,
@@ -815,11 +936,11 @@ class _HealthTab extends StatelessWidget {
               children: [
                 const Text('🎯', style: TextStyle(fontSize: 22)),
                 const SizedBox(width: 12),
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      const Text(
                         'Next Steps',
                         style: TextStyle(
                           fontSize: 13,
@@ -827,10 +948,10 @@ class _HealthTab extends StatelessWidget {
                           color: AppTheme.grey900,
                         ),
                       ),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       Text(
-                        'Build your emergency fund to 6 months and set up a monthly SIP to improve your investment score.',
-                        style: TextStyle(
+                        summary ?? 'Build your emergency fund to 6 months and set up a monthly SIP to improve your investment score.',
+                        style: const TextStyle(
                           fontSize: 12,
                           color: AppTheme.grey700,
                           height: 1.5,

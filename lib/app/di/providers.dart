@@ -3,23 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:WealthVault/shared/models/domain_models.dart';
-import '../../core/network/http_client.dart';
+import '../../core/security/app_lock_service.dart';
+import '../../core/security/biometric_service.dart';
+import '../../core/security/sim_service.dart';
 import '../../core/storage/secure_storage_service.dart';
 import '../../core/storage/session_manager.dart';
-import '../../shared/mock_repositories/mock_repositories.dart';
-import '../../shared/repositories/repository_interfaces.dart';
+import '../../features/ai_ml/data/datasources/ml_remote_datasource.dart';
+import '../../features/kyc_aa/data/datasources/kyc_aa_remote_datasource.dart';
+import '../../features/user_engagement/notifications/data/datasources/notifications_remote_datasource.dart';
+import '../../features/auth/data/datasources/auth_remote_datasource.dart';
+import '../../features/auth/data/repositories/auth_repository_impl.dart';
+import '../../features/auth/domain/entities/user.dart';
+import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/presentation/providers/auth_provider.dart';
 
 // ==================== Core Services ====================
 
-final httpClientProvider = Provider<HttpClient>((ref) {
-  return HttpClient();
-});
-
 final secureStorageProvider = Provider<SecureStorageService>((ref) {
-  // In production, return real implementation
-  // return FlutterSecureStorageService();
-  return MockSecureStorageService();
+  return FlutterSecureStorageService();
 });
 
 final flutterSecureStorageProvider = Provider<FlutterSecureStorage>((ref) {
@@ -37,88 +38,112 @@ final sessionManagerProvider = Provider<SessionManager>((ref) {
   );
 });
 
-// ==================== Mock Repository Providers ====================
+final biometricServiceProvider = Provider<BiometricService>((ref) {
+  return BiometricService(ref.watch(sharedPreferencesProvider));
+});
 
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return MockAuthRepository(
-    ref.watch(secureStorageProvider),
-    ref.watch(sessionManagerProvider),
+final appLockServiceProvider = Provider<AppLockService>((ref) {
+  return AppLockService(
+    ref.watch(flutterSecureStorageProvider),
+    ref.watch(biometricServiceProvider),
   );
 });
 
-final accountsRepositoryProvider = Provider<AccountsRepository>((ref) {
-  return MockAccountsRepository();
+/// True when the lock screen should be shown
+final appLockedProvider = StateProvider<bool>((ref) => false);
+
+final simServiceProvider = Provider<SimService>((ref) {
+  return RealSimService();
 });
 
-final transactionsRepositoryProvider = Provider<TransactionsRepository>((ref) {
-  return MockTransactionsRepository();
+final simBindingServiceProvider = Provider<SimBindingService>((ref) {
+  return SimBindingService(
+    ref.watch(simServiceProvider),
+    ref.watch(sharedPreferencesProvider),
+  );
 });
 
-final cardsRepositoryProvider = Provider<CardsRepository>((ref) {
-  return MockCardsRepository();
+// ==================== Repository Providers ====================
+
+final kycAaRemoteDatasourceProvider = Provider<KycAaRemoteDataSource>((ref) {
+  return KycAaRemoteDataSourceImpl(ref.watch(httpClientProvider));
 });
 
-final depositsRepositoryProvider = Provider<DepositsRepository>((ref) {
-  return MockDepositsRepository();
+final kycStatusProvider = FutureProvider.autoDispose<dynamic>((ref) {
+  return ref.watch(kycAaRemoteDatasourceProvider).getKycStatus();
 });
 
-final portfolioRepositoryProvider = Provider<PortfolioRepository>((ref) {
-  return MockPortfolioRepository();
+final aaAccountsProvider = FutureProvider.autoDispose<dynamic>((ref) {
+  return ref.watch(kycAaRemoteDatasourceProvider).getAaAccounts();
 });
 
-final goalsRepositoryProvider = Provider<GoalsRepository>((ref) {
-  return MockGoalsRepository();
+final aaTransactionsProvider =
+    FutureProvider.autoDispose.family<dynamic, String>((ref, accountId) {
+  return ref
+      .watch(kycAaRemoteDatasourceProvider)
+      .getAaTransactions(accountId: accountId);
 });
 
-final insightsRepositoryProvider = Provider<InsightsRepository>((ref) {
-  return MockInsightsRepository();
+final aaConsentStatusProvider =
+    FutureProvider.autoDispose.family<dynamic, String>((ref, consentId) {
+  return ref
+      .watch(kycAaRemoteDatasourceProvider)
+      .getConsentStatus(consentId: consentId);
 });
 
-final marketsRepositoryProvider = Provider<MarketsRepository>((ref) {
-  return MockMarketsRepository();
+final mlRemoteDatasourceProvider = Provider<MlRemoteDataSource>((ref) {
+  return MlRemoteDataSourceImpl(ref.watch(httpClientProvider));
 });
 
-final stockRepositoryProvider = Provider<StockRepository>((ref) {
-  return MockStockRepository();
+// ==================== Notifications Providers ====================
+
+final notificationsRemoteDatasourceProvider = Provider<NotificationsRemoteDataSource>((ref) {
+  return NotificationsRemoteDataSourceImpl(ref.watch(httpClientProvider));
 });
 
-final assetsRepositoryProvider = Provider<AssetsRepository>((ref) {
-  return MockAssetsRepository();
+final notificationsProvider = FutureProvider.autoDispose<dynamic>((ref) {
+  return ref.watch(notificationsRemoteDatasourceProvider).getNotifications();
 });
 
-final taxRepositoryProvider = Provider<TaxRepository>((ref) {
-  return MockTaxRepository();
+final notificationsUnreadCountProvider = FutureProvider.autoDispose<dynamic>((ref) {
+  return ref.watch(notificationsRemoteDatasourceProvider).getUnreadCount();
 });
 
-final securityRepositoryProvider = Provider<SecurityRepository>((ref) {
-  return MockSecurityRepository();
+final notificationAlertsProvider = FutureProvider.autoDispose.family<dynamic, bool?>((ref, isRead) {
+  return ref.watch(notificationsRemoteDatasourceProvider).getAlerts(isRead: isRead);
 });
 
-final notificationsRepositoryProvider = Provider<NotificationsRepository>((
-  ref,
-) {
-  return MockNotificationsRepository();
+final alertsUnreadCountProvider = FutureProvider.autoDispose<dynamic>((ref) {
+  return ref.watch(notificationsRemoteDatasourceProvider).getAlertsUnreadCount();
 });
 
-final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
-  return MockProfileRepository();
+final unifiedNotificationsProvider = FutureProvider.autoDispose<dynamic>((ref) {
+  return ref.watch(notificationsRemoteDatasourceProvider).getUnifiedNotifications();
 });
 
-final supportRepositoryProvider = Provider<SupportRepository>((ref) {
-  return MockSupportRepository();
+// ==================== ML Providers ====================
+
+final mlRecommendationsProvider = FutureProvider.autoDispose<dynamic>((ref) {
+  return ref.watch(mlRemoteDatasourceProvider).getRecommendations();
 });
 
-final assistantRepositoryProvider = Provider<AssistantRepository>((ref) {
-  return MockAssistantRepository();
+final mlSpendingInsightsProvider = FutureProvider.autoDispose<dynamic>((ref) {
+  return ref.watch(mlRemoteDatasourceProvider).getSpendingInsights();
 });
 
-final corporateRepositoryProvider = Provider<CorporateRepository>((ref) {
-  return MockCorporateRepository();
+final mlAccountInsightsProvider = FutureProvider.autoDispose<dynamic>((ref) {
+  return ref.watch(mlRemoteDatasourceProvider).getAccountInsights();
+});
+
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  return AuthRepositoryImpl(
+    remoteDataSource: AuthRemoteDataSourceImpl(ref.watch(httpClientProvider)),
+  );
 });
 
 // ==================== State Management Providers ====================
 
-// Auth State
+// Auth State — delegates to auth_provider.dart's AuthNotifier
 final authStateProvider = AsyncNotifierProvider<AuthNotifier, User?>(
   () => AuthNotifier(),
 );
@@ -131,151 +156,7 @@ final currentUserProvider = FutureProvider<User?>((ref) async {
   );
 });
 
-// Accounts
-final accountsProvider = FutureProvider<List<BankAccount>>((ref) async {
-  final repository = ref.watch(accountsRepositoryProvider);
-  return repository.getAllAccounts().then(
-    (either) => either.fold((l) => [], (r) => r),
-  );
-});
-
-// Net Worth
-final netWorthProvider = FutureProvider<NetWorthSummary?>((ref) async {
-  final repository = ref.watch(accountsRepositoryProvider);
-  return repository.getNetWorth().then(
-    (either) => either.fold((l) => null, (r) => r),
-  );
-});
-
-// Transactions
-final transactionsProvider = FutureProvider<List<Transaction>>((ref) async {
-  final repository = ref.watch(transactionsRepositoryProvider);
-  return repository
-      .getTransactionHistory(limit: 20)
-      .then((either) => either.fold((l) => [], (r) => r));
-});
-
-// Cards
-final cardsProvider = FutureProvider<List<Card>>((ref) async {
-  final repository = ref.watch(cardsRepositoryProvider);
-  return repository.getAllCards().then(
-    (either) => either.fold((l) => [], (r) => r),
-  );
-});
-
-// Deposits
-final depositsProvider = FutureProvider<List<Deposit>>((ref) async {
-  final repository = ref.watch(depositsRepositoryProvider);
-  return repository.getAllDeposits().then(
-    (either) => either.fold((l) => [], (r) => r),
-  );
-});
-
-// Portfolio
-final portfolioProvider = FutureProvider<Portfolio?>((ref) async {
-  final repository = ref.watch(portfolioRepositoryProvider);
-  return repository.getPortfolio().then(
-    (either) => either.fold((l) => null, (r) => r),
-  );
-});
-
-// Goals
-final goalsProvider = FutureProvider<List<Goal>>((ref) async {
-  final repository = ref.watch(goalsRepositoryProvider);
-  return repository.getAllGoals().then(
-    (either) => either.fold((l) => [], (r) => r),
-  );
-});
-
-// Insights
-final insightsProvider = FutureProvider<List<Insight>>((ref) async {
-  final repository = ref.watch(insightsRepositoryProvider);
-  return repository.getInsights().then(
-    (either) => either.fold((l) => [], (r) => r),
-  );
-});
-
-// Recommendations
-final recommendationsProvider = FutureProvider<List<Recommendation>>((
-  ref,
-) async {
-  final repository = ref.watch(insightsRepositoryProvider);
-  return repository.getRecommendations().then(
-    (either) => either.fold((l) => [], (r) => r),
-  );
-});
-
-// Market Snapshot
-final marketSnapshotProvider = FutureProvider<MarketSnapshot?>((ref) async {
-  final repository = ref.watch(marketsRepositoryProvider);
-  return repository.getMarketSnapshot().then(
-    (either) => either.fold((l) => null, (r) => r),
-  );
-});
-
-// Security Score
-final securityScoreProvider = FutureProvider<double>((ref) async {
-  final repository = ref.watch(securityRepositoryProvider);
-  return repository.getSecurityScore().then(
-    (either) => either.fold((l) => 0.0, (r) => r),
-  );
-});
-
-// Beneficiaries
-final beneficiariesProvider = FutureProvider<List<Beneficiary>>((ref) async {
-  final repository = ref.watch(transactionsRepositoryProvider);
-  return repository.getBeneficiaries().then(
-    (either) => either.fold((l) => [], (r) => r),
-  );
-});
-
-// Trusted Devices
-final trustedDevicesProvider = FutureProvider<List<TrustedDevice>>((ref) async {
-  final repository = ref.watch(securityRepositoryProvider);
-  return repository.getTrustedDevices().then(
-    (either) => either.fold((l) => [], (r) => r),
-  );
-});
-
-// Security Events
-final securityEventsProvider = FutureProvider<List<SecurityEvent>>((ref) async {
-  final repository = ref.watch(securityRepositoryProvider);
-  return repository.getSecurityEvents().then(
-    (either) => either.fold((l) => [], (r) => r),
-  );
-});
-
-// Notifications
-final notificationsProvider = FutureProvider<List<Notification>>((ref) async {
-  final repository = ref.watch(notificationsRepositoryProvider);
-  return repository.getNotifications().then(
-    (either) => either.fold((l) => [], (r) => r),
-  );
-});
-
-// User Profile
-final userProfileProvider = FutureProvider<UserProfile?>((ref) async {
-  final repository = ref.watch(profileRepositoryProvider);
-  return repository.getUserProfile().then(
-    (either) => either.fold((l) => null, (r) => r),
-  );
-});
-
-// Spending Analysis
-final spendingAnalysisProvider = FutureProvider<SpendingAnalysis?>((ref) async {
-  final repository = ref.watch(insightsRepositoryProvider);
-  return repository.getSpendingAnalysis().then(
-    (either) => either.fold((l) => null, (r) => r),
-  );
-});
-
-// Tax Summary
-final taxSummaryProvider = FutureProvider<TaxSummary?>((ref) async {
-  final repository = ref.watch(taxRepositoryProvider);
-  return repository.getTaxSummary().then(
-    (either) => either.fold((l) => null, (r) => r),
-  );
-});
+// ==================== Theme / Language / Watchlist Providers ====================
 
 // Theme Mode
 final themeProvider = StateNotifierProvider<ThemeNotifier, ThemeMode>((ref) {
@@ -293,27 +174,6 @@ final watchlistProvider = StateNotifierProvider<WatchlistNotifier, Set<String>>(
 });
 
 // ==================== AsyncNotifiers ====================
-
-class AuthNotifier extends AsyncNotifier<User?> {
-  late final AuthRepository _repository;
-
-  @override
-  Future<User?> build() async {
-    _repository = ref.watch(authRepositoryProvider);
-    final result = await _repository.getCurrentUser();
-    return result.fold((failure) => null, (user) => user);
-  }
-
-  Future<void> logout() async {
-    state = const AsyncValue.loading();
-    final sessionManager = ref.read(sessionManagerProvider);
-    final result = await _repository.logout();
-    result.fold((failure) => state = const AsyncValue.data(null), (_) {
-      sessionManager.clearSession();
-      state = const AsyncValue.data(null);
-    });
-  }
-}
 
 class ThemeNotifier extends StateNotifier<ThemeMode> {
   final SharedPreferences _prefs;

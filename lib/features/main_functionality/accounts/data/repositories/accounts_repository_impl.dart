@@ -80,6 +80,42 @@ class AccountsRepositoryImpl implements AccountsRepository {
     }
   }
 
+  @override
+  Future<Either<Failure, void>> deleteAccount(String accountId) async {
+    try {
+      await remoteDataSource.deleteAccount(accountId);
+      return const Right(null);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> freezeAccount(String accountId) async {
+    try {
+      final result = await remoteDataSource.freezeAccount(accountId);
+      return Right(result);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> unfreezeAccount(String accountId) async {
+    try {
+      final result = await remoteDataSource.unfreezeAccount(accountId);
+      return Right(result);
+    } on DioException catch (e) {
+      return Left(_mapDioExceptionToFailure(e));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString(), originalError: e));
+    }
+  }
+
   /// Map DioException to Failure
   Failure _mapDioExceptionToFailure(DioException e) {
     if (e.type == DioExceptionType.connectionTimeout ||

@@ -2,10 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:WealthVault/app/di/providers.dart';
+import 'package:WealthVault/app/di/providers.dart' hide currentUserProvider;
 import 'package:WealthVault/app/theme/app_theme.dart';
 import 'package:WealthVault/app/router/app_constants.dart';
 import 'package:WealthVault/shared/models/domain_models.dart';
+import 'package:WealthVault/features/auth/presentation/providers/auth_provider.dart';
+import 'package:WealthVault/features/auth/domain/entities/user.dart' show ProfileUpdateRequest;
 
 // ─── Profile Screen ───────────────────────────────────────────────────────────
 
@@ -73,7 +75,7 @@ class ProfileScreen extends ConsumerWidget {
                           icon: CupertinoIcons.checkmark_shield,
                           title: 'KYC Status',
                           value: user.kycStatus.status.toUpperCase(),
-                          onTap: () {},
+                          onTap: () => context.push(KycRoutes.kycStatus),
                         ),
                         _ProfileMenuItem(
                           icon: CupertinoIcons.creditcard,
@@ -104,7 +106,12 @@ class ProfileScreen extends ConsumerWidget {
                           icon: CupertinoIcons.building_2_fill,
                           title: 'Linked Bank Accounts',
                           value: '2 Accounts',
-                          onTap: () => context.push(MainRoutes.accounts),
+                          onTap: () => context.push(KycRoutes.aaAccounts),
+                        ),
+                        _ProfileMenuItem(
+                          icon: CupertinoIcons.person_2_fill,
+                          title: 'Family',
+                          onTap: () => context.push(FamilyRoutes.family),
                         ),
                         _ProfileMenuItem(
                           icon: CupertinoIcons.gauge,
@@ -257,24 +264,24 @@ class ProfileScreen extends ConsumerWidget {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(width: 8),
-              Container(
-                width: 4,
-                height: 4,
-                decoration: const BoxDecoration(
-                  color: AppTheme.grey300,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 8),
-              const Text(
-                'Gold Member',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: AppTheme.warningColor,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              // const SizedBox(width: 8),
+              // Container(
+              //   width: 4,
+              //   height: 4,
+              //   decoration: const BoxDecoration(
+              //     color: AppTheme.grey300,
+              //     shape: BoxShape.circle,
+              //   ),
+              // ),
+              // const SizedBox(width: 8),
+              // const Text(
+              //   'Gold Member',
+              //   style: TextStyle(
+              //     fontSize: 14,
+              //     color: AppTheme.warningColor,
+              //     fontWeight: FontWeight.bold,
+              //   ),
+              // ),
             ],
           ),
           const SizedBox(height: 20),
@@ -533,18 +540,19 @@ class _ProfileMenuItem {
 }
 
 // ─── Manage Profile Screen remains same (optional: could add more fields) ────
-class ManageProfileScreen extends StatefulWidget {
+class ManageProfileScreen extends ConsumerStatefulWidget {
   final User user;
   const ManageProfileScreen({super.key, required this.user});
 
   @override
-  State<ManageProfileScreen> createState() => _ManageProfileScreenState();
+  ConsumerState<ManageProfileScreen> createState() => _ManageProfileScreenState();
 }
 
-class _ManageProfileScreenState extends State<ManageProfileScreen> {
+class _ManageProfileScreenState extends ConsumerState<ManageProfileScreen> {
   late TextEditingController _nameController;
   late TextEditingController _emailController;
   late TextEditingController _phoneController;
+  bool _isProcessing = false;
 
   @override
   void initState() {
@@ -569,19 +577,20 @@ class _ManageProfileScreenState extends State<ManageProfileScreen> {
         title: const Text('Manage Profile'),
         actions: [
           TextButton(
-            onPressed: () {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text('Profile updated')));
-              Navigator.pop(context);
-            },
-            child: const Text(
-              'SAVE',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: AppTheme.primaryColor,
-              ),
-            ),
+            onPressed: _isProcessing ? null : _handleSave,
+            child: _isProcessing
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Text(
+                    'SAVE',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.primaryColor,
+                    ),
+                  ),
           ),
         ],
       ),
@@ -589,34 +598,18 @@ class _ManageProfileScreenState extends State<ManageProfileScreen> {
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-            _buildTextField(
-              'Full Name',
-              _nameController,
-              CupertinoIcons.person,
-            ),
+            _buildTextField('Full Name', _nameController, CupertinoIcons.person),
             const SizedBox(height: 20),
-            _buildTextField(
-              'Email Address',
-              _emailController,
-              CupertinoIcons.mail,
-            ),
+            _buildTextField('Email Address', _emailController, CupertinoIcons.mail),
             const SizedBox(height: 20),
-            _buildTextField(
-              'Phone Number',
-              _phoneController,
-              CupertinoIcons.phone,
-            ),
+            _buildTextField('Phone Number', _phoneController, CupertinoIcons.phone),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildTextField(
-    String label,
-    TextEditingController controller,
-    IconData icon,
-  ) {
+  Widget _buildTextField(String label, TextEditingController controller, IconData icon) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -637,6 +630,30 @@ class _ManageProfileScreenState extends State<ManageProfileScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Future<void> _handleSave() async {
+    setState(() => _isProcessing = true);
+    // PUT /auth/profile
+    final result = await ref.read(authProvider.notifier).updateProfile(
+      ProfileUpdateRequest(
+        fullName: _nameController.text.trim().isEmpty ? null : _nameController.text.trim(),
+        phone: _phoneController.text.trim().isEmpty ? null : _phoneController.text.trim(),
+      ),
+    );
+    if (!mounted) return;
+    setState(() => _isProcessing = false);
+    result.fold(
+      (f) => ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(f.message), backgroundColor: AppTheme.dangerColor),
+      ),
+      (_) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Profile updated')),
+        );
+        Navigator.pop(context);
+      },
     );
   }
 }

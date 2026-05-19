@@ -8,168 +8,138 @@ import 'package:WealthVault/features/main_functionality/transactions/data/reposi
 import '../../domain/entities/transaction.dart';
 import '../../domain/repositories/transactions_repository.dart';
 
-// HTTP Client provider (shared)
-final httpClientProvider = Provider<HttpClient>((ref) {
-  return HttpClient();
-});
+final httpClientProvider = Provider<HttpClient>((ref) => HttpClient());
 
-// Transactions Remote Data Source provider
 final transactionsRemoteDataSourceProvider =
     Provider<TransactionsRemoteDataSource>((ref) {
-      final httpClient = ref.watch(httpClientProvider);
-      return TransactionsRemoteDataSourceImpl(httpClient);
+      return TransactionsRemoteDataSourceImpl(ref.watch(httpClientProvider));
     });
 
-// Transactions Repository provider
 final transactionsRepositoryProvider = Provider<TransactionsRepository>((ref) {
-  final remoteDataSource = ref.watch(transactionsRemoteDataSourceProvider);
-  return TransactionsRepositoryImpl(remoteDataSource: remoteDataSource);
+  return TransactionsRepositoryImpl(
+    remoteDataSource: ref.watch(transactionsRemoteDataSourceProvider),
+  );
 });
 
-/// State notifier for managing transactions list
 class TransactionsListNotifier extends AsyncNotifier<List<Transaction>> {
-  late TransactionsRepository _transactionsRepository;
+  late TransactionsRepository _repo;
 
   @override
   Future<List<Transaction>> build() async {
-    _transactionsRepository = ref.watch(transactionsRepositoryProvider);
-    // Load transactions on app start
-    final result = await _transactionsRepository.getTransactions();
-    return result.fold((Failure failure) {
-      throw AppException(failure);
-    }, (transactions) => transactions);
+    _repo = ref.watch(transactionsRepositoryProvider);
+    final result = await _repo.getTransactions();
+    return result.fold((f) => throw AppException(f), (txns) => txns);
   }
 
-  /// Refresh transactions list
   Future<void> refresh() async {
     state = const AsyncValue.loading();
-    final result = await _transactionsRepository.getTransactions();
+    final result = await _repo.getTransactions();
     state = result.fold(
-      (Failure failure) =>
-          AsyncValue.error(AppException(failure), StackTrace.current),
-      (transactions) => AsyncValue.data(transactions),
+      (f) => AsyncValue.error(AppException(f), StackTrace.current),
+      AsyncValue.data,
     );
   }
 
-  /// Get transactions with filters
   Future<Either<Failure, List<Transaction>>> getTransactions({
     String? accountId,
     String? category,
-    String? status,
-    DateTime? startDate,
-    DateTime? endDate,
+    int? days,
+    int limit = 50,
+    int skip = 0,
   }) async {
-    return await _transactionsRepository.getTransactions(
+    return _repo.getTransactions(
       accountId: accountId,
       category: category,
-      status: status,
-      startDate: startDate,
-      endDate: endDate,
+      days: days,
+      limit: limit,
+      skip: skip,
     );
   }
 
-  /// Create new transaction
   Future<Either<Failure, Transaction>> createTransaction({
-    required String fromAccountId,
-    required String toAccountId,
+    required String accountId,
     required double amount,
-    required String description,
+    required String transactionType,
     required String category,
+    required String description,
+    String? toAccountId,
   }) async {
-    final result = await _transactionsRepository.createTransaction(
-      fromAccountId: fromAccountId,
-      toAccountId: toAccountId,
+    final result = await _repo.createTransaction(
+      accountId: accountId,
       amount: amount,
-      description: description,
+      transactionType: transactionType,
       category: category,
+      description: description,
+      toAccountId: toAccountId,
     );
-
     result.fold(
-      (failure) {
-        // Keep current state on error
-      },
-      (transaction) {
-        // Add new transaction to list (insert at beginning)
+      (_) {},
+      (txn) {
         final current = state.maybeWhen(
-          data: (transactions) => transactions,
+          data: (list) => list,
           orElse: () => <Transaction>[],
         );
-        state = AsyncValue.data([transaction, ...current]);
+        state = AsyncValue.data([txn, ...current]);
       },
     );
-
     return result;
   }
 }
 
-/// Provider for transactions list
 final transactionsListProvider =
     AsyncNotifierProvider<TransactionsListNotifier, List<Transaction>>(
-      () => TransactionsListNotifier(),
+      TransactionsListNotifier.new,
     );
 
-/// State notifier for managing spending analysis
 class SpendingAnalysisNotifier extends AsyncNotifier<SpendingAnalysis?> {
-  late TransactionsRepository _transactionsRepository;
+  late TransactionsRepository _repo;
 
   @override
   Future<SpendingAnalysis?> build() async {
-    _transactionsRepository = ref.watch(transactionsRepositoryProvider);
-    // Load spending analysis for last 6 months on app start
-    final result = await _transactionsRepository.getSpendingAnalysis(
-      periodMonths: 6,
-    );
-    return result.fold((failure) => null, (analysis) => analysis);
+    _repo = ref.watch(transactionsRepositoryProvider);
+    final result = await _repo.getSpendingAnalysis();
+    return result.fold((_) => null, (a) => a);
   }
 
-  /// Refresh spending analysis for specific period
-  Future<void> refresh({int periodMonths = 6}) async {
+  Future<void> refresh({int months = 3}) async {
     state = const AsyncValue.loading();
-    final result = await _transactionsRepository.getSpendingAnalysis(
-      periodMonths: periodMonths,
-    );
+    final result = await _repo.getSpendingAnalysis(months: months);
     state = result.fold(
-      (Failure failure) =>
-          AsyncValue.error(AppException(failure), StackTrace.current),
-      (analysis) => AsyncValue.data(analysis),
+      (f) => AsyncValue.error(AppException(f), StackTrace.current),
+      AsyncValue.data,
     );
   }
 }
 
-/// Provider for spending analysis
 final spendingAnalysisProvider =
     AsyncNotifierProvider<SpendingAnalysisNotifier, SpendingAnalysis?>(
-      () => SpendingAnalysisNotifier(),
+      SpendingAnalysisNotifier.new,
     );
 
-/// State notifier for managing single transaction
 class SingleTransactionNotifier extends AsyncNotifier<Transaction?> {
   final String transactionId;
-  late TransactionsRepository _transactionsRepository;
+  late TransactionsRepository _repo;
 
   SingleTransactionNotifier(this.transactionId);
 
   @override
   Future<Transaction?> build() async {
-    _transactionsRepository = ref.watch(transactionsRepositoryProvider);
-    final result = await _transactionsRepository.getTransaction(transactionId);
-    return result.fold((Failure failure) => null, (transaction) => transaction);
+    _repo = ref.watch(transactionsRepositoryProvider);
+    final result = await _repo.getTransaction(transactionId);
+    return result.fold((_) => null, (t) => t);
   }
 
-  /// Refresh transaction details
   Future<void> refresh() async {
     state = const AsyncValue.loading();
-    final result = await _transactionsRepository.getTransaction(transactionId);
+    final result = await _repo.getTransaction(transactionId);
     state = result.fold(
-      (Failure failure) =>
-          AsyncValue.error(AppException(failure), StackTrace.current),
-      (transaction) => AsyncValue.data(transaction),
+      (f) => AsyncValue.error(AppException(f), StackTrace.current),
+      AsyncValue.data,
     );
   }
 }
 
-/// Provider for single transaction by ID
 final singleTransactionProvider = AsyncNotifierProvider.autoDispose
     .family<SingleTransactionNotifier, Transaction?, String>(
-      (arg) => SingleTransactionNotifier(arg),
+      SingleTransactionNotifier.new,
     );

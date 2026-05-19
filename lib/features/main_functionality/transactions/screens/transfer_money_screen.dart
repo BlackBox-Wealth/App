@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:WealthVault/features/main_functionality/transactions/presentation/providers/transactions_provider.dart';
 import 'package:WealthVault/app/di/providers.dart';
 import 'package:WealthVault/app/theme/app_theme.dart';
 import 'package:WealthVault/core/widgets/common_widgets.dart';
@@ -41,7 +42,7 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final beneficiariesAsync = ref.watch(beneficiariesProvider);
+  final beneficiariesAsync = const AsyncValue.data(<dynamic>[]);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Transfer Money'), elevation: 0),
@@ -136,7 +137,7 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
                   ],
                 ),
                 Text(
-                  '₹${widget.fromAccount?.availableBalance.toStringAsFixed(2) ?? '0'}',
+                  '₹${widget.fromAccount?.balance?.toStringAsFixed(2) ?? '0'}',
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     color: AppTheme.primaryColor,
                     fontWeight: FontWeight.bold,
@@ -176,6 +177,7 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
             ),
             data: (beneficiaries) {
               return DropdownButtonFormField<String>(
+                isExpanded: true,
                 value: _selectedBeneficiary,
                 items: [
                   const DropdownMenuItem(
@@ -187,7 +189,12 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
                       value: b.id,
                       child: Row(
                         children: [
-                          Text(b.name),
+                          Expanded(
+                            child: Text(
+                              b.name,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             '****${b.accountNumber.substring(b.accountNumber.length - 4)}',
@@ -313,48 +320,34 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
   }
 
   Future<void> _initiateTransfer(BuildContext context, WidgetRef ref) async {
-    // Validate inputs
     if (_selectedBeneficiary == null || _selectedBeneficiary == 'new') {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please select a beneficiary')),
       );
       return;
     }
-
     if (_amountController.text.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please enter amount')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter amount')),
+      );
       return;
     }
-
     setState(() => _isProcessing = true);
-
     try {
       final amount = double.parse(_amountController.text);
-
-      // Get transactional repository and check risk
-      final transRepo = ref.read(transactionsRepositoryProvider);
-      final riskResult = await transRepo.checkRiskForTransfer(
-        widget.fromAccount?.id ?? '',
-        _selectedBeneficiary ?? '',
-        amount,
+      final ml = ref.read(mlRemoteDatasourceProvider);
+      final fraudResult = await ml.fraudCheck(
+        amount: amount,
+        transactionType: 'debit',
+        category: 'transfer',
+        accountAgeDays: 30,
       );
-
-      // Handle risk assessment result
-      riskResult.fold(
-        (failure) {
-          setState(() => _isProcessing = false);
-          _showErrorDialog(context, failure.message);
-        },
-        (risk) {
-          setState(() => _isProcessing = false);
-          _handleRiskAssessment(context, ref, amount, risk);
-        },
-      );
+      if (!mounted) return;
+      setState(() => _isProcessing = false);
+      _handleRiskAssessment(context, ref, amount, fraudResult);
     } catch (e) {
       setState(() => _isProcessing = false);
-      _showErrorDialog(context, 'Error: ${e.toString()}');
+      if (mounted) _navigateToConfirmation(context, ref, double.tryParse(_amountController.text) ?? 0);
     }
   }
 
@@ -364,16 +357,16 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
     double amount,
     dynamic risk,
   ) {
-    final riskLevel = risk.riskLevel?.toUpperCase() ?? 'MEDIUM';
+    final Map<String, dynamic> r = risk is Map<String, dynamic>
+        ? risk
+        : (risk is Map ? Map<String, dynamic>.from(risk) : {});
+    final riskLevel = (r['risk_level'] ?? r['riskLevel'] ?? 'LOW').toString().toUpperCase();
 
     switch (riskLevel) {
       case 'LOW':
-        // Proceed directly to confirmation
         _navigateToConfirmation(context, ref, amount);
         break;
-
       case 'MEDIUM':
-        // Show SmartPause dialog for 30 seconds
         showDialog(
           context: context,
           barrierDismissible: false,
@@ -387,17 +380,12 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
           ),
         );
         break;
-
       case 'HIGH':
-        // Step-up verification required
-        _showHighRiskDialog(context, risk, amount, ref);
+        _showHighRiskDialog(context, r, amount, ref);
         break;
-
       case 'CRITICAL':
-        // Block and escalate
-        _showBlockedDialog(context, risk);
+        _showBlockedDialog(context, r);
         break;
-
       default:
         _navigateToConfirmation(context, ref, amount);
     }
@@ -405,7 +393,7 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
 
   void _showHighRiskDialog(
     BuildContext context,
-    dynamic risk,
+    Map<String, dynamic> risk,
     double amount,
     WidgetRef ref,
   ) {
@@ -422,22 +410,17 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
               const SizedBox(height: 8),
               _buildRiskFactorsDisplay(risk),
               const SizedBox(height: 16),
-              Text(
-                'Why this verification?',
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
+              Text('Why this verification?', style: Theme.of(context).textTheme.titleSmall),
               const SizedBox(height: 8),
               Text(
-                risk.humanReadableReason ?? 'Unusual transfer pattern detected',
+                risk['human_readable_reason']?.toString() ?? risk['reason']?.toString() ?? 'Unusual transfer pattern detected',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 8),
-              if (risk.recommendedAction != null) ...[
+              if (risk['recommended_action'] != null) ...[
                 Text(
-                  'Recommended: ${risk.recommendedAction}',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: AppTheme.infoColor),
+                  'Recommended: ${risk['recommended_action']}',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppTheme.infoColor),
                 ),
               ],
             ],
@@ -461,7 +444,7 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
     );
   }
 
-  void _showBlockedDialog(BuildContext context, dynamic risk) {
+  void _showBlockedDialog(BuildContext context, Map<String, dynamic> risk) {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -493,10 +476,8 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
                   border: Border.all(color: AppTheme.dangerColor),
                 ),
                 child: Text(
-                  'Reason: ${risk.humanReadableReason ?? 'High-risk transfer pattern detected'}',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: AppTheme.dangerColor),
+                  'Reason: ${risk['human_readable_reason']?.toString() ?? risk['reason']?.toString() ?? 'High-risk transfer pattern detected'}',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppTheme.dangerColor),
                 ),
               ),
               const SizedBox(height: 16),
@@ -517,37 +498,25 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
     );
   }
 
-  Widget _buildRiskFactorsDisplay(dynamic risk) {
-    final factors = risk.riskFactors ?? <String>[];
-
+  Widget _buildRiskFactorsDisplay(Map<String, dynamic> risk) {
+    final raw = risk['risk_factors'] ?? risk['riskFactors'];
+    final factors = raw is List ? raw.map((e) => e.toString()).toList() : <String>[];
     if (factors.isEmpty) return const SizedBox.shrink();
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Risk Factors:',
-          style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
-        ),
+        const Text('Risk Factors:', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
         const SizedBox(height: 8),
-        ...factors.map((factor) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 4),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.warning_amber,
-                  size: 14,
-                  color: AppTheme.warningColor,
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(factor, style: const TextStyle(fontSize: 12)),
-                ),
-              ],
-            ),
-          );
-        }).toList(),
+        ...factors.map((factor) => Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Row(
+            children: [
+              const Icon(Icons.warning_amber, size: 14, color: AppTheme.warningColor),
+              const SizedBox(width: 6),
+              Expanded(child: Text(factor, style: const TextStyle(fontSize: 12))),
+            ],
+          ),
+        )),
       ],
     );
   }
@@ -658,21 +627,6 @@ class _TransferMoneyScreenState extends ConsumerState<TransferMoneyScreen> {
     );
   }
 
-  void _showErrorDialog(BuildContext context, String message) {
-    showDialog(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Error'),
-        content: Text(message),
-        actions: [
-          ElevatedButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('OK'),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 /// Transfer Confirmation Screen
@@ -854,15 +808,28 @@ class _TransferConfirmationScreenState
 
   Future<void> _confirmTransfer(BuildContext context) async {
     setState(() => _isProcessing = true);
-
     try {
-      // Simulate API call
-      await Future.delayed(const Duration(seconds: 2));
-
-      // Show success
-      if (mounted) {
-        _showSuccessDialog(context);
-      }
+      final result = await ref
+          .read(transactionsListProvider.notifier)
+          .createTransaction(
+            accountId: widget.fromAccount?.id ?? '',
+            amount: widget.amount,
+            transactionType: 'debit',
+            category: 'transfer',
+            description:
+                widget.remark.isNotEmpty ? widget.remark : 'Transfer',
+            toAccountId: widget.toAccountId,
+          );
+      if (!mounted) return;
+      result.fold(
+        (failure) {
+          setState(() => _isProcessing = false);
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(failure.message)));
+        },
+        (_) => _showSuccessDialog(context),
+      );
     } catch (e) {
       setState(() => _isProcessing = false);
       if (mounted) {

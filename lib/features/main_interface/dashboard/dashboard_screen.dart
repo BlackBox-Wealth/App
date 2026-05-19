@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:WealthVault/app/router/app_constants.dart';
 import 'package:WealthVault/app/theme/app_theme.dart';
 import 'package:WealthVault/core/utils/animation_utils.dart';
+import 'package:WealthVault/features/wealth_management/assets/presentation/providers/assets_providers.dart';
+import 'package:WealthVault/features/wealth_management/budgets/presentation/providers/budgets_providers.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen();
@@ -40,9 +42,11 @@ class DashboardScreen extends ConsumerWidget {
 
 // ─── Hero Balance Section ────────────────────────────────────────────────────
 
-class _HeroBalanceSection extends StatelessWidget {
+class _HeroBalanceSection extends ConsumerWidget {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final netWorthAsync = ref.watch(netWorthSummaryProvider);
+
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       padding: const EdgeInsets.all(24),
@@ -51,78 +55,132 @@ class _HeroBalanceSection extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: AppTheme.primaryColor.withOpacity(0.25),
+            color: AppTheme.primaryColor.withValues(alpha: 0.25),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Total Net Worth',
-                style: TextStyle(
-                  fontSize: 13,
-                  color: Colors.white.withOpacity(0.75),
-                  fontWeight: FontWeight.w500,
+      child: netWorthAsync.when(
+        loading: () => const SizedBox(
+          height: 120,
+          child: Center(
+            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+          ),
+        ),
+        error: (_, e) => _HeroFallback(
+          onRetry: () => ref.invalidate(netWorthSummaryProvider),
+        ),
+        data: (summary) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Total Net Worth',
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: Colors.white.withValues(alpha: 0.75),
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      CupertinoIcons.arrow_up_right,
-                      size: 11,
-                      color: Colors.white.withOpacity(0.8),
+                GestureDetector(
+                  onTap: () => context.push(AssetsRoutes.assets),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(20),
                     ),
-                    const SizedBox(width: 4),
-                    Text(
-                      '+2.4% this month',
+                    child: Text(
+                      'View Assets',
                       style: TextStyle(
                         fontSize: 11,
-                        color: Colors.white.withOpacity(0.9),
+                        color: Colors.white.withValues(alpha: 0.9),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                  ],
+                  ),
                 ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              _formatCurrency(summary.totalNetWorth),
+              style: const TextStyle(
+                fontSize: 34,
+                fontWeight: FontWeight.w800,
+                color: Colors.white,
+                letterSpacing: -0.5,
               ),
-            ],
+            ),
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                _BalancePill(
+                  label: 'Liquid Cash',
+                  value: _formatCurrencyShort(summary.liquidCash),
+                ),
+                const SizedBox(width: 10),
+                _BalancePill(
+                  label: 'Investments',
+                  value: _formatCurrencyShort(summary.investments),
+                ),
+                const SizedBox(width: 10),
+                _BalancePill(
+                  label: 'Physical',
+                  value: _formatCurrencyShort(summary.physicalAssets),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HeroFallback extends StatelessWidget {
+  final VoidCallback onRetry;
+  const _HeroFallback({required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Total Net Worth',
+          style: TextStyle(
+            fontSize: 13,
+            color: Colors.white.withValues(alpha: 0.75),
+            fontWeight: FontWeight.w500,
           ),
-          const SizedBox(height: 10),
-          const Text(
-            '₹45,67,290.49',
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          '—',
+          style: TextStyle(
+            fontSize: 34,
+            fontWeight: FontWeight.w800,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 8),
+        GestureDetector(
+          onTap: onRetry,
+          child: Text(
+            'Tap to retry',
             style: TextStyle(
-              fontSize: 34,
-              fontWeight: FontWeight.w800,
-              color: Colors.white,
-              letterSpacing: -0.5,
+              fontSize: 12,
+              color: Colors.white.withValues(alpha: 0.7),
+              decoration: TextDecoration.underline,
+              decorationColor: Colors.white.withValues(alpha: 0.7),
             ),
           ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              _BalancePill(label: 'Savings', value: '₹12.4L'),
-              const SizedBox(width: 10),
-              _BalancePill(label: 'Investments', value: '₹28.1L'),
-              const SizedBox(width: 10),
-              _BalancePill(label: 'FDs', value: '₹5.1L'),
-            ],
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -139,9 +197,9 @@ class _BalancePill extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.12),
+          color: Colors.white.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.white.withOpacity(0.15)),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,7 +208,7 @@ class _BalancePill extends StatelessWidget {
               label,
               style: TextStyle(
                 fontSize: 9,
-                color: Colors.white.withOpacity(0.65),
+                color: Colors.white.withValues(alpha: 0.65),
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -221,7 +279,7 @@ class _QuickActionsRowState extends State<_QuickActionsRow>
     {
       'icon': CupertinoIcons.chart_bar,
       'label': 'Stock Analytics',
-      'route': HabitsTrendsRoutes.spendingTrends,
+      'route': MarketsRoutes.stocks,
     },
     // {
     //   'icon': CupertinoIcons.chart_bar,
@@ -281,7 +339,7 @@ class _QuickActionsRowState extends State<_QuickActionsRow>
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.06),
+                    color: Colors.black.withValues(alpha: 0.06),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -339,12 +397,12 @@ class _QuickActionsRowState extends State<_QuickActionsRow>
                         height: 52,
                         decoration: BoxDecoration(
                           color: _expanded
-                              ? AppTheme.primaryColor.withOpacity(0.1)
+                              ? AppTheme.primaryColor.withValues(alpha: 0.1)
                               : Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.06),
+                              color: Colors.black.withValues(alpha: 0.06),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -410,156 +468,236 @@ class _QuickActionsRowState extends State<_QuickActionsRow>
 
 // ─── Spending Summary ─────────────────────────────────────────────────────────
 
-class _SpendingSummaryCard extends StatelessWidget {
+class _SpendingSummaryCard extends ConsumerWidget {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final budgetsAsync = ref.watch(budgetsProvider);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 2),
-            ),
-          ],
+      child: budgetsAsync.when(
+        loading: () => _SpendingCardShell(
+          child: const SizedBox(
+            height: 60,
+            child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+          ),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Monthly Spending',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: AppTheme.grey900,
-                  ),
-                ),
-                Text(
-                  'June 2025',
-                  style: TextStyle(fontSize: 12, color: AppTheme.grey500),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Spent',
-                        style: TextStyle(fontSize: 11, color: AppTheme.grey500),
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        '₹38,450',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          color: AppTheme.grey900,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(width: 1, height: 40, color: AppTheme.grey200),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Budget',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: AppTheme.grey500,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        const Text(
-                          '₹55,000',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                            color: AppTheme.grey900,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(
-                value: 0.70,
-                minHeight: 8,
-                backgroundColor: AppTheme.grey100,
-                valueColor: const AlwaysStoppedAnimation<Color>(
-                  AppTheme.primaryColor,
+        error: (_, e) => _SpendingCardShell(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Monthly Spending',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.grey900,
                 ),
               ),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              TextButton(
+                onPressed: () => ref.invalidate(budgetsProvider),
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        ),
+        data: (budgets) {
+          if (budgets.isEmpty) {
+            return _SpendingCardShell(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Monthly Spending',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.grey900,
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => context.push(BudgetsRoutes.setBudget),
+                    child: const Text('Set Budget'),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          final totalSpent =
+              budgets.fold<double>(0, (s, b) => s + b.currentSpent);
+          final totalLimit =
+              budgets.fold<double>(0, (s, b) => s + b.amountLimit);
+          final totalRemaining = totalLimit - totalSpent;
+          final pct = totalLimit > 0
+              ? (totalSpent / totalLimit).clamp(0.0, 1.0)
+              : 0.0;
+          final barColor = pct >= 1.0
+              ? AppTheme.dangerColor
+              : pct >= 0.8
+                  ? AppTheme.warningColor
+                  : AppTheme.primaryColor;
+          final dotColors = [
+            AppTheme.primaryColor,
+            AppTheme.primaryLight,
+            AppTheme.primaryDark,
+            AppTheme.grey400,
+          ];
+          final topBudgets = budgets.take(4).toList();
+
+          return _SpendingCardShell(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '70% of budget used',
-                  style: TextStyle(fontSize: 11, color: AppTheme.grey500),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Monthly Spending',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.grey900,
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () => context.push(BudgetsRoutes.budgets),
+                      child: const Text(
+                        'See all',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppTheme.primaryColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  '₹16,550 left',
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: AppTheme.successColor,
-                    fontWeight: FontWeight.w600,
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Spent',
+                              style: TextStyle(
+                                  fontSize: 11, color: AppTheme.grey500)),
+                          const SizedBox(height: 4),
+                          Text(
+                            _formatCurrency(totalSpent),
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: AppTheme.grey900,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(width: 1, height: 40, color: AppTheme.grey200),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('Budget',
+                                style: TextStyle(
+                                    fontSize: 11, color: AppTheme.grey500)),
+                            const SizedBox(height: 4),
+                            Text(
+                              _formatCurrency(totalLimit),
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                                color: AppTheme.grey900,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(
+                    value: pct,
+                    minHeight: 8,
+                    backgroundColor: AppTheme.grey100,
+                    valueColor: AlwaysStoppedAnimation<Color>(barColor),
                   ),
                 ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      '${(pct * 100).toStringAsFixed(0)}% of budget used',
+                      style: const TextStyle(
+                          fontSize: 11, color: AppTheme.grey500),
+                    ),
+                    Text(
+                      totalRemaining >= 0
+                          ? '${_formatCurrency(totalRemaining)} left'
+                          : '${_formatCurrency(totalRemaining.abs())} over',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: totalRemaining >= 0
+                            ? AppTheme.successColor
+                            : AppTheme.dangerColor,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 6,
+                  children: topBudgets.asMap().entries.map((e) {
+                    final b = e.value;
+                    final pctStr = totalSpent > 0
+                        ? '${(b.currentSpent / totalSpent * 100).toStringAsFixed(0)}%'
+                        : '0%';
+                    return _CategoryDot(
+                      color: dotColors[e.key % dotColors.length],
+                      label: _capitalize(b.category),
+                      pct: pctStr,
+                    );
+                  }).toList(),
+                ),
               ],
             ),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 12,
-              runSpacing: 6,
-              children: [
-                _CategoryDot(
-                  color: AppTheme.grey700,
-                  label: 'Food',
-                  pct: '28%',
-                ),
-                _CategoryDot(
-                  color: AppTheme.grey500,
-                  label: 'Transport',
-                  pct: '18%',
-                ),
-                _CategoryDot(
-                  color: AppTheme.grey400,
-                  label: 'Shopping',
-                  pct: '24%',
-                ),
-                _CategoryDot(
-                  color: AppTheme.grey300,
-                  label: 'Others',
-                  pct: '30%',
-                ),
-              ],
-            ),
-          ],
-        ),
+          );
+        },
       ),
+    );
+  }
+}
+
+class _SpendingCardShell extends StatelessWidget {
+  final Widget child;
+  const _SpendingCardShell({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: child,
     );
   }
 }
@@ -593,6 +731,25 @@ class _CategoryDot extends StatelessWidget {
     );
   }
 }
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+
+String _formatCurrency(double amount) {
+  if (amount >= 10000000) return '₹${(amount / 10000000).toStringAsFixed(2)}Cr';
+  if (amount >= 100000) return '₹${(amount / 100000).toStringAsFixed(1)}L';
+  if (amount >= 1000) return '₹${(amount / 1000).toStringAsFixed(1)}K';
+  return '₹${amount.toStringAsFixed(0)}';
+}
+
+String _formatCurrencyShort(double amount) {
+  if (amount >= 10000000) return '₹${(amount / 10000000).toStringAsFixed(1)}Cr';
+  if (amount >= 100000) return '₹${(amount / 100000).toStringAsFixed(1)}L';
+  if (amount >= 1000) return '₹${(amount / 1000).toStringAsFixed(0)}K';
+  return '₹${amount.toStringAsFixed(0)}';
+}
+
+String _capitalize(String s) =>
+    s.isEmpty ? s : s[0].toUpperCase() + s.substring(1).toLowerCase();
 
 // ─── Card Showcase ────────────────────────────────────────────────────────────
 
@@ -640,7 +797,7 @@ class _CardShowcase extends StatelessWidget {
               _CreditCard(
                 gradient: AppTheme.primaryGradient,
                 last4: '8934',
-                name: 'Sajibur Rahman',
+                name: 'Nidhi Singh',
                 expiry: '09/28',
                 type: 'Visa',
               ),
@@ -652,7 +809,7 @@ class _CardShowcase extends StatelessWidget {
                   end: Alignment.bottomRight,
                 ),
                 last4: '2241',
-                name: 'Sajibur Rahman',
+                name: 'Nidhi Singh',
                 expiry: '03/27',
                 type: 'Mastercard',
               ),
@@ -688,7 +845,7 @@ class _CreditCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
+            color: Colors.black.withValues(alpha: 0.15),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -706,7 +863,7 @@ class _CreditCard extends StatelessWidget {
                 'WealthVault',
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colors.white.withOpacity(0.8),
+                  color: Colors.white.withValues(alpha: 0.8),
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -714,7 +871,7 @@ class _CreditCard extends StatelessWidget {
                 width: 28,
                 height: 20,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.25),
+                  color: Colors.white.withValues(alpha: 0.25),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -739,7 +896,7 @@ class _CreditCard extends StatelessWidget {
                     'CARDHOLDER',
                     style: TextStyle(
                       fontSize: 8,
-                      color: Colors.white.withOpacity(0.6),
+                      color: Colors.white.withValues(alpha: 0.6),
                       letterSpacing: 1,
                     ),
                   ),
@@ -761,7 +918,7 @@ class _CreditCard extends StatelessWidget {
                     'EXPIRES',
                     style: TextStyle(
                       fontSize: 8,
-                      color: Colors.white.withOpacity(0.6),
+                      color: Colors.white.withValues(alpha: 0.6),
                       letterSpacing: 1,
                     ),
                   ),
@@ -869,7 +1026,7 @@ class _RecentTransactions extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 2),
                 ),
@@ -1005,7 +1162,7 @@ class _ScheduledPayments extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
               itemCount: _payments.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              separatorBuilder: (_, i) => const SizedBox(width: 10),
               itemBuilder: (context, i) {
                 final p = _payments[i];
                 return Container(
@@ -1016,7 +1173,7 @@ class _ScheduledPayments extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),

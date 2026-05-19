@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:WealthVault/app/di/providers.dart';
+import 'package:WealthVault/features/main_functionality/accounts/presentation/providers/accounts_provider.dart';
+import 'package:WealthVault/features/main_functionality/transactions/presentation/providers/transactions_provider.dart';
+import 'package:WealthVault/features/main_functionality/transactions/screens/transactions_screen.dart';
 import 'package:WealthVault/app/theme/app_theme.dart';
 import 'package:WealthVault/core/widgets/common_widgets.dart';
 import 'package:WealthVault/core/utils/animation_utils.dart';
@@ -69,8 +71,8 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen>
 
   @override
   Widget build(BuildContext context) {
-    final accountsAsync = ref.watch(accountsProvider);
-    final netWorthAsync = ref.watch(netWorthProvider);
+    final accountsAsync = ref.watch(accountsListProvider);
+    final AsyncValue<dynamic> netWorthAsync = const AsyncValue.data(null);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FB),
@@ -79,7 +81,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen>
             const LoadingWidget(message: 'Gathering your accounts...'),
         error: (err, stack) => ErrorMessageWidget(
           message: 'Failed to sync accounts. Please check your connection.',
-          onRetry: () => ref.refresh(accountsProvider),
+          onRetry: () => ref.refresh(accountsListProvider),
         ),
         data: (accounts) {
           final filteredAccounts = accounts.where((acc) {
@@ -109,8 +111,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen>
   ) {
     return RefreshIndicator(
       onRefresh: () async {
-        ref.refresh(accountsProvider);
-        ref.refresh(netWorthProvider);
+        ref.refresh(accountsListProvider);
       },
       child: CustomScrollView(
         physics: const BouncingScrollPhysics(),
@@ -645,7 +646,7 @@ class _AccountCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '₹${(account.availableBalance ?? 0).toStringAsFixed(2)}',
+                      '₹${(account.balance).toStringAsFixed(2)}',
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w900,
@@ -854,7 +855,7 @@ class AccountDetailsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final transactionsAsync = ref.watch(transactionsProvider);
+    final transactionsAsync = ref.watch(transactionsListProvider);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FB),
@@ -907,7 +908,14 @@ class AccountDetailsScreen extends ConsumerWidget {
                     ),
                   ),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () => Navigator.push(
+                      context,
+                      CupertinoPageRoute(
+                        builder: (_) => TransactionsScreen(
+                          accountId: account.id,
+                        ),
+                      ),
+                    ),
                     child: const Text(
                       'View All',
                       style: TextStyle(
@@ -966,7 +974,7 @@ class AccountDetailsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '₹${(account.availableBalance ?? 0).toStringAsFixed(2)}',
+            '₹${(account.balance).toStringAsFixed(2)}',
             style: const TextStyle(
               fontSize: 36,
               fontWeight: FontWeight.w900,
@@ -1126,7 +1134,7 @@ class _TransactionTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  txn.date ?? 'Today',
+                  txn.createdAt.toString().substring(0, 10),
                   style: const TextStyle(fontSize: 11, color: AppTheme.grey500),
                 ),
               ],
